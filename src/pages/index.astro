@@ -20,16 +20,23 @@ const poster = [
       <span class="block text-[calc((100vw-3rem)/5.45)] tracking-[-0.045em] xl:text-[calc((min(100vw,1440px)-5rem)/5.45)]">Amitié-Club</span>
       <span class="sr-only"> Alleshausen</span>
     </h1>
-    <div class="mt-5 md:mt-8">
+    <img src="/logo.png" alt="Vereinslogo: zwei Hände beim Handschlag" width="600" height="600" fetchpriority="high" class="mx-auto mt-8 aspect-square h-auto w-[min(78vw,340px)] md:mt-12 md:w-[480px]" />
+    <div class="mt-8 md:mt-12">
       <Bild label="Die Mitglieder des Amitié-Clubs Alleshausen vor einer alten Scheune" src={mitglieder} sofort sizes="100vw" class="aspect-[20/13] w-full object-[50%_85%] md:aspect-[2/1]" />
     </div>
-    <div class="mt-8 grid items-start gap-x-12 gap-y-6 md:mt-10 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto]">
-      <img src="/logo.png" alt="Vereinslogo: zwei Hände beim Handschlag" width="600" height="600" class="h-36 w-36 md:h-44 md:w-44" />
-      <div class="flex max-w-[620px] flex-col gap-4">
-        <p class="font-display text-3xl leading-tight font-extrabold tracking-tight md:text-[40px]">Der Jugendclub aus Alleshausen, seit {verein.gruendung}.</p>
-        <p class="lead">Amitié heißt Freundschaft. Vom Maibaumstellen bis zum Äffles-Fescht bringen wir das Dorf zusammen, halten unser Vereinsheim in Schuss und packen bei Holzaktionen mit an.</p>
+    <div class="mt-10 grid items-start gap-x-16 gap-y-6 md:mt-14 lg:grid-cols-[5fr_7fr]">
+      <div class="flex flex-col gap-7">
+        <h2 class="text-4xl leading-[1.05] md:text-[52px]">Der Jugendclub aus Alleshausen, seit {verein.gruendung}.</h2>
+        <div class="hidden flex-wrap gap-3 lg:flex">
+          <a href="/ueber-uns" class="btn btn-dark">Über den Verein</a>
+          <a href="/kontakt" class="btn btn-outline">Kontakt</a>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-3 md:col-start-2 lg:col-start-3 lg:flex-col">
+      <div class="flex max-w-[720px] flex-col gap-4 text-[17px] leading-relaxed text-muted">
+        <p class="lead">Amitié ist französisch und bedeutet Freundschaft. Genau darum geht es bei uns: Unser Vereinsheim ist der Treffpunkt für Jugendliche, die neue Freundschaften knüpfen oder bestehende pflegen wollen.</p>
+        <p>Das freundschaftliche Miteinander steht auch im Mittelpunkt, wenn wir gemeinsam anpacken und feiern. Durch das Jahr richten wir in der Gemeinde verschiedene Veranstaltungen aus, zum Beispiel das Ringpaschen, das Maibaumstellen, die Dorfhockete, die Ausbildungsmesse und die Irish Party mit Open Stage. Auch das Äffles-Fescht in der Federseehalle Alleshausen kommt von uns.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:hidden">
         <a href="/ueber-uns" class="btn btn-dark">Über den Verein</a>
         <a href="/kontakt" class="btn btn-outline">Kontakt</a>
       </div>
@@ -61,7 +68,7 @@ const poster = [
     <Bild label="Zwei Helfer auf einer Hebebühne am geschmückten Maibaum in Alleshausen" src={maibaum} sizes="(min-width: 768px) 660px, 100vw" class="aspect-square w-full" />
     <div class="flex flex-col gap-4">
       <h2 id="maibaum" class="text-4xl leading-[1.05] md:text-[44px]">Am 30. April steht der Maibaum</h2>
-      <p class="text-[17px] leading-relaxed text-muted">Wir stellen ihn vor Publikum auf und halten danach am Lagerfeuer Maiwacht. Dazu gibt es Speck- und Apfeldinnete frisch aus dem Steinofen im Backhaus.</p>
+      <p class="text-[17px] leading-relaxed text-muted">Wenn der Maibaum aufgestellt wird, kommt das ganze Dorf zusammen. Dazu gibt es frische Dennete aus dem Backhaus und Getränke zugunsten des Kindergartens. So wird aus einem geselligen Abend zugleich ein Beitrag für die Gemeinde.</p>
       <a href="/veranstaltungen/maibaumstellen" class="link self-start">Mehr zum Maibaumstellen</a>
     </div>
   </section>
