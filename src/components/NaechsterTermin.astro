@@ -1,0 +1,54 @@
+---
+import { kommendeKandidaten, formatiere } from '../data/termine';
+
+// Beim Bauen den nächsten Termin bestimmen; im Browser wird das per Skript
+// noch einmal geprüft, damit die Anzeige auch Wochen nach dem Build stimmt.
+const alle = kommendeKandidaten().map((t) => ({ ...t, ...formatiere(t) }));
+const heute = new Date().toISOString().slice(0, 10);
+const naechster = alle.find((t) => t.ende >= heute);
+---
+<section aria-labelledby="naechster" class="shell mt-14">
+  <div class="flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-ink p-7 text-paper md:p-9" data-naechster>
+    <div class="flex flex-wrap items-center gap-7">
+      <div class="flex h-[104px] w-[104px] flex-none flex-col items-center justify-center rounded-[20px] bg-accent">
+        <span class="font-display text-[44px] leading-none font-extrabold" data-feld="tag">{naechster?.tag ?? '–'}</span>
+        <span class="text-sm font-bold tracking-[0.1em]" data-feld="monat">{naechster?.monat ?? ''}</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span id="naechster" class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Nächster Termin<span data-feld="countdown"></span></span>
+        <h2 class="text-[32px] leading-tight md:text-4xl" data-feld="titel">{naechster?.titel ?? 'Neue Termine folgen bald'}</h2>
+        <p class="text-night-muted" data-feld="datum">{naechster ? `${naechster.langMitTag} · Alleshausen` : 'Schaut auf Instagram vorbei.'}</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/termine" class="btn btn-light">Alle Termine</a>
+      <a href="/termine.ics" class="btn btn-outline-light">In Kalender speichern</a>
+    </div>
+  </div>
+  <script type="application/json" data-termine set:html={JSON.stringify(alle)} />
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-naechster]');
+  const daten = document.querySelector('[data-termine]');
+  if (box && daten) {
+    const alle = JSON.parse(daten.textContent || '[]');
+    const jetzt = new Date();
+    const heute = `${jetzt.getFullYear()}-${String(jetzt.getMonth() + 1).padStart(2, '0')}-${String(jetzt.getDate()).padStart(2, '0')}`;
+    const t = alle.find((x: { ende: string }) => x.ende >= heute);
+    const feld = (n: string) => box.querySelector<HTMLElement>(`[data-feld="${n}"]`)!;
+    if (t) {
+      feld('tag').textContent = t.tag;
+      feld('monat').textContent = t.monat;
+      feld('titel').textContent = t.titel;
+      feld('datum').textContent = `${t.langMitTag} · Alleshausen`;
+      const tage = Math.round((new Date(`${t.datum}T00:00:00`).getTime() - new Date(`${heute}T00:00:00`).getTime()) / 86400000);
+      feld('countdown').textContent = tage <= 0 ? ' · heute' : tage === 1 ? ' · morgen' : ` · in ${tage} Tagen`;
+    } else {
+      feld('tag').textContent = '–';
+      feld('monat').textContent = '';
+      feld('titel').textContent = 'Neue Termine folgen bald';
+      feld('datum').textContent = 'Schaut auf Instagram vorbei.';
+    }
+  }
+</script>

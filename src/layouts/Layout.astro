@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { navigation, verein } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Der Amitié-Club ist der Jugendclub aus Alleshausen am Federsee: Maibaumstellen, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und mehr.',
+} = Astro.props;
+const fullTitle = title ? `${title} – ${verein.name}` : verein.name;
+const pfad = Astro.url.pathname.replace(/\/$/, '') || '/';
+const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad === href || pfad.startsWith(`${href}/`));
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f6f3ed" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:image" content={new URL('/logo.png', Astro.site)} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-paper text-ink antialiased">
+    <a href="#inhalt" class="fixed left-3 top-3 z-50 -translate-y-[200%] rounded-lg bg-card px-4 py-3 font-semibold focus:translate-y-0">Zum Inhalt</a>
+
+    <div class="shell">
+      <header class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line py-4">
+        <a href="/" class="flex items-center gap-3 text-ink no-underline">
+          <img src="/logo.png" alt="" width="52" height="52" class="h-[52px] w-[52px] object-contain" />
+          <span class="font-display text-[22px] leading-none font-extrabold tracking-tight">
+            {verein.kurz}<br /><span class="text-sm font-medium tracking-normal text-muted">Alleshausen e.V.</span>
+          </span>
+        </a>
+
+        <details class="group lg:hidden">
+          <summary class="btn btn-outline cursor-pointer list-none px-4 [&::-webkit-details-marker]:hidden">
+            <Icon name="menu" /> Menü
+          </summary>
+          <nav aria-label="Hauptnavigation" class="absolute inset-x-0 top-full z-40 mt-2 flex flex-col gap-1 rounded-3xl border border-line bg-card p-3 shadow-lg">
+            {navigation.map((n) => (
+              <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-2xl px-4 py-3 font-semibold no-underline', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
+            ))}
+            <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class="mt-1 flex items-center gap-2 rounded-2xl border-[1.5px] border-ink px-4 py-3 font-semibold text-ink no-underline"><Icon name="lock" size={16} />Mitglieder</a>
+          </nav>
+        </details>
+
+        <nav aria-label="Hauptnavigation" class="hidden flex-wrap items-center gap-1 lg:flex">
+          {navigation.map((n) => (
+            <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-full px-3.5 py-2.5 text-[15px] font-semibold no-underline', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
+          ))}
+          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['ml-2 inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 text-[15px] font-semibold no-underline', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}><Icon name="lock" size={16} />Mitglieder</a>
+        </nav>
+      </header>
+    </div>
+
+    <main id="inhalt" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-24 bg-ink text-paper">
+      <div class="shell flex flex-wrap justify-between gap-10 pt-14 pb-8">
+        <div class="flex flex-[1_1_280px] items-center gap-4">
+          <img src="/logo.png" alt="" width="64" height="64" class="h-16 w-16 rounded-full bg-paper object-contain p-1.5" />
+          <p class="text-[15px] leading-normal">{verein.name}<br />{verein.strasse}<br />{verein.ort}</p>
+        </div>
+        <div class="flex flex-[1_1_200px] flex-col gap-2 text-[15px]">
+          <span class="text-xs tracking-[0.12em] text-night-muted uppercase">Seiten</span>
+          <a href="/veranstaltungen" class="text-paper">Veranstaltungen</a>
+          <a href="/termine" class="text-paper">Termine</a>
+          <a href="/kontakt" class="text-paper">Kontakt</a>
+          <a href="/impressum" class="text-paper">Impressum</a>
+          <a href="/datenschutz" class="text-paper">Datenschutz</a>
+        </div>
+        <div class="flex flex-[1_1_200px] flex-col gap-2 text-[15px]">
+          <span class="text-xs tracking-[0.12em] text-night-muted uppercase">Folgt uns</span>
+          <a href={verein.social.instagram} class="inline-flex items-center gap-2 text-paper"><Icon name="instagram" />Instagram</a>
+          <a href={verein.social.facebook} class="inline-flex items-center gap-2 text-paper"><Icon name="facebook" />Facebook</a>
+        </div>
+      </div>
+      <div class="shell pb-8 text-[13px] text-night-muted"><p class="border-t border-night-line pt-5">© {new Date().getFullYear()} {verein.name}</p></div>
+    </footer>
+  </body>
+</html>

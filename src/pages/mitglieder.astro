@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { verein } from '../data/site';
+---
+<Layout title="Mitgliederbereich" description="Mitgliederbereich des Amitié-Clubs Alleshausen.">
+  <section class="shell flex flex-wrap items-center gap-12 pt-[72px]">
+    <div class="flex flex-[1_1_380px] flex-col gap-[18px]">
+      <span class="eyebrow">Nur für Mitglieder</span>
+      <h1 class="text-[clamp(44px,6vw,72px)] leading-none">Mitgliederbereich</h1>
+      <p class="lead">Interne Infos, Dokumente und Mitgliederdaten. Zugang bekommt ihr von der Vorstandschaft.</p>
+    </div>
+    <div class="card flex max-w-[460px] flex-[1_1_380px] flex-col gap-4 rounded-[28px] p-8">
+      <span class="flex h-12 w-12 items-center justify-center rounded-full bg-cream text-ink"><Icon name="lock" size={22} /></span>
+      <h2 class="text-[26px]">Bald wieder da</h2>
+      <p class="leading-relaxed text-muted">Der Mitgliederbereich zieht gerade von der alten Website um und ist noch nicht freigeschaltet. Wenn ihr in der Zwischenzeit etwas braucht, meldet euch bei der Vorstandschaft.</p>
+      <a href={`mailto:${verein.mail.vorstand}`} class="btn btn-dark self-start">Vorstandschaft anschreiben</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,7 @@
+---
+// Markiert eine noch ungeklärte Angabe gut sichtbar. Vor dem Livegang
+// müssen alle <Offen>-Stellen ersetzt sein: `grep -rn "<Offen" src`.
+interface Props { hinweis?: string }
+const { hinweis } = Astro.props;
+---
+<mark class="rounded-md bg-accent/15 px-1.5 py-0.5 font-semibold text-accent-dark" title={hinweis}>[offen: <slot />]</mark>
