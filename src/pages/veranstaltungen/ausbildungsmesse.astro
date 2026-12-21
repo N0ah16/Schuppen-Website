@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
 import Zurueck from '../../components/Zurueck.astro';
+import TerminUndKalender from '../../components/TerminUndKalender.astro';
+import { veranstaltungen } from '../../data/veranstaltungen';
 import poster from '../../assets/bilder/ausbildungsmesse-2027.jpg';
 import { terminFuer, formatiere } from '../../data/termine';
 
@@ -12,6 +14,7 @@ const fakten = [
   { label: 'Ort', wert: 'Campus im Grünen, Im Grund 108, 88422 Alleshausen' },
   { label: 'Schirmherr', wert: 'Thomas Dörflinger, MdL' },
 ].filter((f) => f.wert);
+const ev = veranstaltungen.find((v) => v.slug === 'ausbildungsmesse')!;
 ---
 <Layout title="Ausbildungsmesse" description="Ausbildungsmesse „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen Alleshausen, seit 2012.">
   <Zurueck />
@@ -21,6 +24,7 @@ const fakten = [
       <h1 class="text-[clamp(30px,9.4vw,84px)] leading-[.95]">Ausbildungsmesse</h1>
       <p class="font-display text-2xl font-bold">„Arbeit ist Zukunft – informiere dich jetzt!“</p>
       <p class="lead">Seit 2012 organisieren wir jedes Jahr im November die Ausbildungsmesse im Campus im Grünen in Alleshausen. Betriebe aus der Region stellen ihre Ausbildungsberufe vor, Schülerinnen und Schüler können direkt ins Gespräch kommen.</p>
+      <TerminUndKalender ev={ev} />
       <div class="flex flex-wrap gap-3">
         <a href="https://www.arbeit-ist-zukunft.de/" class="btn btn-accent">Aussteller &amp; Infos auf arbeit-ist-zukunft.de</a>
       </div>

@@ -1,0 +1,37 @@
+---
+// Einfache Infoseite für alle Veranstaltungen mit `info` in veranstaltungen.ts.
+import Layout from '../../layouts/Layout.astro';
+import Bild from '../../components/Bild.astro';
+import Zurueck from '../../components/Zurueck.astro';
+import TerminUndKalender from '../../components/TerminUndKalender.astro';
+import { veranstaltungen, type Veranstaltung } from '../../data/veranstaltungen';
+
+export function getStaticPaths() {
+  return veranstaltungen.filter((ev) => ev.info).map((ev) => ({ params: { slug: ev.slug }, props: { ev } }));
+}
+const { ev } = Astro.props as { ev: Veranstaltung };
+const info = ev.info!;
+---
+<Layout title={ev.titel} description={ev.text}>
+  <Zurueck />
+  <section class="shell mt-5 grid items-start gap-10 md:grid-cols-2">
+    <div class="flex min-w-0 flex-col gap-5">
+      <h1 class="text-[clamp(32px,9vw,72px)] leading-none md:text-[clamp(32px,4.2vw,56px)]">{ev.titel}</h1>
+      {info.absaetze.map((a) => <p class="lead">{a}</p>)}
+      <TerminUndKalender ev={ev} />
+      {info.programm && (
+        <dl class="card mt-2 overflow-hidden">
+          {info.programm.map((p) => (
+            <div class="flex flex-col gap-1 border-b border-cream px-6 py-4 last:border-0">
+              <dt class="font-bold text-accent">{p.wann}</dt>
+              <dd class="text-[17px]">{p.was}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+    <div class:list={['grid gap-4', ev.bilder.length > 1 && 'grid-cols-2']}>
+      {ev.bilder.map((b) => <Bild label={b.text} src={b.foto} sofort rund="rounded-2xl" class={b.foto ? 'h-auto w-full' : 'aspect-[5/4] w-full'} />)}
+    </div>
+  </section>
+</Layout>

@@ -1,9 +1,10 @@
 ---
 import { kommendeKandidaten, formatiere } from '../data/termine';
+import { icsPfad } from '../data/kalender';
 
 // Beim Bauen den nächsten Termin bestimmen; im Browser wird das per Skript
 // noch einmal geprüft, damit die Anzeige auch Wochen nach dem Build stimmt.
-const alle = kommendeKandidaten().map((t) => ({ ...t, ...formatiere(t) }));
+const alle = kommendeKandidaten().map((t) => ({ ...t, ...formatiere(t), ics: icsPfad([t]) }));
 const heute = new Date().toISOString().slice(0, 10);
 const naechster = alle.find((t) => t.ende >= heute);
 ---
@@ -22,7 +23,7 @@ const naechster = alle.find((t) => t.ende >= heute);
     </div>
     <div class="flex flex-wrap gap-3">
       <a href="/termine" class="btn btn-light">Alle Termine</a>
-      <a href="/termine.ics" class="btn btn-outline-light">In Kalender speichern</a>
+      <a href={naechster?.ics ?? '/termine.ics'} download data-feld="ics" class="btn btn-outline-light">In den Kalender</a>
     </div>
   </div>
   <script type="application/json" data-termine set:html={JSON.stringify(alle)} />
@@ -38,6 +39,7 @@ const naechster = alle.find((t) => t.ende >= heute);
     const t = alle.find((x: { ende: string }) => x.ende >= heute);
     const feld = (n: string) => box.querySelector<HTMLElement>(`[data-feld="${n}"]`)!;
     if (t) {
+      feld('ics').setAttribute('href', t.ics);
       feld('tag').textContent = t.tag;
       feld('monat').textContent = t.monat;
       feld('titel').textContent = t.titel;
@@ -45,6 +47,7 @@ const naechster = alle.find((t) => t.ende >= heute);
       const tage = Math.round((new Date(`${t.datum}T00:00:00`).getTime() - new Date(`${heute}T00:00:00`).getTime()) / 86400000);
       feld('countdown').textContent = tage <= 0 ? ' · heute' : tage === 1 ? ' · morgen' : ` · in ${tage} Tagen`;
     } else {
+      feld('ics').hidden = true;
       feld('tag').textContent = '–';
       feld('monat').textContent = '';
       feld('titel').textContent = 'Neue Termine folgen bald';

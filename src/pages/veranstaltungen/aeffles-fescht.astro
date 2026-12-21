@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
 import Galerie from '../../components/Galerie.astro';
 import Zurueck from '../../components/Zurueck.astro';
+import TerminUndKalender from '../../components/TerminUndKalender.astro';
+import { veranstaltungen } from '../../data/veranstaltungen';
 import Icon from '../../components/Icon.astro';
 import poster from '../../assets/bilder/aeffles-fescht-2027.jpg';
 import { terminFuer, formatiere } from '../../data/termine';
@@ -16,6 +18,7 @@ const fakten = [
   { label: 'Bars', wert: 'Weizenstand, Schnaps-Bar, Cocktail-Bar, Kurze-Bar' },
 ];
 const bilder = Array.from({ length: 9 }, (_, i) => ({ label: `Impression ${i + 1}` }));
+const ev = veranstaltungen.find((v) => v.slug === 'aeffles-fescht')!;
 ---
 <Layout title="Äffles-Fescht" description="Das Äffles-Fescht in der Federseehalle Alleshausen: DJs Luke Miller & Philhouse, vier Bars, Affen-Tänzer. Einlass ab 16.">
   <Zurueck />
@@ -24,6 +27,7 @@ const bilder = Array.from({ length: 9 }, (_, i) => ({ label: `Impression ${i + 1
       <span class="eyebrow">Party · jedes Jahr Anfang Oktober</span>
       <h1 class="text-[clamp(48px,7vw,88px)] leading-[.95]">Äffles-Fescht</h1>
       <p class="lead">Einmal im Jahr wird die Federseehalle zum Affenhaus. DJs Luke Miller &amp; Philhouse legen auf, verkleidete Affen tanzen auf der Bar und jeder 10. Gast bekommt am Eingang ein Stoff-Äffchen geschenkt.</p>
+      <TerminUndKalender ev={ev} />
       <dl class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {fakten.map((f) => (
           <div class="card flex flex-col gap-1 rounded-[18px] p-[18px]">

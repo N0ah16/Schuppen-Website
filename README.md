@@ -21,7 +21,7 @@ npm run preview   # gebaute Seite ansehen
 |---|---|
 | Vereinsdaten, Adresse, Vorstand, Mail, Social Links | `src/data/site.ts` |
 | Termine je Jahr (Startseite, Terminseiten, Kalenderdatei) | `src/data/termine.ts` |
-| Veranstaltungskacheln | `src/data/veranstaltungen.ts` |
+| Veranstaltungskacheln und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |

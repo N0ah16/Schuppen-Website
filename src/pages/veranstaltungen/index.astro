@@ -1,26 +1,23 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
-import { veranstaltungen, kategorien } from '../../data/veranstaltungen';
+import Icon from '../../components/Icon.astro';
+import { veranstaltungen } from '../../data/veranstaltungen';
 ---
-<Layout title="Veranstaltungen" description="Alle Feste des Amitié-Clubs Alleshausen: Ringpaschen, Maibaumstellen, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und Open Stage & Irish Party.">
-  <section class="shell flex flex-col gap-4 pt-14">
-    <span class="eyebrow">Das ganze Jahr über</span>
-    <h1 class="text-[clamp(32px,10vw,76px)] leading-none">Veranstaltungen</h1>
-    <p class="lead max-w-[640px]">Vom Ringpaschen im Februar bis zur Irish Party an Weihnachten. Hier findet ihr alle Feste, die wir organisieren, mit Infos, Flyern und Bildern.</p>
+<Layout title="Veranstaltungen" description="Alle Feste des Amitié-Clubs Alleshausen: Ringpaschen, Maibaumstellen, Feierabendhockete, Cocktailparty, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und Irish Party.">
+  <section class="shell-breit flex flex-wrap items-end justify-between gap-6 pt-14">
+    <div class="flex flex-col gap-4">
+      <h1 class="text-[clamp(32px,10vw,76px)] leading-none">Veranstaltungen</h1>
+      <p class="lead max-w-[640px]">Vom Ringpaschen im Februar bis zur Irish Party an Weihnachten: Hier findet ihr alles, was wir übers Jahr organisieren.</p>
+    </div>
+    <a href="/termine.ics" download class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
   </section>
 
-  <div role="group" aria-label="Nach Art filtern" class="shell mt-8 hidden flex-wrap gap-2" data-filter>
-    {['Alle', ...kategorien].map((k, i) => (
-      <button type="button" data-kat={k} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 cursor-pointer rounded-full border-[1.5px] border-line px-[18px] py-2.5 text-[15px] font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{k}</button>
-    ))}
-  </div>
-
-  <section aria-label="Veranstaltungen" class="shell mt-7 grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-5" data-liste>
-    {veranstaltungen.map((ev) => <EventCard ev={ev} mitKategorie ueberschrift="h2" />)}
+  <section aria-label="Veranstaltungen" class="shell-breit mt-10 grid grid-flow-dense gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {veranstaltungen.map((ev) => <EventCard ev={ev} />)}
   </section>
 
-  <section aria-labelledby="archiv" class="shell mt-24">
+  <section aria-labelledby="archiv" class="shell-breit mt-24">
     <div class="flex flex-wrap gap-10 rounded-[28px] bg-ink p-8 text-paper md:p-10">
       <div class="flex flex-[1_1_360px] flex-col gap-3.5">
         <span class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Archiv</span>
@@ -39,19 +36,3 @@ import { veranstaltungen, kategorien } from '../../data/veranstaltungen';
     </div>
   </section>
 </Layout>
-
-<script>
-  const filter = document.querySelector<HTMLElement>('[data-filter]');
-  const karten = [...document.querySelectorAll<HTMLElement>('[data-liste] [data-kategorie]')];
-  if (filter) {
-    filter.classList.replace('hidden', 'flex');
-    const knoepfe = [...filter.querySelectorAll<HTMLButtonElement>('button')];
-    knoepfe.forEach((b) =>
-      b.addEventListener('click', () => {
-        const kat = b.dataset.kat;
-        knoepfe.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        karten.forEach((k) => (k.hidden = kat !== 'Alle' && k.dataset.kategorie !== kat));
-      }),
-    );
-  }
-</script>
