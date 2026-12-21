@@ -12,7 +12,7 @@ const H = ueberschrift;
   class:list={['card flex flex-col overflow-hidden text-ink no-underline', ev.href && 'transition-shadow hover:shadow-lg']}
   {...(ev.extern ? { rel: 'noopener' } : {})}
 >
-  <Bild label={ev.bild} rund="rounded-none" class="h-48" />
+  <Bild label={ev.bild} src={ev.foto} rund="rounded-none" sizes="(min-width: 700px) 380px, 100vw" ganz={ev.ganz} class="aspect-[3/2] w-full" />
   <div class="flex flex-1 flex-col gap-2 p-[22px]">
     <div class="flex items-center justify-between gap-2">
       <span class="text-[13px] font-bold tracking-[0.06em] text-accent uppercase">{ev.wann}</span>

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
 import Galerie from '../../components/Galerie.astro';
 import Zurueck from '../../components/Zurueck.astro';
+import foto from '../../assets/bilder/maibaumstellen.jpg';
 
 const bilder = Array.from({ length: 6 }, (_, i) => ({ label: `Maibaumstellen 2024 · Bild ${i + 1}` }));
 ---
@@ -11,11 +12,11 @@ const bilder = Array.from({ length: 6 }, (_, i) => ({ label: `Maibaumstellen 202
   <section class="shell mt-5 flex flex-wrap items-start gap-10">
     <div class="flex flex-[1_1_520px] flex-col gap-5">
       <span class="eyebrow">Tradition · jedes Jahr am 30. April</span>
-      <h1 class="text-[clamp(48px,7vw,88px)] leading-[.95]">Maibaumstellen</h1>
+      <h1 class="text-[clamp(36px,11vw,88px)] leading-[.95]">Maibaumstellen</h1>
       <p class="lead">Jedes Jahr stellen wir den Maibaum vor Publikum auf. Danach halten wir die Maiwacht mit Lagerfeuer, damit der Baum auch am nächsten Morgen noch steht.</p>
       <p class="text-[17px] leading-relaxed text-muted">Für das leibliche Wohl sorgen die Backfrauen mit Speck- und Apfeldinnete frisch aus dem Steinofen im Backhaus. Ein großes Dankeschön an alle Helferinnen und Helfer, die Ringe und Girlanden binden.</p>
     </div>
-    <Bild label="Einladung Maibaumstellen 2025" rund="rounded-3xl" class="aspect-[3/4] w-full max-w-[440px] flex-[1_1_360px]" />
+    <Bild label="Zwei Helfer auf einer Hebebühne am geschmückten Maibaum in Alleshausen" src={foto} sofort rund="rounded-3xl" class="aspect-[4/5] w-full min-w-0 max-w-[520px] flex-[1_1_360px]" />
   </section>
 
   <section aria-labelledby="bilder" class="shell mt-24 flex flex-col gap-6">

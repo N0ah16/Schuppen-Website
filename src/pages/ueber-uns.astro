@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Bild from '../components/Bild.astro';
+import mitglieder from '../assets/bilder/mitglieder.jpg';
 import { verein } from '../data/site';
 
 const aufgaben = [
@@ -17,7 +18,7 @@ const aufgaben = [
   </section>
 
   <section class="shell mt-12">
-    <Bild label="Foto: Hütte 2024 – Gruppenbild" class="h-[280px] md:h-[440px]" />
+    <Bild label="Die Mitglieder des Amitié-Clubs vor einer alten Scheune" src={mitglieder} sofort sizes="(min-width: 1160px) 1112px, 100vw" class="aspect-[3/2] w-full object-[50%_80%] md:aspect-[16/9]" />
   </section>
 
   <section aria-labelledby="tun" class="shell mt-24 flex flex-col gap-7">

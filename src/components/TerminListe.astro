@@ -1,10 +1,10 @@
 ---
 import Icon from './Icon.astro';
-import { termine, jahre, aktuellesJahr, formatiere } from '../data/termine';
+import { termine, jahre, formatiere } from '../data/termine';
 interface Props { jahr: number }
 const { jahr } = Astro.props;
 const liste = termine[jahr].map((t) => ({ ...t, ...formatiere(t) }));
-const href = (j: number) => (j === aktuellesJahr ? '/termine' : `/termine/${j}`);
+const href = (j: number) => `/termine/${j}`;
 ---
 <section class="shell flex flex-wrap items-end justify-between gap-6 pt-14">
   <div class="flex max-w-[640px] flex-col gap-4">
@@ -31,7 +31,7 @@ const href = (j: number) => (j === aktuellesJahr ? '/termine' : `/termine/${j}`)
           </div>
           <div class="flex flex-[1_1_240px] flex-col gap-1">
             <span class="text-xl font-bold">{t.titel}</span>
-            <span class="text-sm text-muted">{t.wochentag}{t.ort && ` · ${t.ort}`}</span>
+            <span class="text-sm text-muted">{[t.wochentag, t.uhrzeit, t.ort].filter(Boolean).join(' · ')}</span>
           </div>
           <span class="hidden rounded-full px-3 py-1 text-[13px] font-bold" data-status></span>
         </li>
