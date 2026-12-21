@@ -1,20 +1,80 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { verein } from '../data/site';
 ---
 <Layout title="Mitgliederbereich" description="Mitgliederbereich des Amitié-Clubs Alleshausen.">
-  <section class="shell flex flex-wrap items-center gap-12 pt-[72px]">
+  <section data-anmeldung class="shell-breit flex flex-wrap items-center gap-12 pt-14">
     <div class="flex flex-[1_1_380px] flex-col gap-[18px]">
-      <span class="eyebrow">Nur für Mitglieder</span>
-      <h1 class="text-[clamp(30px,9vw,72px)] leading-none">Mitgliederbereich</h1>
-      <p class="lead">Interne Infos, Dokumente und Mitgliederdaten. Zugang bekommt ihr von der Vorstandschaft.</p>
+      <h1 class="text-[clamp(30px,9vw,84px)] leading-none">Mitgliederbereich</h1>
+      <p class="lead max-w-[560px]">Dokumente, Jahreskalender, Wirtsteams und alles, was ihr als Mitglieder braucht. Das Passwort bekommt ihr von der Vorstandschaft.</p>
     </div>
-    <div class="card flex max-w-[460px] flex-[1_1_380px] flex-col gap-4 rounded-[28px] p-8">
+    <form method="post" class="card flex w-full max-w-[480px] flex-[1_1_380px] flex-col gap-4 rounded-[28px] p-6 md:p-8">
       <span class="flex h-12 w-12 items-center justify-center rounded-full bg-cream text-ink"><Icon name="lock" size={22} /></span>
-      <h2 class="text-[26px]">Bald wieder da</h2>
-      <p class="leading-relaxed text-muted">Der Mitgliederbereich zieht gerade von der alten Website um und ist noch nicht freigeschaltet. Wenn ihr in der Zwischenzeit etwas braucht, meldet euch bei der Vorstandschaft.</p>
-      <a href={`mailto:${verein.mail.vorstand}`} class="btn btn-dark self-start">Vorstandschaft anschreiben</a>
-    </div>
+      <label class="flex flex-col gap-2 font-semibold">Passwort
+        <input class="field" type="password" name="passwort" required autocomplete="current-password" autocapitalize="none" aria-describedby="meldung" />
+      </label>
+      <p id="meldung" role="alert" class="font-semibold text-accent empty:hidden"></p>
+      <button type="submit" class="btn btn-dark cursor-pointer self-start disabled:opacity-60">Anmelden</button>
+      <noscript><p class="text-muted">Für die Anmeldung muss JavaScript eingeschaltet sein.</p></noscript>
+    </form>
   </section>
+
+  <div data-bereich hidden class="shell-breit pt-14">
+    <div class="flex flex-wrap items-end justify-between gap-5">
+      <h1 tabindex="-1" class="text-[clamp(30px,9vw,84px)] leading-none outline-none">Mitgliederbereich</h1>
+      <button type="button" data-abmelden class="btn btn-outline cursor-pointer">Abmelden</button>
+    </div>
+    <div data-inhalt></div>
+  </div>
 </Layout>
+
+<script>
+  import { baue } from '../scripts/mitglieder';
+
+  const API = '/api/mitglieder';
+  const anmeldung = document.querySelector<HTMLElement>('[data-anmeldung]')!;
+  const bereich = document.querySelector<HTMLElement>('[data-bereich]')!;
+  const form = anmeldung.querySelector('form')!;
+  const feld = form.querySelector('input')!;
+  const knopf = form.querySelector('button')!;
+  const meldung = form.querySelector<HTMLElement>('#meldung')!;
+
+  function zeige(daten: Parameters<typeof baue>[0]) {
+    bereich.querySelector('[data-inhalt]')!.replaceChildren(...baue(daten));
+    anmeldung.hidden = true;
+    bereich.hidden = false;
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    knopf.disabled = true;
+    meldung.textContent = '';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passwort: feld.value }) });
+      if (r.ok) {
+        zeige(await r.json());
+        form.reset();
+        bereich.querySelector('h1')!.focus();
+      } else if (r.status === 401) {
+        meldung.textContent = 'Das Passwort stimmt nicht. Achtet auf Groß- und Kleinschreibung.';
+        feld.select();
+      } else if (r.status === 429) {
+        meldung.textContent = 'Zu viele Versuche. Bitte wartet eine Minute.';
+      } else {
+        meldung.textContent = 'Der Mitgliederbereich ist gerade nicht erreichbar. Bitte versucht es später noch einmal.';
+      }
+    } catch {
+      meldung.textContent = 'Keine Verbindung. Bitte prüft euer Internet und versucht es noch einmal.';
+    }
+    knopf.disabled = false;
+  });
+
+  bereich.querySelector('[data-abmelden]')!.addEventListener('click', async () => {
+    await fetch(API, { method: 'DELETE' }).catch(() => {});
+    location.href = '/mitglieder';
+  });
+
+  // Wer schon angemeldet ist, sieht den Bereich sofort.
+  fetch(API).then(async (r) => { if (r.ok) zeige(await r.json()); }).catch(() => {});
+</script>
