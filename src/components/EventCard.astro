@@ -1,25 +1,27 @@
 ---
 import Bild from './Bild.astro';
+import TerminUndKalender from './TerminUndKalender.astro';
 import type { Veranstaltung } from '../data/veranstaltungen';
-interface Props { ev: Veranstaltung; mitKategorie?: boolean; ueberschrift?: 'h2' | 'h3' }
-const { ev, mitKategorie = false, ueberschrift = 'h3' } = Astro.props;
-const Tag = ev.href ? 'a' : 'div';
-const H = ueberschrift;
+interface Props { ev: Veranstaltung }
+const { ev } = Astro.props;
+const zuZweit = ev.bilder.length > 1;
+const text = 'flex flex-col gap-3 p-6';
 ---
-<Tag
-  href={ev.href}
-  data-kategorie={ev.kategorie}
-  class:list={['card flex flex-col overflow-hidden text-ink no-underline', ev.href && 'transition-shadow hover:shadow-lg']}
-  {...(ev.extern ? { rel: 'noopener' } : {})}
->
-  <Bild label={ev.bild} src={ev.foto} rund="rounded-none" sizes="(min-width: 700px) 380px, 100vw" ganz={ev.ganz} class="aspect-[3/2] w-full" />
-  <div class="flex flex-1 flex-col gap-2 p-[22px]">
-    <div class="flex items-center justify-between gap-2">
-      <span class="text-[13px] font-bold tracking-[0.06em] text-accent uppercase">{ev.wann}</span>
-      {mitKategorie && <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-muted">{ev.kategorie}</span>}
-    </div>
-    <H class="text-[26px]">{ev.titel}</H>
-    <p class="text-[15px] leading-normal text-muted">{ev.text}</p>
-    {mitKategorie && <span class:list={['mt-auto pt-2 text-[15px] font-semibold', ev.href ? 'text-accent' : 'text-muted']}>{ev.cta}</span>}
+<article class:list={['card grid overflow-hidden', ev.breit && 'md:col-span-2', zuZweit ? 'md:grid-cols-[3fr_2fr] md:items-stretch' : 'grid-rows-[1fr_auto]']}>
+  <div style={ev.grund && `background:${ev.grund}`} class:list={['flex items-center justify-center', zuZweit && 'p-1']}>
+    {ev.bilder.map((b) => (
+      <Bild
+        label={b.text}
+        src={b.foto}
+        rund="rounded-none"
+        sizes={ev.breit && !zuZweit ? '(min-width: 768px) 900px, 100vw' : '(min-width: 768px) 440px, 100vw'}
+        class={ev.grund ? 'h-auto min-w-0 flex-1' : 'aspect-[5/4] h-full w-full'}
+      />
+    ))}
   </div>
-</Tag>
+  <div class:list={[text, zuZweit && 'md:justify-center']}>
+    <h2 class="text-[28px] leading-tight"><a href={`/veranstaltungen/${ev.slug}`} class="text-ink no-underline hover:text-accent">{ev.titel}</a></h2>
+    <p class:list={['leading-normal text-muted', !ev.breit && 'md:min-h-[3em]']}>{ev.text}</p>
+    <TerminUndKalender ev={ev} mitInfos />
+  </div>
+</article>

@@ -4,8 +4,14 @@ export type Termin = { datum: string; bis?: string; titel: string; uhrzeit?: str
 
 export const termine: Record<number, Termin[]> = {
   2027: [
+    { datum: '2027-02-28', titel: 'Ringpaschen' },
+    { datum: '2027-04-30', titel: 'Maibaumstellen' },
+    // Feierabendhockete: im Juni, Datum steht noch nicht fest.
+    { datum: '2027-07-31', titel: 'Cocktailparty', uhrzeit: 'ab 20 Uhr', ort: 'Schuppen' },
+    { datum: '2027-08-01', titel: 'Dorfhockete', uhrzeit: 'ab 10 Uhr', ort: 'Schuppen' },
     { datum: '2027-10-08', titel: 'Äffles-Fescht', uhrzeit: 'ab 20 Uhr', ort: 'Federseehalle' },
     { datum: '2027-11-12', titel: 'Ausbildungsmesse', uhrzeit: '8 bis 15 Uhr', ort: 'Campus im Grünen' },
+    { datum: '2027-12-26', titel: 'Irish Party mit Open Stage', ort: 'Schuppen' },
   ],
   2026: [
     { datum: '2026-02-22', titel: 'Ringpaschen' },
@@ -14,7 +20,7 @@ export const termine: Record<number, Termin[]> = {
     { datum: '2026-08-01', bis: '2026-08-02', titel: 'Dorfhockete' },
     { datum: '2026-10-09', titel: 'Äffles-Fescht', ort: 'Federseehalle' },
     { datum: '2026-11-06', titel: 'Ausbildungsmesse' },
-    { datum: '2026-12-26', titel: 'Open Stage & Irish Party' },
+    { datum: '2026-12-26', titel: 'Irish Party mit Open Stage', uhrzeit: '20 Uhr', ort: 'Schuppen' },
   ],
   2025: [
     { datum: '2025-03-09', titel: 'Ringpaschen' },

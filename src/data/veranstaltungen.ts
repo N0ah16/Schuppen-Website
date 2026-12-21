@@ -2,91 +2,104 @@ import type { ImageMetadata } from 'astro';
 import aeffles from '../assets/bilder/aeffles-fescht-2027.jpg';
 import messe from '../assets/bilder/ausbildungsmesse-2027.jpg';
 import maibaum from '../assets/bilder/maibaumstellen.jpg';
-
-export type Kategorie = 'Tradition' | 'Party' | 'Für die Region';
+import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
+import dorfhockete from '../assets/bilder/dorfhockete-2027.jpg';
+import irish from '../assets/bilder/irish-party.jpg';
+import feierabend from '../assets/bilder/feierabendhockete.jpg';
 
 export type Veranstaltung = {
   titel: string;
-  wann: string;
-  kategorie: Kategorie;
+  /** Adresse der Infoseite: /veranstaltungen/<slug> */
+  slug: string;
+  /** Titel der zugehörigen Einträge in termine.ts. Datum und Kalenderdatei kommen von dort. */
+  termine: string[];
+  /** Steht auf der Kachel, solange kein kommender Termin eingetragen ist. */
+  ohneTermin: string;
   text: string;
-  /** Bildbeschreibung bzw. Text auf dem Platzhalter */
-  bild: string;
-  foto?: ImageMetadata;
-  /** Bild ganz zeigen statt zuschneiden, z. B. bei breiten Postern */
-  ganz?: boolean;
-  href?: string;
-  extern?: boolean;
-  cta: string;
+  bilder: { foto?: ImageMetadata; text: string }[];
+  /** Doppelt breite Kachel */
+  breit?: boolean;
+  /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
+  grund?: string;
+  /** Inhalt der einfachen Infoseite. Fehlt er, gibt es eine eigene Seite in src/pages/veranstaltungen/. */
+  info?: { absaetze: string[]; programm?: { wann: string; was: string }[] };
 };
 
 export const veranstaltungen: Veranstaltung[] = [
   {
     titel: 'Ringpaschen',
-    wann: 'Februar / März',
-    kategorie: 'Tradition',
+    slug: 'ringpaschen',
+    termine: ['Ringpaschen'],
+    ohneTermin: 'Februar / März, Datum folgt',
     text: 'Der Auftakt ins Vereinsjahr.',
-    bild: 'Foto Ringpaschen folgt',
-    cta: 'Termin ansehen',
-    href: '/termine',
+    bilder: [{ text: 'Foto Ringpaschen folgt' }],
+    info: { absaetze: ['Mit dem Ringpaschen starten wir jedes Jahr ins Vereinsjahr.', 'Weitere Infos folgen.'] },
   },
   {
     titel: 'Maibaumstellen',
-    wann: '30. April',
-    kategorie: 'Tradition',
-    text: 'Maibaum vor Publikum, danach Maiwacht am Lagerfeuer. Die Backfrauen backen Speck- und Apfeldinnete im Steinofen.',
-    bild: 'Geschmückter Maibaum in Alleshausen vor blauem Abendhimmel',
-    foto: maibaum,
-    href: '/veranstaltungen/maibaumstellen',
-    cta: 'Bilder & Einladung',
+    slug: 'maibaumstellen',
+    termine: ['Maibaumstellen'],
+    ohneTermin: '30. April',
+    text: 'Erst der Baum, dann die Maiwacht am Lagerfeuer, dazu Dinnete aus dem Steinofen.',
+    bilder: [{ foto: maibaum, text: 'Geschmückter Maibaum in Alleshausen vor blauem Abendhimmel' }],
   },
   {
-    titel: 'Cocktailparty',
-    wann: 'Sommer',
-    kategorie: 'Party',
-    text: 'Cocktails und gute Musik im Sommer.',
-    bild: 'Flyer: Cocktailparty 2026',
-    cta: 'Infos folgen',
+    titel: 'Feierabendhockete',
+    slug: 'feierabendhockete',
+    termine: ['Feierabendhockete'],
+    ohneTermin: 'Juni 2027, Datum folgt',
+    text: 'Nach der Arbeit in den Schuppen: kühle Getränke und Musik.',
+    bilder: [{ foto: feierabend, text: 'Flyer Schuppen Feierabendhockete' }],
+    info: { absaetze: ['Nach der Arbeit in den Schuppen: Bei der Feierabendhockete gibt es kühle Getränke und Musik.', 'Das genaue Datum im Juni 2027 und weitere Infos folgen.'] },
   },
   {
-    titel: 'Dorfhockete',
-    wann: 'Anfang August',
-    kategorie: 'Tradition',
-    text: 'Zwei Tage gemütliches Beisammensein mitten im Dorf.',
-    bild: 'Flyer: Dorfhockete 2026',
-    href: '/termine',
-    cta: 'Termin ansehen',
+    titel: 'Cocktailparty & Dorfhockete',
+    slug: 'cocktailparty-dorfhockete',
+    termine: ['Cocktailparty', 'Dorfhockete'],
+    ohneTermin: 'Sommer, Datum folgt',
+    text: 'Zwei Tage hintereinander im Schuppen: samstags Cocktails, sonntags Frühschoppen, Mittagessen, Kaffee und Kuchen.',
+    bilder: [
+      { foto: cocktail, text: 'Flyer Schuppen Cocktailparty am 31. Juli 2027, ab 20 Uhr' },
+      { foto: dorfhockete, text: 'Flyer Schuppen Dorfhockete am 1. August 2027, ab 10 Uhr' },
+    ],
+    breit: true,
+    grund: '#d16123',
+    info: {
+      absaetze: ['Ein Wochenende, zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.', 'Der Amitié-Club freut sich auf euer Kommen!'],
+      programm: [
+        { wann: 'Samstag, ab 20 Uhr', was: 'Cocktailparty' },
+        { wann: 'Sonntag, ab 10 Uhr', was: 'Dorfhockete mit Frühschoppen, Mittagessen, Kaffee und Kuchen' },
+        { wann: 'Sonntag, ab 17 Uhr', was: 'Wurstsalat' },
+      ],
+    },
   },
   {
     titel: 'Äffles-Fescht',
-    wann: 'Anfang Oktober',
-    kategorie: 'Party',
+    slug: 'aeffles-fescht',
+    termine: ['Äffles-Fescht'],
+    ohneTermin: 'Anfang Oktober, Datum folgt',
     text: 'DJs, vier Bars und Affen-Tänzer in der Federseehalle. Ab 16.',
-    bild: 'Poster Äffles-Fescht am 8. Oktober 2027',
-    foto: aeffles,
-    href: '/veranstaltungen/aeffles-fescht',
-    cta: 'Alle Infos',
+    bilder: [{ foto: aeffles, text: 'Poster Äffles-Fescht am 8. Oktober 2027' }],
+    grund: '#04140c',
   },
   {
     titel: 'Ausbildungsmesse',
-    wann: 'Anfang November',
-    kategorie: 'Für die Region',
+    slug: 'ausbildungsmesse',
+    termine: ['Ausbildungsmesse'],
+    ohneTermin: 'Anfang November, Datum folgt',
     text: 'Seit 2012: „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen.',
-    bild: 'Poster Ausbildungsmesse am 12. November 2027',
-    foto: messe,
-    ganz: true,
-    href: '/veranstaltungen/ausbildungsmesse',
-    cta: 'Alle Infos',
+    bilder: [{ foto: messe, text: 'Poster Ausbildungsmesse am 12. November 2027' }],
+    breit: true,
+    grund: '#ffffff',
   },
   {
-    titel: 'Open Stage & Irish Party',
-    wann: '26. Dezember',
-    kategorie: 'Party',
-    text: 'Offene Bühne für Musiker aus der Gegend, danach Irish Party.',
-    bild: 'Foto Open Stage folgt',
-    href: '/termine',
-    cta: 'Termin ansehen',
+    titel: 'Irish Party',
+    slug: 'irish-party',
+    termine: ['Irish Party mit Open Stage'],
+    ohneTermin: '26. Dezember',
+    text: 'Irish Party im Schuppen mit Open Stage: Zeig dein Talent auf der Bühne!',
+    bilder: [{ foto: irish, text: 'Flyer Irish Party im Schuppen am 26. Dezember, 20 Uhr, mit Open Stage' }],
+    grund: '#efe6cf',
+    info: { absaetze: ['Am 2. Weihnachtsfeiertag wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'] },
   },
 ];
-
-export const kategorien: Kategorie[] = ['Tradition', 'Party', 'Für die Region'];
