@@ -10,12 +10,10 @@ export const verein = {
   ],
   mail: {
     vorstand: 'vorstandschaft@amitie-club.de',
-    webmaster: 'webmaster@amitie-club.de',
   },
   social: {
     instagram: 'https://www.instagram.com/amitie_club_1972/',
     instagramHandle: '@amitie_club_1972',
-    facebook: 'https://www.facebook.com/amitieclub.alleshausen',
   },
 };
 

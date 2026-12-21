@@ -1,52 +1,66 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Bild from '../components/Bild.astro';
-import mitglieder from '../assets/bilder/mitglieder.jpg';
+import FotoPlatz from '../components/FotoPlatz.astro';
+import Instagram from '../components/Instagram.astro';
+import gruppe from '../assets/bilder/gruppenbild-huette.jpg';
+import jonas from '../assets/bilder/jonas-spoth.jpg';
+import daniel from '../assets/bilder/daniel-rettich.jpg';
+import type { ImageMetadata } from 'astro';
 import { verein } from '../data/site';
 
-const aufgaben = [
-  { titel: 'Feste organisieren', text: 'Ringpaschen, Maibaumstellen, Dorfhockete, Äffles-Fescht in der Federseehalle und Irish Party mit Open Stage.', link: { href: '/veranstaltungen', label: 'Zu den Veranstaltungen' } },
-  { titel: 'Jugend & Zukunft', text: 'Mit der Ausbildungsmesse „Arbeit ist Zukunft“ bringen wir seit 2012 Jugendliche und Betriebe aus der Region zusammen.', link: { href: '/veranstaltungen/ausbildungsmesse', label: 'Zur Ausbildungsmesse' } },
-  { titel: 'Anpacken', text: 'Wir halten unser Vereinsheim in Schuss und machen gemeinsame Holzaktionen.' },
-];
+const portraits: Record<string, ImageMetadata> = { 'Jonas Spoth': jonas, 'Daniel Rettich': daniel };
 ---
-<Layout title="Über uns" description="Der Amitié-Club ist der Jugendclub aus Alleshausen. Amitié heißt Freundschaft: Feste, Vereinsheim und Holzaktionen.">
-  <section class="shell flex flex-col gap-4 pt-14">
-    <span class="eyebrow">Über uns</span>
-    <h1 class="max-w-[900px] text-[clamp(44px,6vw,76px)] leading-none">Amitié heißt Freundschaft.</h1>
-    <p class="lead max-w-[720px]">Der Amitié-Club ist der Jugendclub aus Alleshausen. Unser Vereinsheim ist seit Jahrzehnten der Treffpunkt, an dem Freundschaften entstehen. Der Name kommt aus dem Französischen und beschreibt, worum es uns geht.</p>
+<Layout title="Über uns" description="Der Amitié-Club ist der Jugendclub aus Alleshausen, seit 1972. Amitié heißt Freundschaft: der Verein, das Vereinsheim und der Vorstand.">
+  <section class="shell-breit flex flex-col gap-5 pt-10 md:pt-14">
+    <h1 class="max-w-[1100px] text-[clamp(44px,8vw,116px)] leading-[.92]">Amitié heißt Freundschaft.</h1>
+    <p class="lead max-w-[720px] md:text-[22px]">Wir sind der Jugendclub aus Alleshausen, seit {verein.gruendung}. Der Name kommt aus dem Französischen und sagt schon alles darüber, worum es uns geht.</p>
   </section>
 
-  <section class="shell mt-12">
-    <Bild label="Die Mitglieder des Amitié-Clubs vor einer alten Scheune" src={mitglieder} sofort sizes="(min-width: 1160px) 1112px, 100vw" class="aspect-[3/2] w-full object-[50%_80%] md:aspect-[16/9]" />
+  <section class="shell-breit mt-8 md:mt-10">
+    <Bild label="Gruppenbild: Mitglieder des Amitié-Clubs stehen im Halbkreis auf einem Hof im Grünen" src={gruppe} sofort sizes="100vw" class="aspect-[948/436] w-full" />
   </section>
 
-  <section aria-labelledby="tun" class="shell mt-24 flex flex-col gap-7">
-    <h2 id="tun" class="text-4xl md:text-[44px]">Was wir machen</h2>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
-      {aufgaben.map((a) => (
-        <div class="card flex flex-col gap-3 p-7">
-          <h3 class="text-2xl">{a.titel}</h3>
-          <p class="leading-relaxed text-muted">{a.text}</p>
-          {a.link && <a href={a.link.href} class="link mt-auto">{a.link.label}</a>}
-        </div>
-      ))}
+  <section aria-labelledby="wir" class="shell-breit mt-16 grid gap-x-16 gap-y-6 md:mt-24 lg:grid-cols-[5fr_7fr]">
+    <h2 id="wir" class="text-4xl leading-[1.05] md:text-[52px]">Zusammen feiern, zusammen anpacken</h2>
+    <div class="flex max-w-[720px] flex-col gap-5 text-[17px] leading-relaxed text-muted md:text-lg">
+      <p>Beim Amitié-Club treffen sich Jugendliche und junge Erwachsene, um neue Freundschaften zu knüpfen und bestehende zu pflegen. Das freundschaftliche Miteinander steht im Mittelpunkt von allem, was wir gemeinsam auf die Beine stellen.</p>
+      <p>Und das ist übers Jahr einiges: Mit dem Ringpaschen geht es los, am 30. April stellen wir den Maibaum, im Sommer laden wir zur Cocktailparty und zur Dorfhockete ein. Im Herbst folgt das Äffles-Fescht in der Federseehalle und am 2. Weihnachtsfeiertag die Irish Party mit Open Stage.</p>
+      <p>Uns liegt auch die Gemeinde am Herzen. Mit der Ausbildungsmesse bringen wir seit 2012 Jugendliche und Betriebe aus der Region zusammen. Wir machen gemeinsame Holzaktionen und kümmern uns selbst um unser Vereinsheim.</p>
+      <a href="/veranstaltungen" class="link self-start">Alle Veranstaltungen ansehen</a>
     </div>
   </section>
 
-  <section aria-labelledby="vorstand" class="shell mt-24 flex flex-wrap items-start gap-10">
-    <div class="flex flex-[1_1_320px] flex-col gap-3">
-      <h2 id="vorstand" class="text-4xl md:text-[44px]">Vorstand</h2>
-      <p class="text-[17px] leading-relaxed text-muted">Ihr wollt mitmachen oder habt eine Idee? Meldet euch bei uns.</p>
-      <a href="/kontakt" class="btn btn-dark mt-2 self-start">Kontakt aufnehmen</a>
+  <section aria-labelledby="vereinsheim" class="shell-breit mt-24 flex flex-col gap-10">
+    <div class="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[5fr_7fr]">
+      <h2 id="vereinsheim" class="text-[clamp(44px,7vw,96px)] leading-[.95]">Unser Vereinsheim</h2>
+      <div class="flex max-w-[720px] flex-col gap-4 text-[17px] leading-relaxed text-muted md:text-lg">
+        <p>Das Vereinsheim ist das Herz des Amitié-Clubs. Hier trifft man sich, sitzt zusammen und plant das nächste Fest. Wer neu dazukommt, lernt hier schnell die anderen kennen.</p>
+        <p>Damit das so bleibt, halten wir es selbst in Schuss: Was zu reparieren oder zu erneuern ist, packen wir gemeinsam an.</p>
+      </div>
     </div>
-    <div class="grid flex-[2_1_520px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
+    <div class="grid gap-4 md:grid-cols-[1.7fr_1fr] md:grid-rows-2 md:gap-5">
+      <FotoPlatz titel="Das Vereinsheim von außen" motiv="haus" ton="dunkel" sizes="(min-width: 768px) 860px, 100vw" class="aspect-[4/3] md:row-span-2 md:aspect-auto md:min-h-[600px]" />
+      <FotoPlatz titel="Zusammensitzen" motiv="tisch" ton="orange" class="aspect-[4/3] md:aspect-auto" />
+      <FotoPlatz titel="Gemeinsam anpacken" motiv="holz" ton="creme" class="aspect-[4/3] md:aspect-auto" />
+    </div>
+  </section>
+
+  <section aria-labelledby="vorstand" class="shell-breit mt-24 grid items-center gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
+    <div class="flex flex-col items-start gap-4">
+      <h2 id="vorstand" class="text-4xl leading-[1.05] md:text-[52px]">Unser Vorstand</h2>
+      <p class="max-w-[520px] text-[17px] leading-relaxed text-muted md:text-lg">Jonas und Daniel stehen an der Spitze des Vereins und sind eure Ansprechpartner. Ihr wollt mitmachen, habt eine Frage oder eine Idee? Meldet euch einfach.</p>
+      <a href="/kontakt" class="btn btn-dark mt-2">Kontakt aufnehmen</a>
+    </div>
+    <ul class="grid grid-cols-2 gap-5 md:gap-10">
       {verein.vorstand.map((p) => (
-        <div class="card flex items-center gap-4 p-5">
-          <Bild label={`Porträt ${p.name}`} rund="rounded-full" class="h-[72px] w-[72px] flex-none p-0 [&>span]:hidden [&>svg]:hidden" />
-          <div class="flex flex-col gap-0.5"><span class="text-xl font-bold">{p.name}</span><span class="text-[15px] text-muted">{p.rolle}</span></div>
-        </div>
+        <li class="flex flex-col items-center gap-5 text-center">
+          <Bild label={`Porträt ${p.name}`} src={portraits[p.name]} rund="rounded-full" sizes="(min-width: 768px) 320px, 45vw" class="aspect-square w-full max-w-[320px]" />
+          <span class="flex flex-col gap-1"><span class="font-display text-[22px] leading-tight font-extrabold tracking-tight md:text-[32px]">{p.name}</span><span class="text-muted md:text-lg">{p.rolle}</span></span>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
+
+  <Instagram />
 </Layout>

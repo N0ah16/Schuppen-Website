@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Bild from '../components/Bild.astro';
+import Instagram from '../components/Instagram.astro';
 import NaechsterTermin from '../components/NaechsterTermin.astro';
 import mitglieder from '../assets/bilder/mitglieder.jpg';
 import aeffles from '../assets/bilder/aeffles-fescht-2027.jpg';
@@ -73,16 +74,5 @@ const poster = [
     </div>
   </section>
 
-  <section aria-labelledby="social" class="shell-breit mt-24">
-    <div class="flex flex-wrap items-center justify-between gap-6 rounded-[28px] border-[1.5px] border-ink p-7 md:p-9">
-      <div class="flex max-w-[560px] flex-col gap-2">
-        <h2 id="social" class="text-[28px] leading-tight md:text-[32px]">Bilder, Flyer und News zuerst auf Instagram</h2>
-        <p class="text-muted">Folgt {verein.social.instagramHandle} und verpasst kein Fest.</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a href={verein.social.instagram} class="btn btn-accent">Instagram</a>
-        <a href={verein.social.facebook} class="btn btn-outline">Facebook</a>
-      </div>
-    </div>
-  </section>
+  <Instagram />
 </Layout>

@@ -83,8 +83,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </div>
         <div class="flex flex-[1_1_200px] flex-col gap-2 text-[15px]">
           <span class="text-xs tracking-[0.12em] text-night-muted uppercase">Folgt uns</span>
-          <a href={verein.social.instagram} class="inline-flex items-center gap-2 text-paper"><Icon name="instagram" />Instagram</a>
-          <a href={verein.social.facebook} class="inline-flex items-center gap-2 text-paper"><Icon name="facebook" />Facebook</a>
+          <a href={verein.social.instagram} class="inline-flex items-center gap-2 text-paper"><Icon name="instagram" />{verein.social.instagramHandle}</a>
         </div>
       </div>
       <div class="shell-breit pb-8 text-[13px] text-night-muted"><p class="border-t border-night-line pt-5">© {new Date().getFullYear()} {verein.name}</p></div>
