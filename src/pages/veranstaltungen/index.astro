@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
+import Jahreskalender from '../../components/Jahreskalender.astro';
 import Icon from '../../components/Icon.astro';
 import { veranstaltungen } from '../../data/veranstaltungen';
 ---
@@ -16,6 +17,8 @@ import { veranstaltungen } from '../../data/veranstaltungen';
   <section aria-label="Veranstaltungen" class="shell-breit mt-10 grid grid-flow-dense gap-5 md:grid-cols-2 lg:grid-cols-3">
     {veranstaltungen.map((ev) => <EventCard ev={ev} />)}
   </section>
+
+  <Jahreskalender />
 
   <section aria-labelledby="archiv" class="shell-breit mt-24">
     <div class="flex flex-wrap gap-10 rounded-[28px] bg-ink p-8 text-paper md:p-10">

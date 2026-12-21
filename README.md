@@ -20,7 +20,7 @@ npm run preview   # gebaute Seite ansehen
 | Was | Datei |
 |---|---|
 | Vereinsdaten, Adresse, Vorstand, Mail, Social Links | `src/data/site.ts` |
-| Termine je Jahr (Startseite, Terminseiten, Kalenderdatei) | `src/data/termine.ts` |
+| Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
 | Veranstaltungskacheln und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
@@ -34,7 +34,7 @@ Der Block „Nächster Termin“ auf der Startseite und die Markierung
 ## Seiten
 
 Start, Über uns, Veranstaltungen (mit Äffles-Fescht, Maibaumstellen,
-Ausbildungsmesse, Festwochenende 2022 inkl. Sponsoren), Termine 2017–2026,
+Ausbildungsmesse, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
 Kontakt, Mitglieder (Platzhalter), Impressum, Datenschutz, 404.
 
 Alte Wix-Adressen (`/aeffles-fescht`, `/2025`, `/member-area` …) leiten auf
@@ -47,7 +47,6 @@ die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
   (`grep -rn "<Offen" src`), u. a. die Vereinsadresse in der
   Datenschutzerklärung (Hauptstraße 15 oder Obere Torgasse 5) und das
   Vereinsregister.
-- Terminlisten 2018–2024 von der alten Seite übertragen.
 - Kontaktformular: läuft auf Netlify über Netlify Forms (in Netlify unter
   Forms → Form notifications eine Mail-Benachrichtigung einrichten). Bei
   einem anderen Hoster die Adresse eines Formular-Dienstes als

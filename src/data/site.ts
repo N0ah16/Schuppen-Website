@@ -21,6 +21,5 @@ export const navigation = [
   { href: '/', label: 'Start' },
   { href: '/ueber-uns', label: 'Über uns' },
   { href: '/veranstaltungen', label: 'Veranstaltungen' },
-  { href: '/termine', label: 'Termine' },
   { href: '/kontakt', label: 'Kontakt' },
 ];
