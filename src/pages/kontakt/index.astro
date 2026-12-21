@@ -1,10 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { verein } from '../data/site';
+import Layout from '../../layouts/Layout.astro';
+import { verein } from '../../data/site';
 
-// Ziel für das Kontaktformular. Wird beim Einrichten des Hostings gesetzt
-// (z. B. Formspree-URL oder Netlify Forms), siehe README.
-const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
+// Das Formular läuft über Netlify Forms (Netlify erkennt es beim Deploy am
+// Attribut data-netlify). Wer woanders hostet, setzt PUBLIC_FORM_ENDPOINT
+// auf die Adresse eines Formular-Dienstes, z. B. Formspree.
+const formEndpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ?? '/kontakt/danke';
 const themen = ['Allgemeine Frage', 'Veranstaltungen', 'Mitglied werden', 'Sponsoring', 'Ausbildungsmesse'];
 ---
 <Layout title="Kontakt" description="Kontakt zum Amitié-Club Alleshausen e.V.: Vorstandschaft, Webmaster und Kontaktformular.">
@@ -30,11 +31,9 @@ const themen = ['Allgemeine Frage', 'Veranstaltungen', 'Mitglied werden', 'Spons
     </div>
 
     <div class="card flex-[1.3_1_440px] rounded-[28px] p-6 md:p-8">
-      <form method="post" action={formEndpoint ?? '#'} class="flex flex-col gap-[18px]">
+      <form name="kontakt" method="post" action={formEndpoint} data-netlify="true" netlify-honeypot="_gotcha" class="flex flex-col gap-[18px]">
+        <input type="hidden" name="form-name" value="kontakt" />
         <h2 class="text-[28px]">Kontaktformular</h2>
-        {!formEndpoint && (
-          <p class="rounded-[14px] bg-cream px-4 py-3 text-[15px] leading-normal text-muted">Das Formular wird beim Umzug der Website freigeschaltet. Bis dahin schreibt uns bitte direkt an <a class="link" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a>.</p>
-        )}
         <div class="flex flex-wrap gap-4">
           <label class="flex flex-[1_1_200px] flex-col gap-1.5 text-[15px] font-semibold">Name<input class="field" type="text" name="name" required autocomplete="name" /></label>
           <label class="flex flex-[1_1_200px] flex-col gap-1.5 text-[15px] font-semibold">E-Mail<input class="field" type="email" name="email" required autocomplete="email" /></label>
@@ -50,7 +49,7 @@ const themen = ['Allgemeine Frage', 'Veranstaltungen', 'Mitglied werden', 'Spons
           <input type="checkbox" name="einwilligung" required class="mt-0.5 h-5 w-5 flex-none accent-accent" />
           <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage gespeichert werden (siehe <a class="link" href="/datenschutz">Datenschutz</a>).</span>
         </label>
-        <button type="submit" disabled={!formEndpoint} class="btn btn-accent cursor-pointer self-start px-7 disabled:cursor-not-allowed disabled:opacity-50">Nachricht senden</button>
+        <button type="submit" class="btn btn-accent cursor-pointer self-start px-7">Nachricht senden</button>
       </form>
     </div>
   </section>

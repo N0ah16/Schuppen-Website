@@ -48,8 +48,9 @@ die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
   Datenschutzerklärung (Hauptstraße 15 oder Obere Torgasse 5) und das
   Vereinsregister.
 - Terminlisten 2018–2024 von der alten Seite übertragen.
-- Kontaktformular: Formular-Dienst wählen und dessen Adresse als
-  Umgebungsvariable `PUBLIC_FORM_ENDPOINT` setzen. Ohne sie zeigt das
-  Formular einen Hinweis und verweist auf die Mailadresse.
+- Kontaktformular: läuft auf Netlify über Netlify Forms (in Netlify unter
+  Forms → Form notifications eine Mail-Benachrichtigung einrichten). Bei
+  einem anderen Hoster die Adresse eines Formular-Dienstes als
+  `PUBLIC_FORM_ENDPOINT` setzen.
 - Mitgliederbereich: Login-Lösung festlegen (aktuell nur Platzhalterseite).
-- Hosting einrichten und DNS bei Netbuild umstellen.
+- Hosting: Netlify (Einstellungen in `netlify.toml`). Danach DNS bei Netbuild umstellen.
