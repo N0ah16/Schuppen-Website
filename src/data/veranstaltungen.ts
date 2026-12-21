@@ -40,7 +40,7 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'maibaumstellen',
     termine: ['Maibaumstellen'],
     ohneTermin: '30. April',
-    text: 'Erst der Baum, dann die Maiwacht am Lagerfeuer, dazu Dinnete aus dem Steinofen.',
+    text: 'Das Dorf kommt zusammen: mit Dennete aus dem Backhaus und Getränken zugunsten des Kindergartens.',
     bilder: [{ foto: maibaum, text: 'Geschmückter Maibaum in Alleshausen vor blauem Abendhimmel' }],
   },
   {
