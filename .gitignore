@@ -3,3 +3,8 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Klartext des Mitgliederbereichs gehört nie ins Repo
+inhalt.mjs
+schluessel.txt
+dokumente/

@@ -2,7 +2,8 @@
 
 Neue Website für www.amitie-club.de, gebaut mit [Astro](https://astro.build) und
 [Tailwind CSS](https://tailwindcss.com). Die Seite ist komplett statisch:
-keine Datenbank, keine Cookies, Schriften liegen im Repository.
+keine Datenbank, Schriften liegen im Repository. Ausnahme ist der
+Mitgliederbereich (siehe unten).
 
 ## Lokal starten
 
@@ -35,10 +36,28 @@ aktualisieren sich im Browser von selbst.
 
 Start, Über uns, Veranstaltungen (mit Äffles-Fescht, Maibaumstellen,
 Ausbildungsmesse, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
-Kontakt, Mitglieder (Platzhalter), Impressum, Datenschutz, 404.
+Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
 
 Alte Wix-Adressen (`/aeffles-fescht`, `/2025`, `/member-area` …) leiten auf
 die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
+
+## Mitgliederbereich
+
+Dieses Repository ist öffentlich. Interne Inhalte (Namen, Adressen, PDFs,
+Passwort) liegen deshalb nur verschlüsselt in `intern/mitglieder.mjs`.
+Die Netlify Function `netlify/functions/mitglieder.mjs` prüft das Passwort und
+liefert die Inhalte erst danach aus. Aufgebaut werden sie in
+`src/scripts/mitglieder.ts`.
+
+- **Einrichten:** In Netlify unter Project configuration → Environment
+  variables die Variable `MITGLIEDER_SCHLUESSEL` anlegen (64 Zeichen, Inhalt von
+  `schluessel.txt`) und neu deployen.
+- **Ändern:** Der Klartext (`inhalt.mjs`, `dokumente/`, `schluessel.txt`) liegt
+  außerhalb des Repos. Dort anpassen, dann
+  `npm run mitglieder -- <Ordner>` ausführen und `intern/mitglieder.mjs`
+  committen. Auch das Passwort steht in `inhalt.mjs`; wird es geändert, müssen
+  sich alle neu anmelden.
+- **Nie** Klartext, Passwort oder Schlüssel committen.
 
 ## Vor dem Livegang offen
 
@@ -51,5 +70,4 @@ die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
   Forms → Form notifications eine Mail-Benachrichtigung einrichten). Bei
   einem anderen Hoster die Adresse eines Formular-Dienstes als
   `PUBLIC_FORM_ENDPOINT` setzen.
-- Mitgliederbereich: Login-Lösung festlegen (aktuell nur Platzhalterseite).
 - Hosting: Netlify (Einstellungen in `netlify.toml`). Danach DNS bei Netbuild umstellen.

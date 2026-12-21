@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../intern"; /* verschlüsselte Daten, keine Klassen */
 
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -97,6 +98,8 @@
   .card {
     @apply rounded-3xl border border-line bg-card;
   }
+
+  [hidden] { display: none !important; }
 
   .field {
     @apply min-h-12 w-full rounded-xl border-[1.5px] border-line-strong bg-paper px-3.5 text-base;
