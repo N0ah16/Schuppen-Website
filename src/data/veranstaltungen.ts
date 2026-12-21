@@ -5,6 +5,7 @@ import maibaum from '../assets/bilder/maibaumstellen.jpg';
 import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
 import dorfhockete from '../assets/bilder/dorfhockete-2027.jpg';
 import irish from '../assets/bilder/irish-party.jpg';
+import ringpaschen from '../assets/bilder/ringpaschen.jpg';
 import feierabend from '../assets/bilder/feierabendhockete.jpg';
 
 export type Veranstaltung = {
@@ -15,6 +16,8 @@ export type Veranstaltung = {
   termine: string[];
   /** Steht auf der Kachel, solange kein kommender Termin eingetragen ist. */
   ohneTermin: string;
+  /** Es steht noch nicht fest, ob die Veranstaltung stattfindet. */
+  ungewiss?: boolean;
   text: string;
   bilder: { foto?: ImageMetadata; text: string }[];
   /** Doppelt breite Kachel */
@@ -31,9 +34,13 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'ringpaschen',
     termine: ['Ringpaschen'],
     ohneTermin: 'Februar / März, Datum folgt',
-    text: 'Der Auftakt ins Vereinsjahr.',
-    bilder: [{ text: 'Foto Ringpaschen folgt' }],
-    info: { absaetze: ['Mit dem Ringpaschen starten wir jedes Jahr ins Vereinsjahr.', 'Weitere Infos folgen.'] },
+    text: 'Würfeln, Daumen drücken und mit etwas Glück einen Funkenring gewinnen.',
+    bilder: [{ foto: ringpaschen, text: 'Geflochtene Funkenringe mit Hagelzucker' }],
+    info: { absaetze: [
+        'Das Ringpaschen ist bei uns ein echter Klassiker: Gemeinsam sitzen wir am Tisch und lassen die Würfel rollen. Wer die höchste Zahl wirft, gewinnt einen Funkenring.',
+        'Für die nötige Stärkung sorgt unser Weißwurst- und Saitenfrühstück.',
+        'Du möchtest dein Glück lieber nicht herausfordern? Kein Problem: Die Funkenringe kannst du auch einfach so kaufen und mit nach Hause nehmen.',
+      ] },
   },
   {
     titel: 'Maibaumstellen',
@@ -47,10 +54,12 @@ export const veranstaltungen: Veranstaltung[] = [
     titel: 'Feierabendhockete',
     slug: 'feierabendhockete',
     termine: ['Feierabendhockete'],
-    ohneTermin: 'Juni 2027, Datum folgt',
+    ohneTermin: '2027 noch ungewiss',
+    ungewiss: true,
     text: 'Nach der Arbeit in den Schuppen: kühle Getränke und Musik.',
     bilder: [{ foto: feierabend, text: 'Flyer Schuppen Feierabendhockete' }],
-    info: { absaetze: ['Nach der Arbeit in den Schuppen: Bei der Feierabendhockete gibt es kühle Getränke und Musik.', 'Das genaue Datum im Juni 2027 und weitere Infos folgen.'] },
+    grund: '#374db3',
+    info: { absaetze: ['Nach der Arbeit in den Schuppen: Bei der Feierabendhockete gibt es kühle Getränke und Musik.', 'Ob es 2027 eine Feierabendhockete gibt, steht noch nicht fest. Sobald wir mehr wissen, erfahrt ihr es hier und auf Instagram.'] },
   },
   {
     titel: 'Cocktailparty & Dorfhockete',
@@ -103,3 +112,9 @@ export const veranstaltungen: Veranstaltung[] = [
     info: { absaetze: ['Am 2. Weihnachtsfeiertag wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'] },
   },
 ];
+
+/** Adresse der Infoseite zu einem Termin aus termine.ts, falls es eine gibt. */
+export const seiteFuer = (titel: string) => {
+  const ev = veranstaltungen.find((v) => v.termine.includes(titel));
+  return ev && `/veranstaltungen/${ev.slug}`;
+};

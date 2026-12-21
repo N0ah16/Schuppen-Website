@@ -2,26 +2,32 @@
 import Bild from './Bild.astro';
 import TerminUndKalender from './TerminUndKalender.astro';
 import type { Veranstaltung } from '../data/veranstaltungen';
-interface Props { ev: Veranstaltung }
-const { ev } = Astro.props;
+interface Props { ev: Veranstaltung; doppeltMd?: boolean; doppeltLg?: boolean }
+const { ev, doppeltMd = false, doppeltLg = false } = Astro.props;
 const zuZweit = ev.bilder.length > 1;
-const text = 'flex flex-col gap-3 p-6';
 ---
-<article class:list={['card grid overflow-hidden', ev.breit && 'md:col-span-2', zuZweit ? 'md:grid-cols-[3fr_2fr] md:items-stretch' : 'grid-rows-[1fr_auto]']}>
-  <div style={ev.grund && `background:${ev.grund}`} class:list={['flex items-center justify-center', zuZweit && 'p-1']}>
-    {ev.bilder.map((b) => (
-      <Bild
-        label={b.text}
-        src={b.foto}
-        rund="rounded-none"
-        sizes={ev.breit && !zuZweit ? '(min-width: 768px) 900px, 100vw' : '(min-width: 768px) 440px, 100vw'}
-        class={ev.grund ? 'h-auto min-w-0 flex-1' : 'aspect-[5/4] h-full w-full'}
-      />
-    ))}
-  </div>
-  <div class:list={[text, zuZweit && 'md:justify-center']}>
-    <h2 class="text-[28px] leading-tight"><a href={`/veranstaltungen/${ev.slug}`} class="text-ink no-underline hover:text-accent">{ev.titel}</a></h2>
-    <p class:list={['leading-normal text-muted', !ev.breit && 'md:min-h-[3em]']}>{ev.text}</p>
-    <TerminUndKalender ev={ev} mitInfos />
+<article data-breit={ev.breit ? '' : undefined} class:list={['kachel card @container overflow-hidden', doppeltMd && 'doppelt-md', doppeltLg && 'doppelt-lg']}>
+  <div class:list={['grid h-full grid-rows-[1fr_auto]', zuZweit && '@min-[600px]:grid-cols-[3fr_2fr] @min-[600px]:grid-rows-1']}>
+    <div style={ev.grund && `background:${ev.grund}`} class:list={['flex items-center justify-center', zuZweit && 'p-1']}>
+      {ev.bilder.map((b) => (
+        <Bild
+          label={b.text}
+          src={b.foto}
+          rund="rounded-none"
+          sizes={ev.breit && !zuZweit ? '(min-width: 768px) 900px, 100vw' : '(min-width: 768px) 440px, 100vw'}
+          class={ev.grund ? 'h-auto min-w-0 flex-1' : 'aspect-[5/4] h-full w-full'}
+        />
+      ))}
+    </div>
+    <div class:list={['flex flex-col gap-3 p-6', zuZweit && '@min-[600px]:justify-center']}>
+      <h2 class="text-[28px] leading-tight"><a href={`/veranstaltungen/${ev.slug}`} class="text-ink no-underline hover:text-accent">{ev.titel}</a></h2>
+      <p class:list={['leading-normal text-muted', !ev.breit && 'md:min-h-[3em]']}>{ev.text}</p>
+      <TerminUndKalender ev={ev} mitInfos />
+    </div>
   </div>
 </article>
+
+<style>
+  @media (min-width: 48rem) and (max-width: 63.999rem) { .doppelt-md { grid-column: span 2; } }
+  @media (min-width: 64rem) { .doppelt-lg { grid-column: span 2; } }
+</style>

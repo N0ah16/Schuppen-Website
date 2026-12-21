@@ -1,15 +1,16 @@
 ---
 import { kommendeKandidaten, formatiere } from '../data/termine';
 import { icsPfad } from '../data/kalender';
+import { seiteFuer } from '../data/veranstaltungen';
 
 // Beim Bauen den nächsten Termin bestimmen; im Browser wird das per Skript
 // noch einmal geprüft, damit die Anzeige auch Wochen nach dem Build stimmt.
-const alle = kommendeKandidaten().map((t) => ({ ...t, ...formatiere(t), ics: icsPfad([t]) }));
+const alle = kommendeKandidaten().map((t) => ({ ...t, ...formatiere(t), ics: icsPfad([t]), href: seiteFuer(t.titel) ?? '/veranstaltungen#termine' }));
 const heute = new Date().toISOString().slice(0, 10);
 const naechster = alle.find((t) => t.ende >= heute);
 ---
 <section aria-labelledby="naechster" class="shell-breit mt-14">
-  <div class="flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-ink p-7 text-paper md:p-9" data-naechster>
+  <div class="group relative flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-ink p-7 text-paper md:p-9" data-naechster>
     <div class="flex flex-wrap items-center gap-7">
       <div class="flex h-[104px] w-[104px] flex-none flex-col items-center justify-center rounded-[20px] bg-accent">
         <span class="font-display text-[44px] leading-none font-extrabold" data-feld="tag">{naechster?.tag ?? '–'}</span>
@@ -17,13 +18,15 @@ const naechster = alle.find((t) => t.ende >= heute);
       </div>
       <div class="flex flex-col gap-2">
         <span id="naechster" class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Nächster Termin<span data-feld="countdown"></span></span>
-        <h2 class="text-[32px] leading-tight md:text-4xl" data-feld="titel">{naechster?.titel ?? 'Neue Termine folgen bald'}</h2>
+        <h2 class="text-[32px] leading-tight md:text-4xl" ><a href={naechster?.href ?? '/veranstaltungen#termine'} data-feld="titel" class="text-paper no-underline group-hover:underline after:absolute after:inset-0 after:rounded-[28px]">{naechster?.titel ?? 'Neue Termine folgen bald'}</a></h2>
         <p class="text-night-muted" data-feld="datum">{naechster ? naechster.zeile : 'Schaut auf Instagram vorbei.'}</p>
       </div>
     </div>
-    <div class="flex flex-wrap gap-3">
-      <a href="/veranstaltungen#termine" class="btn btn-light">Alle Termine</a>
+    {/* z-10: liegt über dem Link, der den ganzen Block anklickbar macht. */}
+    <div class="relative z-10 flex flex-wrap gap-3">
+      <a href={naechster?.href ?? '/veranstaltungen#termine'} data-feld="infos" class="btn btn-light">Mehr Infos</a>
       <a href={naechster?.ics ?? '/termine.ics'} download data-feld="ics" class="btn btn-outline-light">In den Kalender</a>
+      <a href="/veranstaltungen#termine" class="btn btn-outline-light">Alle Termine</a>
     </div>
   </div>
   <script type="application/json" data-termine set:html={JSON.stringify(alle)} />
@@ -40,6 +43,8 @@ const naechster = alle.find((t) => t.ende >= heute);
     const feld = (n: string) => box.querySelector<HTMLElement>(`[data-feld="${n}"]`)!;
     if (t) {
       feld('ics').setAttribute('href', t.ics);
+      feld('infos').setAttribute('href', t.href);
+      feld('titel').setAttribute('href', t.href);
       feld('tag').textContent = t.tag;
       feld('monat').textContent = t.monat;
       feld('titel').textContent = t.titel;
@@ -48,6 +53,8 @@ const naechster = alle.find((t) => t.ende >= heute);
       feld('countdown').textContent = tage <= 0 ? ' · heute' : tage === 1 ? ' · morgen' : ` · in ${tage} Tagen`;
     } else {
       feld('ics').hidden = true;
+      feld('infos').hidden = true;
+      feld('titel').setAttribute('href', '/veranstaltungen#termine');
       feld('tag').textContent = '–';
       feld('monat').textContent = '';
       feld('titel').textContent = 'Neue Termine folgen bald';

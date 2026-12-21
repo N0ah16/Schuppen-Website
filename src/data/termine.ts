@@ -6,7 +6,6 @@ export const termine: Record<number, Termin[]> = {
   2027: [
     { datum: '2027-02-28', titel: 'Ringpaschen' },
     { datum: '2027-04-30', titel: 'Maibaumstellen' },
-    // Feierabendhockete: im Juni, siehe ohneDatum unten.
     { datum: '2027-07-31', titel: 'Cocktailparty', uhrzeit: 'ab 20 Uhr', ort: 'Schuppen' },
     { datum: '2027-08-01', titel: 'Dorfhockete', uhrzeit: 'ab 10 Uhr', ort: 'Schuppen' },
     { datum: '2027-10-08', titel: 'Äffles-Fescht', uhrzeit: 'ab 20 Uhr', ort: 'Federseehalle' },
@@ -45,9 +44,6 @@ const jahre = Object.keys(termine)
 
 /** Jahre, die der Kalender unter „Veranstaltungen“ zeigt. */
 export const kalenderJahre = [2026, 2027];
-
-/** Geplante Termine, deren Tag noch nicht feststeht. Steht er fest, oben eintragen und hier löschen. */
-export const ohneDatum = [{ jahr: 2027, monat: 6, titel: 'Feierabendhockete' }];
 
 /** Nächster eingetragener Termin mit diesem Titel (oder der letzte, wenn keiner mehr kommt). */
 export function terminFuer(titel: string) {
