@@ -38,7 +38,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a href="#inhalt" class="fixed left-3 top-3 z-50 -translate-y-[200%] rounded-lg bg-card px-4 py-3 font-semibold focus:translate-y-0">Zum Inhalt</a>
 
     <header class="sticky top-0 z-40 border-b border-line bg-paper">
-      <div class="relative flex items-center gap-x-10 px-6 py-3 xl:px-10">
+      <div class="shell-breit flex min-h-[69px] items-center gap-x-10 py-3">
+        {/* Navigation so breit wie der Inhalt; auf breiten Bildschirmen steht „Mitglieder“ rechts außerhalb. */}
         {/* Auf der Startseite steht der Name groß darunter, dort bleibt die Zeile der Navigation. */}
         <a href="/" class:list={['flex-none font-display text-xl leading-none font-extrabold tracking-tight whitespace-nowrap text-ink no-underline xl:text-2xl', pfad === '/' && 'hidden']}>Amitié-Club <span class="hidden min-[430px]:inline">Alleshausen</span></a>
 
@@ -58,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           {navigation.map((n) => (
             <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-full px-4 py-2.5 font-semibold no-underline xl:px-6', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
           ))}
-          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 font-semibold no-underline xl:px-6', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}><Icon name="lock" size={16} />Mitglieder</a>
+          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 font-semibold no-underline min-[1800px]:absolute min-[1800px]:top-1/2 min-[1800px]:right-10 min-[1800px]:-translate-y-1/2 xl:px-6', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}><Icon name="lock" size={16} />Mitglieder</a>
         </nav>
       </div>
     </header>
@@ -76,7 +77,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <div class="flex flex-[1_1_200px] flex-col gap-2 text-[15px]">
           <span class="text-xs tracking-[0.12em] text-night-muted uppercase">Seiten</span>
           <a href="/veranstaltungen" class="text-paper">Veranstaltungen</a>
-          <a href="/termine" class="text-paper">Termine</a>
+          <a href="/veranstaltungen#termine" class="text-paper">Termine</a>
           <a href="/kontakt" class="text-paper">Kontakt</a>
           <a href="/impressum" class="text-paper">Impressum</a>
           <a href="/datenschutz" class="text-paper">Datenschutz</a>

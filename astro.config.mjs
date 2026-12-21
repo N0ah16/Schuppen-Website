@@ -5,8 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 // Alte Wix-Adressen leiten auf die neuen Seiten weiter, damit Links und
 // Suchmaschinen-Einträge weiter funktionieren.
+// Die früheren Terminseiten sind jetzt der Kalender unter „Veranstaltungen“.
 const alteJahre = Object.fromEntries(
-  Array.from({ length: 10 }, (_, i) => 2017 + i).map((jahr) => [`/${jahr}`, `/termine/${jahr}`]),
+  Array.from({ length: 10 }, (_, i) => 2017 + i).flatMap((jahr) => [`/${jahr}`, `/termine/${jahr}`]).concat('/termine', '/termine/2027').map((alt) => [alt, '/veranstaltungen#termine']),
 );
 
 export default defineConfig({

@@ -6,7 +6,7 @@ export const termine: Record<number, Termin[]> = {
   2027: [
     { datum: '2027-02-28', titel: 'Ringpaschen' },
     { datum: '2027-04-30', titel: 'Maibaumstellen' },
-    // Feierabendhockete: im Juni, Datum steht noch nicht fest.
+    // Feierabendhockete: im Juni, siehe ohneDatum unten.
     { datum: '2027-07-31', titel: 'Cocktailparty', uhrzeit: 'ab 20 Uhr', ort: 'Schuppen' },
     { datum: '2027-08-01', titel: 'Dorfhockete', uhrzeit: 'ab 10 Uhr', ort: 'Schuppen' },
     { datum: '2027-10-08', titel: 'Äffles-Fescht', uhrzeit: 'ab 20 Uhr', ort: 'Federseehalle' },
@@ -31,29 +31,23 @@ export const termine: Record<number, Termin[]> = {
     { datum: '2025-11-07', titel: 'Ausbildungsmesse' },
     { datum: '2025-12-26', titel: 'Open Stage & Irish Party' },
   ],
-  // 2017–2024: Listen von der alten Seite noch übertragen (TODO).
-  2024: [],
-  2023: [],
   2022: [
     { datum: '2022-07-01', bis: '2022-07-03', titel: 'Jubiläums-Festwochenende' },
   ],
-  2021: [],
-  2020: [],
-  2019: [],
-  2018: [],
   2017: [
     { datum: '2017-06-30', bis: '2017-07-02', titel: 'Festwochenende' },
   ],
 };
 
-export const jahre = Object.keys(termine)
+const jahre = Object.keys(termine)
   .map(Number)
   .sort((a, b) => b - a);
 
-// Das laufende Jahr beim Bauen der Seite. /termine springt nach dem
-// Jahreswechsel im Browser selbst auf das neue Jahr.
-const heuteJahr = new Date().getFullYear();
-export const aktuellesJahr = jahre.includes(heuteJahr) ? heuteJahr : jahre[0];
+/** Jahre, die der Kalender unter „Veranstaltungen“ zeigt. */
+export const kalenderJahre = [2026, 2027];
+
+/** Geplante Termine, deren Tag noch nicht feststeht. Steht er fest, oben eintragen und hier löschen. */
+export const ohneDatum = [{ jahr: 2027, monat: 6, titel: 'Feierabendhockete' }];
 
 /** Nächster eingetragener Termin mit diesem Titel (oder der letzte, wenn keiner mehr kommt). */
 export function terminFuer(titel: string) {

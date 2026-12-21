@@ -22,7 +22,7 @@ const naechster = alle.find((t) => t.ende >= heute);
       </div>
     </div>
     <div class="flex flex-wrap gap-3">
-      <a href="/termine" class="btn btn-light">Alle Termine</a>
+      <a href="/veranstaltungen#termine" class="btn btn-light">Alle Termine</a>
       <a href={naechster?.ics ?? '/termine.ics'} download data-feld="ics" class="btn btn-outline-light">In den Kalender</a>
     </div>
   </div>

@@ -1,0 +1,94 @@
+---
+// Kompakter Jahreskalender mit Jahresauswahl (Seite „Veranstaltungen“).
+import { formatiere, kalenderJahre, kommendeKandidaten, ohneDatum, termine } from '../data/termine';
+import { veranstaltungen } from '../data/veranstaltungen';
+
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const seite = (titel: string) => veranstaltungen.find((v) => v.termine.includes(titel))?.slug;
+const zwei = (n: number) => String(n).padStart(2, '0');
+
+const kalender = kalenderJahre.map((jahr) => ({
+  jahr,
+  monate: MONATE.map((name, m) => {
+    const liste = termine[jahr].filter((t) => Number(t.datum.slice(5, 7)) === m + 1).map((t) => ({ ...t, ...formatiere(t), slug: seite(t.titel) }));
+    const tage = Array.from({ length: new Date(jahr, m + 1, 0).getDate() }, (_, i) => {
+      const iso = `${jahr}-${zwei(m + 1)}-${zwei(i + 1)}`;
+      return { nr: i + 1, ende: liste.find((t) => t.datum <= iso && iso <= t.ende)?.ende };
+    });
+    // Leere Felder vor dem Ersten, damit die Woche mit Montag beginnt.
+    return { name, liste, tage, leer: (new Date(jahr, m, 1).getDay() + 6) % 7, offen: ohneDatum.filter((o) => o.jahr === jahr && o.monat === m + 1).map((o) => ({ ...o, slug: seite(o.titel) })) };
+  }),
+}));
+
+// Offen ist das Jahr des nächsten Termins; das Skript unten prüft es im Browser noch einmal.
+const heute = new Date().toISOString().slice(0, 10);
+const naechstes = Number(kommendeKandidaten().find((t) => (t.bis ?? t.datum) >= heute)?.datum.slice(0, 4));
+const start = kalenderJahre.includes(naechstes) ? naechstes : kalenderJahre[kalenderJahre.length - 1];
+---
+<section id="termine" aria-labelledby="termine-titel" class="shell-breit mt-24" data-jahreskalender>
+  <div class="flex flex-wrap items-center justify-between gap-5">
+    <h2 id="termine-titel" class="text-4xl md:text-[52px]">Termine</h2>
+    <div role="group" aria-label="Jahr wählen" class="flex rounded-full border-[1.5px] border-ink p-1">
+      {kalenderJahre.map((j) => (
+        <button type="button" data-jahr={j} aria-pressed={String(j === start)} class="min-h-11 cursor-pointer rounded-full px-6 font-display text-lg font-extrabold hover:bg-cream aria-pressed:bg-ink aria-pressed:text-paper">{j}</button>
+      ))}
+    </div>
+  </div>
+
+  {kalender.map(({ jahr, monate }) => (
+    <ol data-kalender={jahr} hidden={jahr !== start} aria-label={`Termine ${jahr}`} class="mt-7 grid grid-cols-2 [&[hidden]]:hidden gap-3 md:grid-cols-4 md:gap-4 xl:grid-cols-6">
+      {monate.map(({ name, liste, tage, leer, offen }) => {
+        const belegt = liste.length + offen.length > 0;
+        return (
+          <li class:list={['min-w-0 flex-col gap-3 rounded-2xl border p-3 md:p-4', belegt ? 'flex border-line-strong bg-card' : 'hidden border-line md:flex']}>
+            <h3 class:list={['text-lg leading-none', !belegt && 'text-muted']}>{name}</h3>
+            <div aria-hidden="true" class="grid grid-cols-7 gap-y-0.5 text-center text-[11px] text-muted md:text-xs">
+              {tage.map((t, i) => (
+                <span style={i === 0 ? `grid-column-start: ${leer + 1}` : undefined} data-ende={t.ende} class:list={['mx-auto flex aspect-square w-full max-w-7 items-center justify-center rounded-full', t.ende && 'tag font-bold']}>{t.nr}</span>
+              ))}
+            </div>
+            {belegt && (
+              <ul class="flex flex-col gap-2 border-t border-line pt-3 text-sm leading-snug md:text-[15px]">
+                {liste.map((t) => (
+                  <li data-ende={t.ende} class="termin flex flex-col">
+                    <span class="text-[13px] text-muted">{t.bis ? `${Number(t.datum.slice(8))}. und ${Number(t.bis.slice(8))}. ${name}` : `${t.wochentag}, ${Number(t.datum.slice(8))}.`}</span>
+                    {t.slug ? <a href={`/veranstaltungen/${t.slug}`} class="font-bold text-ink hyphens-auto hover:text-accent">{t.titel}</a> : <span class="font-bold hyphens-auto">{t.titel}</span>}
+                  </li>
+                ))}
+                {offen.map((o) => (
+                  <li class="flex flex-col">
+                    <span class="text-[13px] text-muted">Datum folgt</span>
+                    <a href={`/veranstaltungen/${o.slug}`} class="font-bold text-ink hyphens-auto hover:text-accent">{o.titel}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  ))}
+</section>
+
+<style>
+  .tag { background: var(--color-accent); color: var(--color-card); }
+  .tag:global(.vorbei) { background: var(--color-line); color: var(--color-ink); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-jahreskalender]').forEach((box) => {
+    const knoepfe = [...box.querySelectorAll<HTMLButtonElement>('button[data-jahr]')];
+    const zeige = (jahr?: string) => {
+      knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.jahr === jahr)));
+      box.querySelectorAll<HTMLElement>('[data-kalender]').forEach((k) => { k.hidden = k.dataset.kalender !== jahr; });
+    };
+    knoepfe.forEach((k) => k.addEventListener('click', () => zeige(k.dataset.jahr)));
+
+    // Vergangene Tage grau, Startjahr = Jahr des nächsten Termins (Stand: heute im Browser).
+    const jetzt = new Date();
+    const heute = `${jetzt.getFullYear()}-${String(jetzt.getMonth() + 1).padStart(2, '0')}-${String(jetzt.getDate()).padStart(2, '0')}`;
+    box.querySelectorAll<HTMLElement>('.tag').forEach((t) => t.classList.toggle('vorbei', t.dataset.ende! < heute));
+    const naechster = [...box.querySelectorAll<HTMLElement>('.termin')].find((t) => t.dataset.ende! >= heute);
+    if (naechster) zeige(naechster.closest<HTMLElement>('[data-kalender]')!.dataset.kalender);
+  });
+</script>
