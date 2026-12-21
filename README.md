@@ -25,7 +25,7 @@ npm run preview   # gebaute Seite ansehen
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |
-| Fotos und Flyer | `public/bilder/` (siehe `LIESMICH.md` dort) |
+| Fotos und Flyer | `src/assets/bilder/` (siehe `LIESMICH.md` dort) |
 
 Neuen Termin eintragen: in `src/data/termine.ts` beim Jahr eine Zeile ergänzen.
 Der Block „Nächster Termin“ auf der Startseite und die Markierung
@@ -42,7 +42,7 @@ die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
 
 ## Vor dem Livegang offen
 
-- Echte Fotos und Flyer statt Platzhalter einsetzen.
+- Restliche Platzhalter durch Fotos und Flyer ersetzen.
 - Alle `[offen: …]`-Stellen in Impressum und Datenschutz ausfüllen
   (`grep -rn "<Offen" src`), u. a. die Vereinsadresse in der
   Datenschutzerklärung (Hauptstraße 15 oder Obere Torgasse 5) und das

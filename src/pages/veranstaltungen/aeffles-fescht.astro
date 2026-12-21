@@ -4,9 +4,13 @@ import Bild from '../../components/Bild.astro';
 import Galerie from '../../components/Galerie.astro';
 import Zurueck from '../../components/Zurueck.astro';
 import Icon from '../../components/Icon.astro';
+import poster from '../../assets/bilder/aeffles-fescht-2027.jpg';
+import { terminFuer, formatiere } from '../../data/termine';
+
+const termin = terminFuer('Äffles-Fescht');
 
 const fakten = [
-  { label: 'Nächster Termin', wert: 'Oktober 2027 · Datum folgt' },
+  { label: 'Nächster Termin', wert: [formatiere(termin).langMitTag, termin.uhrzeit].filter(Boolean).join(', ') },
   { label: 'Ort', wert: 'Federseehalle Alleshausen', link: { href: 'https://www.google.com/maps/search/?api=1&query=Federseehalle+Alleshausen', label: 'Auf Google Maps öffnen' } },
   { label: 'Musik', wert: 'DJs Luke Miller & Philhouse' },
   { label: 'Bars', wert: 'Weizenstand, Schnaps-Bar, Cocktail-Bar, Kurze-Bar' },
@@ -30,7 +34,7 @@ const bilder = Array.from({ length: 9 }, (_, i) => ({ label: `Impression ${i + 1
         ))}
       </dl>
     </div>
-    <Bild label="Flyer Äffles-Fescht" rund="rounded-3xl" class="aspect-[3/4] w-full max-w-[440px] flex-[1_1_360px]" />
+    <Bild label="Poster Äffles-Fescht am 8. Oktober 2027, Federseehalle Alleshausen, ab 20 Uhr" src={poster} sofort rund="rounded-3xl" class="h-auto w-full min-w-0 flex-[1_1_420px]" />
   </section>
 
   <section aria-labelledby="einlass" class="shell mt-14">

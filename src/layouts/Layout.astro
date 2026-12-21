@@ -37,20 +37,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body class="flex min-h-screen flex-col bg-paper text-ink antialiased">
     <a href="#inhalt" class="fixed left-3 top-3 z-50 -translate-y-[200%] rounded-lg bg-card px-4 py-3 font-semibold focus:translate-y-0">Zum Inhalt</a>
 
-    <div class="shell">
-      <header class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line py-4">
-        <a href="/" class="flex items-center gap-3 text-ink no-underline">
-          <img src="/logo.png" alt="" width="52" height="52" class="h-[52px] w-[52px] object-contain" />
-          <span class="font-display text-[22px] leading-none font-extrabold tracking-tight">
-            {verein.kurz}<br /><span class="text-sm font-medium tracking-normal text-muted">Alleshausen e.V.</span>
-          </span>
-        </a>
+    <header class="sticky top-0 z-40 border-b border-line bg-paper">
+      <div class="relative flex items-center gap-x-10 px-6 py-3 xl:px-10">
+        {/* Auf der Startseite steht der Name groß darunter, dort bleibt die Zeile der Navigation. */}
+        <a href="/" class:list={['flex-none font-display text-xl leading-none font-extrabold tracking-tight whitespace-nowrap text-ink no-underline xl:text-2xl', pfad === '/' && 'hidden']}>Amitié-Club <span class="hidden min-[430px]:inline">Alleshausen</span></a>
 
-        <details class="group lg:hidden">
+        <details class="group ml-auto lg:hidden">
           <summary class="btn btn-outline cursor-pointer list-none px-4 [&::-webkit-details-marker]:hidden">
             <Icon name="menu" /> Menü
           </summary>
-          <nav aria-label="Hauptnavigation" class="absolute inset-x-0 top-full z-40 mt-2 flex flex-col gap-1 rounded-3xl border border-line bg-card p-3 shadow-lg">
+          <nav aria-label="Hauptnavigation" class="absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-3xl border border-line bg-card p-3 shadow-lg">
             {navigation.map((n) => (
               <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-2xl px-4 py-3 font-semibold no-underline', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
             ))}
@@ -58,21 +54,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           </nav>
         </details>
 
-        <nav aria-label="Hauptnavigation" class="hidden flex-wrap items-center gap-1 lg:flex">
+        <nav aria-label="Hauptnavigation" class="hidden flex-1 items-center justify-between gap-1 lg:flex">
           {navigation.map((n) => (
-            <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-full px-3.5 py-2.5 text-[15px] font-semibold no-underline', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
+            <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-full px-4 py-2.5 font-semibold no-underline xl:px-6', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
           ))}
-          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['ml-2 inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 text-[15px] font-semibold no-underline', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}><Icon name="lock" size={16} />Mitglieder</a>
+          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 font-semibold no-underline xl:px-6', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}><Icon name="lock" size={16} />Mitglieder</a>
         </nav>
-      </header>
-    </div>
+      </div>
+    </header>
 
     <main id="inhalt" class="flex-1">
       <slot />
     </main>
 
     <footer class="mt-24 bg-ink text-paper">
-      <div class="shell flex flex-wrap justify-between gap-10 pt-14 pb-8">
+      <div class="shell-breit flex flex-wrap justify-between gap-10 pt-14 pb-8">
         <div class="flex flex-[1_1_280px] items-center gap-4">
           <img src="/logo.png" alt="" width="64" height="64" class="h-16 w-16 rounded-full bg-paper object-contain p-1.5" />
           <p class="text-[15px] leading-normal">{verein.name}<br />{verein.strasse}<br />{verein.ort}</p>
@@ -91,7 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <a href={verein.social.facebook} class="inline-flex items-center gap-2 text-paper"><Icon name="facebook" />Facebook</a>
         </div>
       </div>
-      <div class="shell pb-8 text-[13px] text-night-muted"><p class="border-t border-night-line pt-5">© {new Date().getFullYear()} {verein.name}</p></div>
+      <div class="shell-breit pb-8 text-[13px] text-night-muted"><p class="border-t border-night-line pt-5">© {new Date().getFullYear()} {verein.name}</p></div>
     </footer>
   </body>
 </html>
