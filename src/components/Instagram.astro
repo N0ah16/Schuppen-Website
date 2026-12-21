@@ -2,31 +2,61 @@
 // Großer Hinweis auf den Instagram-Kanal (Startseite und Über uns).
 import Bild from './Bild.astro';
 import Icon from './Icon.astro';
-import irish from '../assets/bilder/irish-party.jpg';
-import maibaum from '../assets/bilder/maibaumstellen.jpg';
+import messe from '../assets/bilder/insta-ausbildungsmesse-2026.jpg';
+import gewinnspiel from '../assets/bilder/insta-gewinnspiel.jpg';
 import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
 import { verein } from '../data/site';
 
 const karten = [
-  { bild: irish, lage: 'left-0 top-[14%] -rotate-[9deg]' },
-  { bild: cocktail, lage: 'right-0 top-[10%] rotate-[9deg]' },
-  { bild: maibaum, lage: 'left-1/2 top-0 z-10 -translate-x-1/2 -rotate-1' },
+  { bild: messe, lage: 'left-0 top-[16%] w-[43%] -rotate-[10deg]', form: 'aspect-[4/5]' },
+  { bild: cocktail, lage: 'right-0 top-[16%] w-[43%] rotate-[10deg]', form: 'aspect-[4/5]' },
+  { bild: gewinnspiel, lage: 'left-1/2 top-0 z-10 w-[42%] -translate-x-1/2 -rotate-2', form: 'aspect-[9/16]' },
 ];
 ---
 <section aria-labelledby="instagram" class="shell-breit mt-24">
-  <div class="grid items-center gap-x-10 gap-y-12 overflow-hidden rounded-[28px] bg-accent px-6 py-12 text-card md:rounded-[40px] md:px-12 md:py-16 lg:grid-cols-[1.15fr_1fr] xl:px-16 xl:py-20">
-    <div class="flex flex-col items-start gap-6">
+  <div class="insta grid items-center gap-x-10 gap-y-14 overflow-hidden rounded-[28px] px-6 py-12 text-white md:rounded-[40px] md:px-12 md:py-16 lg:grid-cols-[1.15fr_1fr] xl:px-16 xl:py-20">
+    <div class="flex min-w-0 flex-col items-start gap-7">
+      <svg aria-hidden="true" viewBox="0 0 120 120" class="emblem h-28 w-28 -rotate-[8deg] md:h-40 md:w-40">
+        <defs>
+          <linearGradient id="insta-verlauf" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#f58529" /><stop offset=".45" stop-color="#dd2a7b" /><stop offset="1" stop-color="#6a35c9" />
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="32" fill="#fff" />
+        <g fill="none" stroke="url(#insta-verlauf)" stroke-width="9"><rect x="24" y="24" width="72" height="72" rx="21" /><circle cx="60" cy="60" r="17" /></g>
+        <circle cx="80.5" cy="39.5" r="5.5" fill="#a02fae" />
+      </svg>
       <h2 id="instagram" class="text-[clamp(40px,6vw,84px)] leading-[.95]">Bleib immer up to date!</h2>
-      <p class="max-w-[520px] text-lg leading-relaxed md:text-[22px]">Du willst noch mehr von uns mitbekommen? Dann schau auf unserem Instagram-Kanal vorbei: Dort findest du Bilder, Flyer und Neuigkeiten aus dem Verein.</p>
-      <a href={verein.social.instagram} class="btn btn-light min-h-14 gap-3 px-6 text-[17px] md:px-8 md:text-xl"><Icon name="instagram" size={26} />{verein.social.instagramHandle}</a>
+      <p class="max-w-[520px] text-lg leading-relaxed md:text-[24px]">Du willst noch mehr von uns mitbekommen? Dann schau auf unserem Instagram-Kanal vorbei!</p>
+      <a href={verein.social.instagram} class="knopf group flex max-w-full items-center gap-4 rounded-full bg-ink py-2.5 pr-5 pl-2.5 text-white no-underline md:gap-5 md:py-3 md:pr-8 md:pl-3">
+        <span class="ring flex h-14 w-14 flex-none items-center justify-center rounded-full p-1 md:h-[76px] md:w-[76px]"><img src="/logo.png" alt="" width="600" height="600" loading="lazy" class="h-full w-full rounded-full bg-paper p-1 md:p-1.5" /></span>
+        <span class="flex min-w-0 flex-col">
+          <span class="text-sm text-white/80 md:text-base">Jetzt folgen</span>
+          <span class="font-display text-[clamp(17px,5vw,30px)] leading-tight font-extrabold tracking-tight">{verein.social.instagramHandle}</span>
+        </span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="pfeil hidden h-8 w-8 flex-none min-[400px]:block"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+      </a>
     </div>
-    <div aria-hidden="true" class="relative mx-auto aspect-[6/5] w-full max-w-[560px]">
+    <div aria-hidden="true" class="relative mx-auto aspect-[6/5] w-full max-w-[580px]">
       {karten.map((k) => (
-        <div class:list={['absolute w-[46%] rounded-2xl bg-card p-2 shadow-[0_18px_40px_rgb(0_0_0/.28)] md:p-3', k.lage]}>
-          <Bild label="" src={k.bild} sizes="(min-width: 640px) 260px, 45vw" rund="rounded-lg" class="aspect-[4/5] w-full" />
-          <span class="flex items-center gap-2 px-1 pt-2 text-accent md:pt-3"><Icon name="herz" size={20} /><Icon name="instagram" size={20} /></span>
+        <div class:list={['absolute rounded-2xl bg-white p-2 shadow-[0_18px_40px_rgb(0_0_0/.35)] md:rounded-3xl md:p-3', k.lage]}>
+          <Bild label="" src={k.bild} sizes="(min-width: 640px) 250px, 42vw" rund="rounded-lg md:rounded-2xl" class={`w-full ${k.form}`} />
+          <span class="flex items-center px-1 pt-2 text-[#dd2a7b] md:pt-3"><Icon name="herz" size={22} /></span>
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .insta { background: linear-gradient(115deg, #b8410f 0%, #cf2a5c 42%, #9a2a9e 72%, #5b32b8 100%); }
+  .ring { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+  .knopf { box-shadow: 0 14px 34px rgb(0 0 0 / .3); }
+  .knopf:focus-visible { outline-color: #fff; }
+  .emblem { filter: drop-shadow(0 14px 22px rgb(0 0 0 / .28)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .knopf, .pfeil { transition: transform .2s ease; }
+    .knopf:hover { transform: translateY(-3px); }
+    .knopf:hover .pfeil { transform: translateX(6px); }
+  }
+</style>
