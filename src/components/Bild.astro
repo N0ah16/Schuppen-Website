@@ -1,0 +1,20 @@
+---
+// Bildplatzhalter. Sobald ein echtes Foto in public/bilder/ liegt,
+// `src` setzen, dann wird statt der Fläche das Bild gezeigt.
+interface Props {
+  label: string;
+  src?: string;
+  alt?: string;
+  class?: string;
+  rund?: string;
+}
+const { label, src, alt, class: klasse = '', rund = 'rounded-[28px]' } = Astro.props;
+---
+{src ? (
+  <img src={src} alt={alt ?? label} loading="lazy" decoding="async" class:list={['object-cover', rund, klasse]} />
+) : (
+  <div role="img" aria-label={`Platzhalter: ${label}`} class:list={['relative flex items-end overflow-hidden bg-cream p-4', rund, klasse]}>
+    <svg aria-hidden="true" class="absolute right-4 top-4 h-7 w-7 text-line-strong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="m21 16-5-5-8 8" /></svg>
+    <span class="rounded-full bg-paper px-3 py-1.5 text-[13px] text-muted">{label}</span>
+  </div>
+)}

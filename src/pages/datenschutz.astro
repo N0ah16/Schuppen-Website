@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Offen from '../components/Offen.astro';
+import { verein } from '../data/site';
+---
+<Layout title="Datenschutz" description="Datenschutzerklärung des Amitié-Club Alleshausen e.V.">
+  <section class="shell flex flex-wrap items-start gap-12 pt-14">
+    <nav aria-label="Rechtliches" class="flex flex-[1_1_220px] flex-col gap-2.5 font-semibold">
+      <span class="eyebrow">Rechtliches</span>
+      <a href="/impressum" class="link">Impressum</a>
+      <a href="/datenschutz" aria-current="page" class="text-ink">Datenschutzerklärung</a>
+    </nav>
+    <article class="prose-legal flex min-w-0 max-w-[760px] flex-[999_1_560px] flex-col gap-3">
+      <h1 class="text-[clamp(40px,5vw,60px)] leading-none">Datenschutz</h1>
+      <p class="mt-2 rounded-[14px] bg-cream px-4 py-3 text-[15px]">Entwurf: Die neue Website setzt keine Cookies, bindet keine Facebook-Plugins ein und lädt Schriften vom eigenen Server. Diese Erklärung ist darauf zugeschnitten und muss vor dem Livegang noch geprüft werden.</p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>{verein.name}<br />
+        <Offen hinweis="Alte Datenschutzerklärung nennt „c/o Hauptstraße 15“, das Impressum „Obere Torgasse 5“.">Adresse klären: Hauptstraße 15 oder Obere Torgasse 5</Offen><br />
+        88422 Alleshausen<br />
+        E-Mail: <a class="link" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a></p>
+
+      <h2>2. Aufruf der Website</h2>
+      <p>Beim Aufruf dieser Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser-Informationen) in Server-Logfiles. Das ist nötig, um die Seite auszuliefern und ihre Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach kurzer Zeit gelöscht.</p>
+      <p>Hosting-Anbieter: <Offen>Anbieter, Anschrift und Hinweis auf Auftragsverarbeitung nach Wahl des Hostings</Offen></p>
+
+      <h2>3. Cookies und Tracking</h2>
+      <p>Diese Website verwendet keine Cookies und keine Analyse- oder Tracking-Werkzeuge.</p>
+
+      <h2>4. Kontakt per E-Mail und Kontaktformular</h2>
+      <p>Wenn ihr uns per E-Mail oder über das Kontaktformular schreibt, verarbeiten wir eure Angaben (Name, E-Mail-Adresse, Nachricht), um eure Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Die Daten löschen wir, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen.</p>
+      <p>Formular-Dienst: <Offen>Anbieter des Formular-Dienstes, sobald festgelegt</Offen></p>
+
+      <h2>5. Links zu Instagram und Facebook</h2>
+      <p>Wir verlinken auf unsere Seiten bei Instagram und Facebook. Es handelt sich um einfache Links: Erst wenn ihr darauf klickt, werden Daten an Meta übertragen. Für die Verarbeitung dort gelten die Datenschutzbestimmungen von Meta.</p>
+
+      <h2>6. Eure Rechte</h2>
+      <p>Ihr habt das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem könnt ihr euch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+
+      <p class="mt-6 text-sm">Stand: <Offen>Datum beim Livegang</Offen></p>
+    </article>
+  </section>
+</Layout>

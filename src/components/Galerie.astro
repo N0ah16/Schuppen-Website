@@ -1,0 +1,61 @@
+---
+// Bildergalerie mit Vergrößerung (natives <dialog>). Bis echte Fotos da sind,
+// zeigt jede Kachel einen Platzhalter.
+interface Props { bilder: { label: string; src?: string }[]; id: string }
+const { bilder, id } = Astro.props;
+---
+<div class="galerie" data-galerie={id}>
+  <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-3">
+    {bilder.map((b, i) => (
+      <li>
+        <button type="button" data-index={i} data-label={b.label} data-src={b.src} aria-label={`${b.label} vergrößern`} class="flex aspect-[4/3] w-full cursor-zoom-in items-end overflow-hidden rounded-2xl bg-cream p-3 text-left">
+          {b.src ? <img src={b.src} alt="" loading="lazy" class="h-full w-full object-cover" /> : <span class="rounded-full bg-paper px-2.5 py-1 text-xs text-muted">{b.label}</span>}
+        </button>
+      </li>
+    ))}
+  </ul>
+  <dialog class="m-auto w-[min(900px,calc(100%-2rem))] bg-transparent p-0 backdrop:bg-ink/90">
+    <div class="flex flex-col gap-4">
+      <div data-ansicht role="img" class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[20px] bg-cream text-lg text-muted"></div>
+      <div class="flex justify-between gap-3">
+        <button type="button" data-schritt="-1" class="btn btn-outline-light">Zurück</button>
+        <button type="button" data-schliessen class="btn btn-light">Schließen</button>
+        <button type="button" data-schritt="1" class="btn btn-outline-light">Weiter</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galerie]').forEach((galerie) => {
+    const kacheln = [...galerie.querySelectorAll<HTMLButtonElement>('button[data-index]')];
+    const dialog = galerie.querySelector('dialog')!;
+    const ansicht = dialog.querySelector<HTMLElement>('[data-ansicht]')!;
+    let aktuell = 0;
+    const zeige = (i: number) => {
+      aktuell = (i + kacheln.length) % kacheln.length;
+      const { label = '', src } = kacheln[aktuell].dataset;
+      ansicht.setAttribute('aria-label', label);
+      ansicht.replaceChildren();
+      if (src) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = label;
+        img.className = 'h-full w-full object-contain';
+        ansicht.append(img);
+      } else {
+        ansicht.textContent = label;
+      }
+    };
+    kacheln.forEach((k, i) => k.addEventListener('click', () => { zeige(i); dialog.showModal(); }));
+    dialog.querySelectorAll<HTMLButtonElement>('[data-schritt]').forEach((b) =>
+      b.addEventListener('click', () => zeige(aktuell + Number(b.dataset.schritt))),
+    );
+    dialog.querySelector('[data-schliessen]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') zeige(aktuell + 1);
+      if (e.key === 'ArrowLeft') zeige(aktuell - 1);
+    });
+  });
+</script>

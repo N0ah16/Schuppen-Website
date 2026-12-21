@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Bild from '../../components/Bild.astro';
+import Zurueck from '../../components/Zurueck.astro';
+import { termine } from '../../data/termine';
+
+const messe = Object.values(termine).flat()
+  .filter((t) => t.titel === 'Ausbildungsmesse')
+  .sort((a, b) => b.datum.localeCompare(a.datum))[0];
+const datum = messe ? new Date(`${messe.datum}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : undefined;
+---
+<Layout title="Ausbildungsmesse" description="Ausbildungsmesse „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen Alleshausen, seit 2012.">
+  <Zurueck />
+  <section class="shell mt-5 flex flex-wrap items-start gap-10">
+    <div class="flex flex-[1_1_520px] flex-col gap-5">
+      <span class="eyebrow">Für die Region · seit 2012</span>
+      <h1 class="text-[clamp(44px,6.5vw,84px)] leading-[.95]">Ausbildungsmesse</h1>
+      <p class="font-display text-2xl font-bold">„Arbeit ist Zukunft – informiere dich jetzt!“</p>
+      <p class="lead">Seit 2012 organisieren wir jedes Jahr im November die Ausbildungsmesse im Campus im Grünen in Alleshausen. Betriebe aus der Region stellen ihre Ausbildungsberufe vor, Schülerinnen und Schüler können direkt ins Gespräch kommen.</p>
+      {datum && (
+        <div class="card flex flex-col gap-1 rounded-[18px] p-[18px] sm:self-start">
+          <span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Zuletzt</span>
+          <span class="text-xl font-bold">{datum} · Campus im Grünen</span>
+        </div>
+      )}
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.arbeit-ist-zukunft.de/" class="btn btn-accent">Aussteller &amp; Infos auf arbeit-ist-zukunft.de</a>
+      </div>
+    </div>
+    <Bild label="Flyer Ausbildungsmesse" rund="rounded-3xl" class="aspect-[3/4] w-full max-w-[440px] flex-[1_1_360px]" />
+  </section>
+</Layout>

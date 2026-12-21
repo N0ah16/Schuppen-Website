@@ -1,0 +1,25 @@
+---
+import Bild from './Bild.astro';
+import type { Veranstaltung } from '../data/veranstaltungen';
+interface Props { ev: Veranstaltung; mitKategorie?: boolean; ueberschrift?: 'h2' | 'h3' }
+const { ev, mitKategorie = false, ueberschrift = 'h3' } = Astro.props;
+const Tag = ev.href ? 'a' : 'div';
+const H = ueberschrift;
+---
+<Tag
+  href={ev.href}
+  data-kategorie={ev.kategorie}
+  class:list={['card flex flex-col overflow-hidden text-ink no-underline', ev.href && 'transition-shadow hover:shadow-lg']}
+  {...(ev.extern ? { rel: 'noopener' } : {})}
+>
+  <Bild label={ev.bild} rund="rounded-none" class="h-48" />
+  <div class="flex flex-1 flex-col gap-2 p-[22px]">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[13px] font-bold tracking-[0.06em] text-accent uppercase">{ev.wann}</span>
+      {mitKategorie && <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-muted">{ev.kategorie}</span>}
+    </div>
+    <H class="text-[26px]">{ev.titel}</H>
+    <p class="text-[15px] leading-normal text-muted">{ev.text}</p>
+    {mitKategorie && <span class:list={['mt-auto pt-2 text-[15px] font-semibold', ev.href ? 'text-accent' : 'text-muted']}>{ev.cta}</span>}
+  </div>
+</Tag>

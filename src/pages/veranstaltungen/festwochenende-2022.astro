@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Bild from '../../components/Bild.astro';
+import Zurueck from '../../components/Zurueck.astro';
+
+const programm = [
+  { tag: 'Freitag, 1. Juli', text: 'King Ralf, Acoustic Rock. Dazu Bars, Weinlaube und Whisky.', link: { href: 'https://kingralf.com', label: 'kingralf.com' } },
+  { tag: 'Samstag, 2. Juli', text: 'Luke Miller mit Lasershow.' },
+  { tag: 'Sonntag, 3. Juli', text: 'Festgottesdienst mit Pfarrer Dörflinger, anschließend Mittagstisch und Unterhaltung mit der Musikkapelle Tiefenbach.' },
+];
+---
+<Layout title="Jubiläums-Festwochenende 2022" description="Rückblick auf das Jubiläums-Festwochenende des Amitié-Clubs vom 1. bis 3. Juli 2022.">
+  <Zurueck />
+  <section class="shell mt-5 flex flex-col gap-5">
+    <span class="eyebrow">Archiv · 1. bis 3. Juli 2022</span>
+    <h1 class="max-w-[900px] text-[clamp(44px,6vw,76px)] leading-none">Jubiläums-Festwochenende</h1>
+    <p class="lead max-w-[720px]">Drei Tage haben wir gemeinsam gefeiert. Hier findet ihr das Programm, die Flyer und den Busfahrplan von damals.</p>
+  </section>
+
+  <section aria-labelledby="programm" class="shell mt-12">
+    <h2 id="programm" class="sr-only">Programm</h2>
+    <ol class="card overflow-hidden">
+      {programm.map((p) => (
+        <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-cream px-7 py-6 last:border-0">
+          <span class="w-48 flex-none font-display text-xl font-extrabold text-accent">{p.tag}</span>
+          <span class="flex-[1_1_280px] text-[17px] leading-relaxed">{p.text} {p.link && <a href={p.link.href} class="link">{p.link.label}</a>}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="flyer" class="shell mt-24 flex flex-col gap-6">
+    <h2 id="flyer" class="text-4xl md:text-[44px]">Flyer &amp; Busfahrplan</h2>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
+      <Bild label="Flyer Freitag" rund="rounded-3xl" class="aspect-[3/4]" />
+      <Bild label="Flyer Samstag" rund="rounded-3xl" class="aspect-[3/4]" />
+      <Bild label="Flyer Sonntag" rund="rounded-3xl" class="aspect-[3/4]" />
+      <Bild label="Busfahrplan" rund="rounded-3xl" class="aspect-[3/4]" />
+    </div>
+  </section>
+
+  <section id="sponsoren" aria-labelledby="sponsoren-titel" class="shell mt-24 flex flex-wrap items-center gap-10 scroll-mt-6">
+    <div class="flex flex-[1_1_360px] flex-col gap-3">
+      <h2 id="sponsoren-titel" class="text-4xl md:text-[44px]">Danke an unsere Sponsoren</h2>
+      <p class="text-[17px] leading-relaxed text-muted">Ohne unsere Hauptsponsoren wäre das Festwochenende nicht möglich gewesen. Vielen Dank für die Unterstützung!</p>
+    </div>
+    <Bild label="Sponsorenübersicht Festwochenende" rund="rounded-3xl" class="aspect-[4/3] flex-[1_1_420px]" />
+  </section>
+</Layout>

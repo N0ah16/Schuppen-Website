@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Bild from '../../components/Bild.astro';
+import Galerie from '../../components/Galerie.astro';
+import Zurueck from '../../components/Zurueck.astro';
+import Icon from '../../components/Icon.astro';
+
+const fakten = [
+  { label: 'Nächster Termin', wert: 'Oktober 2027 · Datum folgt' },
+  { label: 'Ort', wert: 'Federseehalle Alleshausen', link: { href: 'https://www.google.com/maps/search/?api=1&query=Federseehalle+Alleshausen', label: 'Auf Google Maps öffnen' } },
+  { label: 'Musik', wert: 'DJs Luke Miller & Philhouse' },
+  { label: 'Bars', wert: 'Weizenstand, Schnaps-Bar, Cocktail-Bar, Kurze-Bar' },
+];
+const bilder = Array.from({ length: 9 }, (_, i) => ({ label: `Impression ${i + 1}` }));
+---
+<Layout title="Äffles-Fescht" description="Das Äffles-Fescht in der Federseehalle Alleshausen: DJs Luke Miller & Philhouse, vier Bars, Affen-Tänzer. Einlass ab 16.">
+  <Zurueck />
+  <section class="shell mt-5 flex flex-wrap items-start gap-10">
+    <div class="flex flex-[1_1_520px] flex-col gap-5">
+      <span class="eyebrow">Party · jedes Jahr Anfang Oktober</span>
+      <h1 class="text-[clamp(48px,7vw,88px)] leading-[.95]">Äffles-Fescht</h1>
+      <p class="lead">Einmal im Jahr wird die Federseehalle zum Affenhaus. DJs Luke Miller &amp; Philhouse legen auf, verkleidete Affen tanzen auf der Bar und jeder 10. Gast bekommt am Eingang ein Stoff-Äffchen geschenkt.</p>
+      <dl class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {fakten.map((f) => (
+          <div class="card flex flex-col gap-1 rounded-[18px] p-[18px]">
+            <dt class="text-xs font-bold tracking-[0.1em] text-muted uppercase">{f.label}</dt>
+            <dd class="text-xl font-bold">{f.wert}</dd>
+            {f.link && <dd><a href={f.link.href} class="link inline-flex items-center gap-1 text-sm"><Icon name="map" size={14} />{f.link.label}</a></dd>}
+          </div>
+        ))}
+      </dl>
+    </div>
+    <Bild label="Flyer Äffles-Fescht" rund="rounded-3xl" class="aspect-[3/4] w-full max-w-[440px] flex-[1_1_360px]" />
+  </section>
+
+  <section aria-labelledby="einlass" class="shell mt-14">
+    <div class="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent px-8 py-7 text-card">
+      <div class="flex max-w-[680px] flex-col gap-1.5">
+        <h2 id="einlass" class="text-[28px]">Einlass ab 16 Jahren</h2>
+        <p class="leading-normal">Unter 18 nur mit ausgefülltem PartyPass und Ausweis. Bitte den PartyPass vorher ausdrucken.</p>
+      </div>
+      <a href="https://www.partypass.de" class="btn bg-card text-ink hover:bg-paper">PartyPass herunterladen</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="impressionen" class="shell mt-24 flex flex-col gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h2 id="impressionen" class="text-4xl md:text-[44px]">Impressionen</h2>
+      <span class="text-[15px] text-muted">Zum Vergrößern auf ein Bild klicken</span>
+    </div>
+    <Galerie id="aeffles" bilder={bilder} />
+  </section>
+
+  <section class="shell mt-[72px] flex flex-wrap items-center gap-8">
+    <Bild label="Teamfoto Äffles-Fescht" rund="rounded-3xl" class="min-h-[260px] flex-[1_1_360px]" />
+    <div class="flex flex-[1_1_360px] flex-col gap-3">
+      <h2 class="text-4xl">Wir freuen uns auf euch!</h2>
+      <p class="text-[17px] leading-relaxed text-muted">Euer Team vom Amitié-Club. Fragen zum Fest? Schreibt uns.</p>
+      <a href="/kontakt" class="link self-start">Kontakt aufnehmen</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TerminListe from '../../components/TerminListe.astro';
+import { aktuellesJahr } from '../../data/termine';
+---
+<Layout title={`Termine ${aktuellesJahr}`} description={`Alle Termine des Amitié-Clubs Alleshausen für ${aktuellesJahr}.`}>
+  <TerminListe jahr={aktuellesJahr} />
+</Layout>

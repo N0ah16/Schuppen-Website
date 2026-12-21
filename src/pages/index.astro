@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Bild from '../components/Bild.astro';
+import EventCard from '../components/EventCard.astro';
+import NaechsterTermin from '../components/NaechsterTermin.astro';
+import { veranstaltungen } from '../data/veranstaltungen';
+import { verein } from '../data/site';
+import { aktuellesJahr } from '../data/termine';
+
+const highlights = ['Äffles-Fescht', 'Maibaumstellen', 'Ausbildungsmesse']
+  .map((t) => veranstaltungen.find((v) => v.titel === t)!);
+---
+<Layout>
+  <section class="shell flex flex-wrap items-center gap-10 pt-14">
+    <div class="flex flex-[1_1_480px] flex-col gap-6">
+      <span class="eyebrow">Jugendclub seit {verein.gruendung} · Alleshausen am Federsee</span>
+      <h1 class="text-[clamp(48px,7vw,88px)] leading-[.95]">Feste feiern.<br />Freunde finden.</h1>
+      <p class="lead max-w-[520px]">Wir sind der Amitié-Club, der Jugendclub aus Alleshausen. Vom Maibaumstellen bis zum Äffles-Fescht: Wir bringen das Dorf zusammen.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/termine" class="btn btn-dark">Alle Termine {aktuellesJahr}</a>
+        <a href="/ueber-uns" class="btn btn-outline">Über den Verein</a>
+      </div>
+    </div>
+    <Bild label="Foto: Vereinsbild der Startseite (DSCF7622)" class="min-h-[320px] flex-[1_1_420px] md:min-h-[420px]" />
+  </section>
+
+  <NaechsterTermin />
+
+  <section aria-labelledby="events" class="shell mt-24 flex flex-col gap-7">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="events" class="text-4xl md:text-[44px]">Unsere Veranstaltungen</h2>
+      <a href="/veranstaltungen" class="link">Alle Veranstaltungen ansehen</a>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
+      {highlights.map((ev) => <EventCard ev={ev} />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="about" class="shell mt-24 flex flex-wrap items-center gap-10">
+    <Bild label="Foto: Hütte 2024 – Gruppenbild" class="min-h-[340px] flex-[1_1_420px]" />
+    <div class="flex flex-[1_1_420px] flex-col gap-4">
+      <span class="eyebrow">Amitié = Freundschaft</span>
+      <h2 id="about" class="text-4xl leading-[1.05] md:text-[44px]">Ein Vereinsheim, viele Freundschaften</h2>
+      <p class="text-[17px] leading-relaxed text-muted">Der Name kommt aus dem Französischen und ist unser Programm. Neben unseren Festen kümmern wir uns um das Vereinsheim, packen bei Holzaktionen mit an und sind fester Teil des Dorflebens in Alleshausen.</p>
+      <a href="/ueber-uns" class="link self-start">Mehr über uns</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="social" class="shell mt-24">
+    <div class="flex flex-wrap items-center justify-between gap-6 rounded-[28px] border-[1.5px] border-ink p-7 md:p-9">
+      <div class="flex max-w-[560px] flex-col gap-2">
+        <h2 id="social" class="text-[28px] md:text-[32px]">Bilder, Flyer und News zuerst auf Instagram</h2>
+        <p class="text-muted">Folgt {verein.social.instagramHandle} und verpasst kein Fest.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={verein.social.instagram} class="btn btn-accent">Instagram</a>
+        <a href={verein.social.facebook} class="btn btn-outline">Facebook</a>
+      </div>
+    </div>
+  </section>
+</Layout>

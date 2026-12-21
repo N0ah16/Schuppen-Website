@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@theme {
+  --color-paper: #f6f3ed;
+  --color-cream: #e9e0d0;
+  --color-card: #fffdfa;
+  --color-ink: #1d1c19;
+  --color-muted: #57524a;
+  --color-line: #d7d0c3;
+  --color-line-strong: #b5ac9c;
+  --color-accent: #b8410f;
+  --color-accent-dark: #8a300a;
+  --color-accent-light: #f4a26b;
+  --color-night-muted: #c9c1b3;
+  --color-night-line: #3a3833;
+
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1160px] px-6;
+  }
+
+  .eyebrow {
+    @apply text-[13px] font-bold uppercase tracking-[0.14em] text-accent;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-muted md:text-[19px];
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold no-underline transition-colors;
+  }
+  .btn-dark { @apply bg-ink text-paper hover:bg-[#3b3832]; }
+  .btn-outline { @apply border-[1.5px] border-ink text-ink hover:bg-cream; }
+  .btn-accent { @apply bg-accent text-card hover:bg-accent-dark; }
+  .btn-light { @apply bg-paper text-ink hover:bg-cream; }
+  .btn-outline-light { @apply border-[1.5px] border-paper text-paper hover:bg-white/10; }
+
+  .link {
+    @apply font-semibold text-accent underline hover:text-accent-dark;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-card;
+  }
+
+  .field {
+    @apply min-h-12 w-full rounded-xl border-[1.5px] border-line-strong bg-paper px-3.5 text-base;
+  }
+
+  .prose-legal p { @apply leading-relaxed text-muted; }
+  .prose-legal h2 { @apply mt-8 text-2xl; }
+  .prose-legal h3 { @apply mt-6 text-lg; }
+  .prose-legal p + p { @apply mt-3; }
+}
