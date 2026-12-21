@@ -1,0 +1,20 @@
+---
+// Gestalteter Platzhalter für Fotos vom Vereinsheim. Sobald ein Foto da ist:
+// Datei nach src/assets/bilder/ legen und als `foto` übergeben.
+import type { ImageMetadata } from 'astro';
+import Bild from './Bild.astro';
+interface Props { titel: string; motiv: 'haus' | 'tisch' | 'holz'; ton: 'dunkel' | 'orange' | 'creme'; foto?: ImageMetadata; class?: string; sizes?: string }
+const { titel, motiv, ton, foto, class: klasse = '', sizes } = Astro.props;
+const toene = { dunkel: 'bg-ink text-accent-light', orange: 'bg-accent-light text-ink', creme: 'bg-cream text-accent' };
+---
+{foto ? <Bild label={titel} src={foto} sizes={sizes} class={klasse} /> : (
+  <div role="img" aria-label={`${titel}, Foto folgt`} class:list={['relative flex flex-col justify-end overflow-hidden rounded-[28px] p-5 md:p-7', toene[ton], klasse]}>
+    <svg aria-hidden="true" class="absolute inset-x-0 top-[8%] mx-auto h-[60%] w-[84%]" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      {motiv === 'haus' && <><path d="M8 140h224M44 140V72M196 140V72M28 80l92-60 92 60M104 140v-42h32v42M62 92h26v24H62zM75 92v24M62 104h26M152 92h26v24h-26zM165 92v24M152 104h26M166 50V26h14v33" /><circle cx="120" cy="58" r="11" /><path d="M173 16c-5-5 5-7 0-13" /></>}
+      {motiv === 'tisch' && <><path d="M30 92h180M52 92l-14 48M188 92l14 48M18 118h32M190 118h32M120 0v22M98 42c0-12 10-20 22-20s22 8 22 20zM112 48a8 8 0 0 0 16 0" /><path d="M74 62h22v30H74zM96 68h6a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-6M81 70v14M89 70v14M144 62h22v30h-22zM144 68h-6a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h6M151 70v14M159 70v14" /></>}
+      {motiv === 'holz' && <>{[[60, 118], [104, 118], [148, 118], [82, 80], [126, 80], [104, 42]].map(([x, y]) => <><circle cx={x} cy={y} r="21" /><circle cx={x} cy={y} r="11" /><circle cx={x} cy={y} r="2" /></>)}<path d="M20 140h200M190 140V46M190 52h-8v18h8M190 52c10-1 18-5 24-10v38c-6-5-14-9-24-10" /></>}
+    </svg>
+    <span class="relative font-display text-xl leading-tight font-extrabold md:text-2xl">{titel}</span>
+    <span class="relative text-[15px]">Foto folgt</span>
+  </div>
+)}

@@ -1,0 +1,32 @@
+---
+// Großer Hinweis auf den Instagram-Kanal (Startseite und Über uns).
+import Bild from './Bild.astro';
+import Icon from './Icon.astro';
+import irish from '../assets/bilder/irish-party.jpg';
+import maibaum from '../assets/bilder/maibaumstellen.jpg';
+import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
+import { verein } from '../data/site';
+
+const karten = [
+  { bild: irish, lage: 'left-0 top-[14%] -rotate-[9deg]' },
+  { bild: cocktail, lage: 'right-0 top-[10%] rotate-[9deg]' },
+  { bild: maibaum, lage: 'left-1/2 top-0 z-10 -translate-x-1/2 -rotate-1' },
+];
+---
+<section aria-labelledby="instagram" class="shell-breit mt-24">
+  <div class="grid items-center gap-x-10 gap-y-12 overflow-hidden rounded-[28px] bg-accent px-6 py-12 text-card md:rounded-[40px] md:px-12 md:py-16 lg:grid-cols-[1.15fr_1fr] xl:px-16 xl:py-20">
+    <div class="flex flex-col items-start gap-6">
+      <h2 id="instagram" class="text-[clamp(40px,6vw,84px)] leading-[.95]">Bleib immer up to date!</h2>
+      <p class="max-w-[520px] text-lg leading-relaxed md:text-[22px]">Du willst noch mehr von uns mitbekommen? Dann schau auf unserem Instagram-Kanal vorbei: Dort findest du Bilder, Flyer und Neuigkeiten aus dem Verein.</p>
+      <a href={verein.social.instagram} class="btn btn-light min-h-14 gap-3 px-6 text-[17px] md:px-8 md:text-xl"><Icon name="instagram" size={26} />{verein.social.instagramHandle}</a>
+    </div>
+    <div aria-hidden="true" class="relative mx-auto aspect-[6/5] w-full max-w-[560px]">
+      {karten.map((k) => (
+        <div class:list={['absolute w-[46%] rounded-2xl bg-card p-2 shadow-[0_18px_40px_rgb(0_0_0/.28)] md:p-3', k.lage]}>
+          <Bild label="" src={k.bild} sizes="(min-width: 640px) 260px, 45vw" rund="rounded-lg" class="aspect-[4/5] w-full" />
+          <span class="flex items-center gap-2 px-1 pt-2 text-accent md:pt-3"><Icon name="herz" size={20} /><Icon name="instagram" size={20} /></span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

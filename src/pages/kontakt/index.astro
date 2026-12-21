@@ -8,7 +8,7 @@ import { verein } from '../../data/site';
 const formEndpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ?? '/kontakt/danke';
 const themen = ['Allgemeine Frage', 'Veranstaltungen', 'Mitglied werden', 'Sponsoring', 'Ausbildungsmesse'];
 ---
-<Layout title="Kontakt" description="Kontakt zum Amitié-Club Alleshausen e.V.: Vorstandschaft, Webmaster und Kontaktformular.">
+<Layout title="Kontakt" description="Kontakt zum Amitié-Club Alleshausen e.V.: Vorstandschaft und Kontaktformular.">
   <section class="shell flex flex-wrap items-start gap-12 pt-14">
     <div class="flex flex-[1_1_360px] flex-col gap-5">
       <span class="eyebrow">Kontakt</span>
@@ -18,10 +18,6 @@ const themen = ['Allgemeine Frage', 'Veranstaltungen', 'Mitglied werden', 'Spons
         <a href={`mailto:${verein.mail.vorstand}`} class="card flex flex-col gap-0.5 rounded-[18px] px-5 py-[18px] text-ink no-underline hover:border-ink">
           <span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Vorstandschaft</span>
           <span class="text-lg font-bold break-all text-accent">{verein.mail.vorstand}</span>
-        </a>
-        <a href={`mailto:${verein.mail.webmaster}`} class="card flex flex-col gap-0.5 rounded-[18px] px-5 py-[18px] text-ink no-underline hover:border-ink">
-          <span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Webmaster</span>
-          <span class="text-lg font-bold break-all text-accent">{verein.mail.webmaster}</span>
         </a>
         <div class="card flex flex-col gap-0.5 rounded-[18px] px-5 py-[18px]">
           <span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Anschrift</span>
