@@ -3,7 +3,17 @@ import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
 import Jahreskalender from '../../components/Jahreskalender.astro';
 import Icon from '../../components/Icon.astro';
+import { ausgaben } from '../../data/kalender';
+import { formatiere } from '../../data/termine';
+import { doppeltBreit, naechstesDatum } from '../../data/reihenfolge';
 import { veranstaltungen } from '../../data/veranstaltungen';
+
+const heute = new Date().toISOString().slice(0, 10);
+const datum = (titel: string[]) => naechstesDatum(ausgaben(titel).map((a) => formatiere(a[a.length - 1]).ende), heute);
+const sortiert = [...veranstaltungen].sort((a, b) => datum(a.termine).localeCompare(datum(b.termine)));
+const breit = sortiert.map((ev) => !!ev.breit);
+const md = doppeltBreit(breit, 2);
+const lg = doppeltBreit(breit, 3);
 ---
 <Layout title="Veranstaltungen" description="Alle Feste des Amitié-Clubs Alleshausen: Ringpaschen, Maibaumstellen, Feierabendhockete, Cocktailparty, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und Irish Party.">
   <section class="shell-breit flex flex-wrap items-end justify-between gap-6 pt-14">
@@ -14,8 +24,8 @@ import { veranstaltungen } from '../../data/veranstaltungen';
     <a href="/termine.ics" download class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
   </section>
 
-  <section aria-label="Veranstaltungen" class="shell-breit mt-10 grid grid-flow-dense gap-5 md:grid-cols-2 lg:grid-cols-3">
-    {veranstaltungen.map((ev) => <EventCard ev={ev} />)}
+  <section aria-label="Veranstaltungen" data-kacheln class="shell-breit mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {sortiert.map((ev, i) => <EventCard ev={ev} doppeltMd={md[i]} doppeltLg={lg[i]} />)}
   </section>
 
   <Jahreskalender />
@@ -39,3 +49,25 @@ import { veranstaltungen } from '../../data/veranstaltungen';
     </div>
   </section>
 </Layout>
+
+<script>
+  import { doppeltBreit, naechstesDatum } from '../../data/reihenfolge';
+
+  // Ist seit dem letzten Bauen der Seite ein Termin vorbei, rücken die Kacheln nach.
+  const j = new Date();
+  const heute = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
+  const datum = (k: HTMLElement) => naechstesDatum([...k.querySelectorAll<HTMLElement>('[data-ausgabe]')].map((a) => a.dataset.ausgabe!), heute);
+  document.querySelectorAll<HTMLElement>('[data-kacheln]').forEach((box) => {
+    const vorher = [...box.querySelectorAll<HTMLElement>('.kachel')];
+    const kacheln = [...vorher].sort((a, b) => datum(a).localeCompare(datum(b)));
+    if (kacheln.every((k, i) => k === vorher[i])) return;
+    const breit = kacheln.map((k) => 'breit' in k.dataset);
+    const md = doppeltBreit(breit, 2);
+    const lg = doppeltBreit(breit, 3);
+    kacheln.forEach((k, i) => {
+      k.classList.toggle('doppelt-md', md[i]);
+      k.classList.toggle('doppelt-lg', lg[i]);
+      box.append(k);
+    });
+  });
+</script>

@@ -19,7 +19,7 @@ const liste = ausgaben(ev.termine);
       {a ? (
         <a href={icsPfad(a)} download aria-label={`${ev.titel} in den Kalender eintragen`} class="btn btn-outline px-5 py-2.5 text-[15px]"><Icon name="calendar" size={16} />In den Kalender</a>
       ) : (
-        <button type="button" disabled class="btn border-[1.5px] border-line-strong px-5 py-2.5 text-[15px] text-muted"><Icon name="calendar" size={16} />Datum folgt</button>
+        <button type="button" disabled class="btn border-[1.5px] border-line-strong px-5 py-2.5 text-[15px] text-muted"><Icon name="calendar" size={16} />{ev.ungewiss ? 'Termin offen' : 'Datum folgt'}</button>
       )}
     </div>
   </div>

@@ -28,8 +28,8 @@ npm run preview   # gebaute Seite ansehen
 | Fotos und Flyer | `src/assets/bilder/` (siehe `LIESMICH.md` dort) |
 
 Neuen Termin eintragen: in `src/data/termine.ts` beim Jahr eine Zeile ergänzen.
-Der Block „Nächster Termin“ auf der Startseite und die Markierung
-„Vorbei / Als Nächstes“ aktualisieren sich im Browser von selbst.
+Der Block „Nächster Termin“, die Reihenfolge der Kacheln und der Kalender
+aktualisieren sich im Browser von selbst.
 
 ## Seiten
 
