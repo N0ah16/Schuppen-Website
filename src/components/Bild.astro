@@ -14,10 +14,11 @@ interface Props {
   ganz?: boolean;
 }
 const { label, src, class: klasse = '', rund = 'rounded-[28px]', sizes = '(min-width: 1160px) 560px, 100vw', sofort = false, ganz = false } = Astro.props;
+// quality 90: Mit der Standardqualität werden Schriften und Kanten auf den Flyern sichtbar weich.
 const breiten = src ? [...new Set([480, 800, 1200, 1600, src.width].filter((b) => b <= src.width))] : [];
 ---
 {src ? (
-  <Image src={src} alt={label} widths={breiten} sizes={sizes} loading={sofort ? 'eager' : 'lazy'} fetchpriority={sofort ? 'high' : 'auto'} class:list={[ganz ? 'bg-white object-contain' : 'object-cover', rund, klasse]} />
+  <Image src={src} alt={label} quality={90} widths={breiten} sizes={sizes} loading={sofort ? 'eager' : 'lazy'} fetchpriority={sofort ? 'high' : 'auto'} class:list={[ganz ? 'bg-white object-contain' : 'object-cover', rund, klasse]} />
 ) : (
   <div role="img" aria-label={`Platzhalter: ${label}`} class:list={['relative flex items-end overflow-hidden bg-cream p-4', rund, klasse]}>
     <svg aria-hidden="true" class="absolute right-4 top-4 h-7 w-7 text-line-strong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="m21 16-5-5-8 8" /></svg>
