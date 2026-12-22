@@ -16,7 +16,7 @@ interface Props { start?: boolean }
 const { start = false } = Astro.props;
 const seite = '/veranstaltungen/festwochenende-2027';
 const termin = terminFuer('Jubiläums-Festwochenende');
-// Füllung der großen 55: eine kleine Fassung genügt.
+// Füllung der großen 55 auf der Festseite (Startseite: weiß). Eine kleine Fassung genügt.
 const fuellung = await getImage({ src: lasershow, width: 800, quality: 75 });
 const Titel = start ? 'h2' : 'h1';
 ---
@@ -26,7 +26,7 @@ const Titel = start ? 'h2' : 'h1';
       <div class="flex min-w-0 flex-col items-start gap-6">
         <Titel id="jubilaeum" class="w-full leading-none">
           <span class="flex items-baseline gap-2 md:gap-4">
-            <span class="zahl text-[min(37vw,230px)] leading-[.8] lg:text-[20vw] xl:text-[min(23.5vw,350px)] tracking-[-.06em]" style={`background-image: url(${fuellung.src})`}>55</span>
+            <span class:list={[start ? 'py-[.06em] pr-[.06em] text-white' : 'zahl', 'text-[min(37vw,230px)] leading-[.8] lg:text-[20vw] xl:text-[min(23.5vw,350px)] tracking-[-.06em]']} style={start ? undefined : `background-image: url(${fuellung.src})`}>55</span>
             <span class="text-[clamp(30px,5.4vw,80px)] leading-[.9]">Jahre</span>
           </span>
           <span class="mt-5 block text-[clamp(27px,4.2vw,62px)] leading-[1] md:mt-7">Jubiläums-<wbr />Festwochenende</span>
