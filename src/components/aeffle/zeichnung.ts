@@ -2,7 +2,7 @@
 // mit gelber Kontur, Palmwedel, Bananen. Alles SVG, damit es scharf und klein bleibt.
 export const GELB = '#ffe600';
 
-export type Pose = 'arm' | 'schwanz' | 'guckt';
+export type Pose = 'arm' | 'schwanz' | 'kopf' | 'haende';
 export type Farbe = 'schwarz' | 'rosa';
 export type InDerHand = 'banane' | 'cocktail';
 
@@ -42,12 +42,10 @@ export function affe(pose: Pose, farbe: Farbe, hand?: InDerHand): { svg: string;
   const halten = (x: number, y: number, dreh: number) =>
     hand ? `<g transform="translate(${x} ${y}) rotate(${dreh})${hand === 'banane' ? ' scale(.72)' : ''}">${hand === 'banane' ? banane : cocktail}</g>` : '';
 
-  if (pose === 'guckt') {
-    return {
-      breite: 200, hoehe: 126,
-      svg: `<defs><clipPath id="kante"><path d="M0-20h200v128H0Z"/></clipPath></defs><g clip-path="url(#kante)">${kopf(100, 78, 0, fell, haut)}</g>${griff(26, 108)}${griff(174, 108)}`,
-    };
-  }
+  // Affe, der über eine Kante schaut: Kopf und Hände getrennt, damit die Hände
+  // vor der Kante liegen können und der Kopf dahinter.
+  if (pose === 'kopf') return { breite: 200, hoehe: 126, svg: kopf(100, 78, 0, fell, haut) };
+  if (pose === 'haende') return { breite: 200, hoehe: 126, svg: griff(26, 108) + griff(174, 108) };
   if (pose === 'schwanz') {
     return {
       breite: 200, hoehe: 330,
