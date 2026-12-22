@@ -10,6 +10,7 @@ import daniel from '../assets/bilder/daniel-rettich.jpg';
 import pyramide from '../assets/bilder/uebers-jahr/affenpyramide.jpg';
 import wagen from '../assets/bilder/uebers-jahr/fasnetswagen.jpg';
 import bande from '../assets/bilder/uebers-jahr/affenbande.jpg';
+import unterwegs from '../assets/bilder/uebers-jahr/unterwegs.jpg';
 import fussball from '../assets/bilder/uebers-jahr/fussball.jpg';
 import type { ImageMetadata } from 'astro';
 import { verein } from '../data/site';
@@ -17,10 +18,11 @@ import { verein } from '../data/site';
 const portraits: Record<string, ImageMetadata> = { 'Jonas Spoth': jonas, 'Daniel Rettich': daniel };
 
 const impressionen = [
-  { foto: pyramide, label: 'Zehn Mitglieder in Affenkostümen bilden auf der Straße eine Pyramide', text: 'Die Affenpyramide', class: 'aspect-[3/4] md:col-span-2 lg:col-span-1 lg:row-span-2 lg:aspect-auto', ausschnitt: 'object-[50%_60%]' },
-  { foto: wagen, label: 'Mitglieder im Affenkostüm auf ihrem Holzwagen beim Fasnetsumzug', text: 'Mit dem eigenen Wagen dabei', class: 'aspect-[16/9] md:col-span-2' },
+  { foto: pyramide, label: 'Zehn Mitglieder in Affenkostümen bilden auf der Straße eine Pyramide', class: 'aspect-[3/4] md:col-span-2 lg:col-span-1 lg:row-span-2 lg:aspect-auto', ausschnitt: 'object-[50%_60%]' },
+  { foto: wagen, label: 'Mitglieder im Affenkostüm auf ihrem Holzwagen beim Fasnetsumzug', class: 'aspect-[16/9] md:col-span-2' },
   { foto: bande, label: 'Sechs Mitglieder in Affenkostümen stehen auf dem Wagen', class: 'aspect-[3/4]' },
-  { foto: fussball, label: 'Zehn Mitglieder in blauen T-Shirts auf einer Wiese, zwei liegen mit dem Ball davor', text: 'Fußball im Sommer', class: 'aspect-[4/3] order-last md:col-span-full md:aspect-[2/1]', sizes: '(min-width: 1440px) 1360px, 100vw' },
+  { foto: unterwegs, label: 'Mitglieder spazieren am Ortsschild von Alleshausen vorbei, hinten rollt ein Wagen mit', class: 'aspect-[3/4]' },
+  { foto: fussball, label: 'Zehn Mitglieder in blauen T-Shirts auf einer Wiese, zwei liegen mit dem Ball davor', class: 'aspect-[4/3] md:col-span-full md:aspect-[2/1]', sizes: '(min-width: 1440px) 1360px, 100vw' },
 ];
 ---
 <Layout title="Über uns" description="Der Amitié-Club ist der Jugendclub aus Alleshausen, seit 1972. Amitié heißt Freundschaft: der Verein, das Vereinsheim und der Vorstand.">
@@ -46,14 +48,9 @@ const impressionen = [
   <section aria-labelledby="impressionen" class="shell-breit mt-24 flex flex-col gap-10">
     <div class="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[5fr_7fr]">
       <h2 id="impressionen" class="text-[clamp(44px,7vw,96px)] leading-[.95]">Und sonst so?</h2>
-      <p class="max-w-[720px] text-[17px] leading-relaxed text-muted md:text-lg">Neben unseren eigenen Festen sind wir übers Jahr auch sonst gern gemeinsam unterwegs. Ein paar Eindrücke davon, was bei uns noch so los ist.</p>
+      <p class="max-w-[720px] text-[17px] leading-relaxed text-muted md:text-lg">Auch abseits unserer Feste ist beim Amitié-Club einiges geboten. Hier bekommt ihr einen kleinen Einblick in das, was wir übers Jahr gemeinsam erleben.</p>
     </div>
-    <Galerie bilder={impressionen} class="md:grid-cols-2 lg:grid-cols-[1.84fr_1fr_1fr]">
-      <li class="flex flex-col justify-end gap-3 rounded-[20px] bg-accent p-6 text-card md:rounded-[28px] md:p-8">
-        <h3 class="text-[clamp(32px,3.4vw,48px)] leading-none">Die Affen sind los!</h3>
-        <p class="text-[17px] leading-relaxed">An der Fasnet ziehen wir als Affenbande durch die Straßen, mit Fell, Maske und jeder Menge Unsinn im Kopf.</p>
-      </li>
-    </Galerie>
+    <Galerie bilder={impressionen} class="md:grid-cols-2 lg:grid-cols-[1.84fr_1fr_1fr]" />
   </section>
 
   <section aria-labelledby="vereinsheim" class="shell-breit mt-24 flex flex-col gap-10">

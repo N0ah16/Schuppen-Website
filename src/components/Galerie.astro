@@ -32,7 +32,6 @@ const fotos = await Promise.all(bilder.map(async (b) => ({
         </button>
       </li>
     ))}
-    <slot />
   </ul>
   <dialog aria-label="Foto vergrößert" class="m-auto w-[min(1200px,calc(100%-2rem))] max-w-none bg-transparent p-0 backdrop:bg-ink/90">
     <div class="flex flex-col gap-4">
