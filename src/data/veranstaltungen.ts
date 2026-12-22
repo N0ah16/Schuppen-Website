@@ -31,7 +31,7 @@ export type Veranstaltung = {
   /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
   grund?: string;
   /** Inhalt der einfachen Infoseite. Fehlt er, gibt es eine eigene Seite in src/pages/veranstaltungen/. */
-  info?: { absaetze: string[]; programm?: { wann: string; was: string }[]; fotos?: { titel: string; text: string; bilder: Foto[] } };
+  info?: { absaetze: string[]; programm?: { wann: string; was: string }[]; fotos?: { titel: string; bilder: Foto[] } };
 };
 
 export const veranstaltungen: Veranstaltung[] = [
@@ -128,8 +128,7 @@ export const veranstaltungen: Veranstaltung[] = [
     info: {
       absaetze: ['Am 2. Weihnachtsfeiertag wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'],
       fotos: {
-        titel: 'Volles Haus, Livemusik',
-        text: 'Gitarre in die Hand, ran ans Mikro und los: Bei der Open Stage spielst du mittendrin statt weit weg auf einer großen Bühne. Und wer lieber zuhört, singt einfach mit.',
+        titel: 'Zeig dein Talent!',
         bilder: [
           { foto: irishPublikum, label: 'Der volle Schuppen in grünem und blauem Licht, vorne spielen zwei Musiker', class: 'aspect-[4/3]' },
           { foto: irishMusik, label: 'Zwei Musiker mit Akustikgitarren singen auf der Bühne im Schuppen', class: 'aspect-[4/3] md:aspect-auto', ausschnitt: 'object-[45%_50%]' },

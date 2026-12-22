@@ -17,8 +17,8 @@ const fakten = [
 const ev = veranstaltungen.find((v) => v.slug === 'ausbildungsmesse')!;
 ---
 <Layout title="Ausbildungsmesse" description="Ausbildungsmesse „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen Alleshausen, seit 2012.">
-  <Zurueck />
-  <section class="shell mt-5 flex flex-wrap items-start gap-10">
+  <Zurueck breit />
+  <section class="shell-breit mt-5 flex flex-wrap items-start gap-10">
     <div class="flex flex-[1_1_520px] flex-col gap-5">
       <span class="eyebrow">Für die Region · seit 2012</span>
       <h1 class="text-[clamp(30px,9.4vw,84px)] leading-[.95]">Ausbildungsmesse</h1>
@@ -38,7 +38,7 @@ const ev = veranstaltungen.find((v) => v.slug === 'ausbildungsmesse')!;
       ))}
     </dl>
   </section>
-  <section class="shell mt-14">
-    <Bild label="Poster Ausbildungsmesse am 12. November 2027 im Campus im Grünen, Alleshausen, 8 bis 15 Uhr" src={poster} sizes="(min-width: 1160px) 1112px, 100vw" rund="rounded-3xl" class="h-auto w-full" />
+  <section class="shell-breit mt-14">
+    <Bild label="Poster Ausbildungsmesse am 12. November 2027 im Campus im Grünen, Alleshausen, 8 bis 15 Uhr" src={poster} sizes="(min-width: 1440px) 1360px, 100vw" rund="rounded-3xl" class="h-auto w-full" />
   </section>
 </Layout>

@@ -11,23 +11,23 @@ import mitStangen from '../../assets/bilder/maibaumstellen/mit-stangen.jpg';
 import stehtFast from '../../assets/bilder/maibaumstellen/baum-steht-fast.jpg';
 
 const bilder = [
-  { foto: imWald, label: 'Mitglieder bearbeiten im Wald den geschälten Stamm, hinten steht der Traktor', text: 'Im Wald: Der Stamm wird geschält', class: 'aspect-[3/4] md:row-span-2 md:aspect-auto', ausschnitt: 'object-[50%_65%]' },
-  { foto: mitStangen, label: 'Viele Helfer drücken den geschmückten Maibaum mit langen Stangen nach oben', text: 'Auf dem Dorfplatz: Alle packen mit an', class: 'aspect-[4/3]' },
-  { foto: stehtFast, label: 'Der Maibaum mit Kranz und bunten Bändern ragt in den blauen Abendhimmel, das Dorf schaut zu', text: 'Geschafft: Gleich steht er', class: 'aspect-[4/3]' },
+  { foto: imWald, label: 'Mitglieder bearbeiten im Wald den geschälten Stamm, hinten steht der Traktor', text: 'Der Baum wird aus dem Wald geholt', class: 'aspect-[3/4] md:row-span-2 md:aspect-auto', ausschnitt: 'object-[50%_65%]' },
+  { foto: mitStangen, label: 'Viele Helfer drücken den geschmückten Maibaum mit langen Stangen nach oben', text: 'Alle müssen mit anpacken', class: 'aspect-[4/3]' },
+  { foto: stehtFast, label: 'Der Maibaum mit Kranz und bunten Bändern ragt in den blauen Abendhimmel, das Dorf schaut zu', text: 'Er geht in die Höhe', class: 'aspect-[4/3]' },
 ];
 const ev = veranstaltungen.find((v) => v.slug === 'maibaumstellen')!;
 ---
 <Layout title="Maibaumstellen" description="Maibaumstellen in Alleshausen am 30. April: Maibaum vor Publikum, Maiwacht am Lagerfeuer und Dennete aus dem Backhaus.">
-  <Zurueck />
-  <section class="shell mt-5 flex flex-wrap items-start gap-10">
-    <div class="flex flex-[1_1_520px] flex-col gap-5">
+  <Zurueck breit />
+  <section class="shell-breit mt-5 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <div class="flex min-w-0 flex-col gap-5">
       <span class="eyebrow">Tradition · jedes Jahr am 30. April</span>
-      <h1 class="text-[clamp(36px,11vw,88px)] leading-[.95]">Maibaumstellen</h1>
+      <h1 class="text-[clamp(36px,11vw,88px)] leading-[.95] lg:text-[clamp(56px,6vw,86px)]">Maibaumstellen</h1>
       <p class="lead">Jedes Jahr stellen wir den Maibaum vor Publikum auf. Danach halten wir die Maiwacht mit Lagerfeuer, damit der Baum auch am nächsten Morgen noch steht.</p>
       <p class="text-[17px] leading-relaxed text-muted">Für das leibliche Wohl sorgen die Backfrauen mit Speck- und Apfeldennete frisch aus dem Steinofen im Backhaus. Dazu gibt es Getränke zugunsten des Kindergartens, so hat die ganze Gemeinde etwas davon. Ein großes Dankeschön an alle Helferinnen und Helfer, die Ringe und Girlanden binden.</p>
       <TerminUndKalender ev={ev} />
     </div>
-    <figure class="flex w-full min-w-0 max-w-[520px] flex-[1_1_360px] flex-col gap-2.5">
+    <figure class="flex w-full min-w-0 flex-col gap-2.5">
       <Bild label="Einladung zum Maibaumstellen 2026: 30. April, 18 Uhr, Dorfplatz Alleshausen, traditionelle Dennete aus dem Backhaus" src={foto} sofort rund="rounded-3xl" class="h-auto w-full" />
       <figcaption class="text-[15px] text-muted">Einladung von 2026</figcaption>
     </figure>
@@ -36,7 +36,7 @@ const ev = veranstaltungen.find((v) => v.slug === 'maibaumstellen')!;
   <section aria-labelledby="bilder" class="shell-breit mt-20 flex flex-col gap-8 md:mt-24">
     <div class="flex max-w-[760px] flex-col gap-3">
       <h2 id="bilder" class="text-4xl md:text-[52px]">Vom Wald auf den Dorfplatz</h2>
-      <p class="lead">Bis der Maibaum steht, braucht es viele Hände. Und wenn er dann nach oben geht, schaut das ganze Dorf zu.</p>
+      <p class="lead">Bis der Maibaum steht, braucht es viele Hände. Beim Stellen müssen dann alle mit anpacken, während das ganze Dorf gespannt zuschaut.</p>
     </div>
     <Galerie bilder={bilder} class="md:grid-cols-[1fr_1.1fr]" />
   </section>
