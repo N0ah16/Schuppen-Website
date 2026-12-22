@@ -32,7 +32,7 @@ const info = ev.info!;
       )}
     </div>
     <div class:list={['grid gap-4', ev.bilder.length > 1 && 'grid-cols-2']}>
-      {ev.bilder.map((b) => <Bild label={b.text} src={b.foto} sofort rund="rounded-2xl" class={b.foto ? 'h-auto w-full' : 'aspect-[5/4] w-full'} />)}
+      {ev.bilder.map((b, i) => <Bild label={b.text} src={b.foto} sofort vorrang={i === 0} rund="rounded-2xl" class={b.foto ? 'h-auto w-full' : 'aspect-[5/4] w-full'} />)}
     </div>
   </section>
   {info.fotos && (

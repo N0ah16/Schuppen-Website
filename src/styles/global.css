@@ -106,7 +106,9 @@
   }
 
   .prose-legal p { @apply leading-relaxed text-muted; }
-  .prose-legal h2 { @apply mt-8 text-2xl; }
+  .prose-legal h2 { @apply mt-8 text-2xl hyphens-auto; }
   .prose-legal h3 { @apply mt-6 text-lg; }
   .prose-legal p + p { @apply mt-3; }
+  .prose-legal ul:not([class]) { @apply flex list-disc flex-col gap-2 pl-5 leading-relaxed text-muted; }
+  .prose-legal strong { @apply text-ink; }
 }

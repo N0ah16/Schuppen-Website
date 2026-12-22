@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Offen from '../components/Offen.astro';
 import { verein } from '../data/site';
+
+const [vorsitz] = verein.vorstand;
+const ueberschrift = 'text-xs font-bold tracking-[0.1em] text-muted uppercase';
 ---
 <Layout title="Impressum" description="Impressum des Amitié-Club Alleshausen e.V.">
   <section class="shell flex flex-wrap items-start gap-12 pt-14">
@@ -10,23 +12,47 @@ import { verein } from '../data/site';
       <a href="/impressum" aria-current="page" class="text-ink">Impressum</a>
       <a href="/datenschutz" class="link">Datenschutzerklärung</a>
     </nav>
-    <article class="prose-legal flex min-w-0 max-w-[760px] flex-[999_1_560px] flex-col gap-5">
+    <article class="prose-legal flex min-w-0 max-w-[760px] flex-[999_1_560px] flex-col gap-3">
       <h1 class="text-[clamp(40px,5vw,60px)] leading-none">Impressum</h1>
-      <div class="card grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 p-7">
-        <div class="flex flex-col gap-1.5"><span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Anbieter</span><span class="text-[17px] leading-normal">{verein.name}<br />{verein.strasse}<br />{verein.ort}</span></div>
-        <div class="flex flex-col gap-1.5"><span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Vertreten durch</span><span class="text-[17px] leading-normal">{verein.vorstand.map((p) => <>{p.name} ({p.rolle})<br /></>)}</span></div>
-        <div class="flex flex-col gap-1.5"><span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Kontakt</span><a href={`mailto:${verein.mail.vorstand}`} class="link text-[17px] break-all">{verein.mail.vorstand}</a></div>
-        <div class="flex flex-col gap-1.5"><span class="text-xs font-bold tracking-[0.1em] text-muted uppercase">Vereinsregister</span><span class="text-[17px] leading-normal">Amtsgericht <Offen>Registergericht</Offen>, VR <Offen>Nummer</Offen></span></div>
+      <p>Angaben nach § 5 Digitale-Dienste-Gesetz (DDG)</p>
+      <div class="card mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-7 p-6 text-[17px] leading-normal md:p-7">
+        <div class="flex flex-col gap-1.5">
+          <span class={ueberschrift}>Anbieter</span>
+          <span>{verein.name}<br />{verein.strasse}<br />{verein.ort}</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class={ueberschrift}>Vertreten durch</span>
+          {verein.vorstand.map((p) => <span>{p.name}, {p.amt} ({p.rolle})</span>)}
+          <span class="text-[15px] text-muted">Beide sind jeweils einzeln vertretungsberechtigt.</span>
+        </div>
+        <div class="flex min-w-0 flex-col items-start gap-1.5">
+          <span class={ueberschrift}>Kontakt</span>
+          <a href={`mailto:${verein.mail.vorstand}`} class="link break-all">{verein.mail.vorstand}</a>
+          <a href="/kontakt" class="link">Kontaktformular</a>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class={ueberschrift}>Vereinsregister</span>
+          <span>Eingetragener Verein, Sitz Alleshausen<br />Registergericht: {verein.register.gericht}<br />Registernummer: {verein.register.nummer}</span>
+        </div>
       </div>
 
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p><Offen>Name und Anschrift, z. B. 1. Vorstand</Offen></p>
+      <h2>Verantwortlich für redaktionelle Inhalte</h2>
+      <p>Verantwortlich im Sinne des § 18 Abs. 2 Medienstaatsvertrag (MStV):</p>
+      <p>{vorsitz.name}<br />{verein.strasse}<br />{verein.ort}</p>
 
       <h2>Verbraucherstreitbeilegung</h2>
       <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
-      <h2>Haftung für Inhalte, Links und Urheberrecht</h2>
-      <p><Offen>Den bestehenden Text zur Haftung für Inhalte, Haftung für Links und zum Urheberrecht von der alten Seite übernehmen</Offen></p>
+      <h2>Haftung für Inhalte</h2>
+      <p>Wir erstellen die Inhalte dieser Website sorgfältig und halten sie so aktuell wie möglich. Trotzdem können sich Termine, Programme und andere Angaben kurzfristig ändern. Für die Richtigkeit, Vollständigkeit und Aktualität können wir deshalb keine Gewähr übernehmen.</p>
+      <p>Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Soweit wir fremde Informationen übermitteln oder speichern, gelten die Haftungsregeln der Art. 4 bis 6 und 8 der Verordnung (EU) 2022/2065 (Gesetz über digitale Dienste) und der §§ 7 und 8 DDG. Wir sind danach nicht allgemein verpflichtet, fremde Informationen zu überwachen oder nach Hinweisen auf rechtswidrige Tätigkeiten zu forschen. Erfahren wir von einer konkreten Rechtsverletzung, entfernen wir die betroffenen Inhalte umgehend.</p>
+
+      <h2>Haftung für Links</h2>
+      <p>Unsere Website enthält Links zu Seiten anderer Anbieter. Auf deren Inhalte haben wir keinen Einfluss, verantwortlich ist jeweils der Anbieter der verlinkten Seite. Als wir die Links gesetzt haben, waren für uns keine Rechtsverstöße erkennbar. Ohne konkreten Anlass können wir die verlinkten Seiten nicht dauerhaft kontrollieren. Erfahren wir von einem Rechtsverstoß, entfernen wir den Link umgehend.</p>
+
+      <h2>Urheberrecht und Bildrechte</h2>
+      <p>Texte, Fotos, Flyer, Zeichnungen und das Vereinslogo auf dieser Website sind urheberrechtlich oder durch andere Rechte geschützt. Ihr dürft sie nur mit Zustimmung des jeweiligen Rechteinhabers vervielfältigen, bearbeiten, verbreiten oder veröffentlichen, soweit das Gesetz die Nutzung nicht ohnehin erlaubt, zum Beispiel als Privatkopie.</p>
+      <p>Logos und Marken unserer Sponsoren und Partner gehören den jeweiligen Inhabern. Solltet ihr auf dieser Website eine Verletzung eurer Rechte bemerken, schreibt uns bitte an <a class="link whitespace-nowrap" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a>. Wir prüfen den Hinweis und entfernen den Inhalt umgehend, wenn er Rechte verletzt.</p>
     </article>
   </section>
 </Layout>

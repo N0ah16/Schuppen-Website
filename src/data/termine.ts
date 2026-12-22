@@ -56,17 +56,35 @@ export function terminFuer(titel: string) {
 const MONATE = ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'];
 const WOCHENTAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
+/** Zeitraum ohne Jahr: „2. bis 4. Juli“, „1. und 2. August“, „30. Juni bis 2. Juli“. */
+export function zeitraum(t: Termin) {
+  const von = new Date(`${t.datum}T12:00:00`);
+  const bis = new Date(`${t.bis ?? t.datum}T12:00:00`);
+  const mitMonat = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  if (!t.bis) return mitMonat(von);
+  const gleicherMonat = t.datum.slice(0, 7) === t.bis.slice(0, 7);
+  const direktDanach = Math.round((bis.getTime() - von.getTime()) / 86_400_000) === 1;
+  return `${gleicherMonat ? `${von.getDate()}.` : mitMonat(von)} ${direktDanach ? 'und' : 'bis'} ${mitMonat(bis)}`;
+}
+
 export function formatiere(t: Termin) {
   const d = new Date(`${t.datum}T12:00:00`);
   const ende = t.bis ? new Date(`${t.bis}T12:00:00`) : undefined;
   const lang = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
   const langBis = ende?.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-  const langMitTag = langBis ? `${WOCHENTAGE[d.getDay()]}, ${d.getDate()}. bis ${langBis}` : `${WOCHENTAGE[d.getDay()]}, ${lang}`;
+  // Der Anfang nennt Monat und Jahr nur, wenn sie vom Ende abweichen: „30. Juni bis 2. Juli 2017“.
+  const anfang =
+    t.datum.slice(0, 7) === t.bis?.slice(0, 7)
+      ? `${d.getDate()}.`
+      : t.datum.slice(0, 4) === t.bis?.slice(0, 4)
+        ? d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })
+        : lang;
+  const langMitTag = langBis ? `${WOCHENTAGE[d.getDay()]}, ${anfang} bis ${langBis}` : `${WOCHENTAGE[d.getDay()]}, ${lang}`;
   return {
     tag: String(d.getDate()).padStart(2, '0'),
     monat: MONATE[d.getMonth()],
     wochentag: ende ? `${WOCHENTAGE[d.getDay()]} bis ${WOCHENTAGE[ende.getDay()]}` : WOCHENTAGE[d.getDay()],
-    lang: langBis ? `${d.getDate()}. bis ${langBis}` : lang,
+    lang: langBis ? `${anfang} bis ${langBis}` : lang,
     langMitTag,
     zeile: [langMitTag, t.uhrzeit, t.ort ?? 'Alleshausen'].filter(Boolean).join(' · '),
     ende: t.bis ?? t.datum,

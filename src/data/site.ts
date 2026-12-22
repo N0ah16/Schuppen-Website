@@ -5,9 +5,11 @@ export const verein = {
   ort: '88422 Alleshausen',
   gruendung: 1972,
   vorstand: [
-    { name: 'Jonas Spoth', rolle: '1. Vorstand' },
-    { name: 'Daniel Rettich', rolle: '2. Vorstand' },
+    // amt: Bezeichnung laut Vereinsregister (fürs Impressum)
+    { name: 'Jonas Spoth', rolle: '1. Vorstand', amt: 'Vorsitzender' },
+    { name: 'Daniel Rettich', rolle: '2. Vorstand', amt: 'stellvertretender Vorsitzender' },
   ],
+  register: { gericht: 'Amtsgericht Ulm', nummer: 'VR 720704' },
   mail: {
     vorstand: 'vorstandschaft@amitie-club.de',
   },

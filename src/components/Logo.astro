@@ -1,0 +1,15 @@
+---
+// Vereinslogo in der passenden Größe. `groesse` ist die größte Anzeigebreite in px;
+// für scharfe Bildschirme entsteht zusätzlich die doppelte Auflösung.
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import logo from '../assets/logo.png';
+
+interface Props extends Pick<HTMLAttributes<'img'>, 'loading' | 'fetchpriority' | 'sizes' | 'class'> {
+  groesse: number;
+  alt?: string;
+}
+const { groesse, alt = '', loading = 'lazy', sizes = `${groesse}px`, ...rest } = Astro.props;
+const breiten = [...new Set([groesse, Math.min(groesse * 2, logo.width)])];
+---
+<Image src={logo} alt={alt} width={groesse} widths={breiten} sizes={sizes} quality={90} loading={loading} {...rest} />

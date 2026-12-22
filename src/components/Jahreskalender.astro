@@ -1,10 +1,13 @@
 ---
 // Kompakter Jahreskalender mit Jahresauswahl (Seite „Veranstaltungen“).
-import { formatiere, kalenderJahre, kommendeKandidaten, termine } from '../data/termine';
+import { formatiere, kalenderJahre, kommendeKandidaten, termine, zeitraum } from '../data/termine';
 import { seiteFuer } from '../data/veranstaltungen';
 
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const zwei = (n: number) => String(n).padStart(2, '0');
+
+// Aus allen Terminen, damit auch Tage nach einem Monatswechsel markiert sind.
+const alle = kommendeKandidaten().map((t) => ({ datum: t.datum, ende: t.bis ?? t.datum }));
 
 const kalender = kalenderJahre.map((jahr) => ({
   jahr,
@@ -12,7 +15,7 @@ const kalender = kalenderJahre.map((jahr) => ({
     const liste = termine[jahr].filter((t) => Number(t.datum.slice(5, 7)) === m + 1).map((t) => ({ ...t, ...formatiere(t), href: seiteFuer(t.titel) }));
     const tage = Array.from({ length: new Date(jahr, m + 1, 0).getDate() }, (_, i) => {
       const iso = `${jahr}-${zwei(m + 1)}-${zwei(i + 1)}`;
-      return { nr: i + 1, ende: liste.find((t) => t.datum <= iso && iso <= t.ende)?.ende };
+      return { nr: i + 1, ende: alle.find((t) => t.datum <= iso && iso <= t.ende)?.ende };
     });
     // Leere Felder vor dem Ersten, damit die Woche mit Montag beginnt.
     return { name, liste, tage, leer: (new Date(jahr, m, 1).getDay() + 6) % 7 };
@@ -50,7 +53,7 @@ const start = kalenderJahre.includes(naechstes) ? naechstes : kalenderJahre[kale
               <ul class="flex flex-col gap-2 border-t border-line pt-3 text-sm leading-snug md:text-[15px]">
                 {liste.map((t) => (
                   <li data-ende={t.ende} class="termin flex flex-col">
-                    <span class="text-[13px] text-muted">{t.bis ? `${Number(t.datum.slice(8))}. ${Number(t.bis.slice(8)) - Number(t.datum.slice(8)) === 1 ? 'und' : 'bis'} ${Number(t.bis.slice(8))}. ${name}` : `${t.wochentag}, ${Number(t.datum.slice(8))}.`}</span>
+                    <span class="text-[13px] text-muted">{t.bis ? zeitraum(t) : `${t.wochentag}, ${Number(t.datum.slice(8))}.`}</span>
                     {t.href ? <a href={t.href} class="font-bold text-ink hyphens-auto hover:text-accent">{t.titel}</a> : <span class="font-bold hyphens-auto">{t.titel}</span>}
                   </li>
                 ))}

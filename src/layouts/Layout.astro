@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import logo from '../assets/logo.png';
 import { navigation, verein } from '../data/site';
 
 interface Props {
@@ -25,14 +27,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#f6f3ed" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
-    <meta property="og:image" content={new URL('/logo.png', Astro.site)} />
+    <meta property="og:image" content={new URL(logo.src, Astro.site)} />
   </head>
   <body class="flex min-h-screen flex-col bg-paper text-ink antialiased">
     <a href="#inhalt" class="fixed left-3 top-3 z-50 -translate-y-[200%] rounded-lg bg-card px-4 py-3 font-semibold focus:translate-y-0">Zum Inhalt</a>
@@ -40,7 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="sticky top-0 z-40 border-b border-line bg-paper">
       <div class="shell-breit flex items-center gap-x-10 py-2">
         {/* Navigation so breit wie der Inhalt; auf breiten Bildschirmen steht „Mitglieder“ rechts außerhalb. */}
-        <a href="/" aria-label="Zur Startseite" class="flex-none"><img src="/logo.png" alt="" width="600" height="600" class="h-12 w-12 lg:h-14 lg:w-14" /></a>
+        <a href="/" aria-label="Zur Startseite" class="flex-none"><Logo groesse={56} loading="eager" class="h-12 w-12 lg:h-14 lg:w-14" /></a>
 
         <details class="group ml-auto lg:hidden">
           <summary class="btn btn-outline cursor-pointer list-none px-4 [&::-webkit-details-marker]:hidden">
@@ -70,7 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="mt-24 bg-ink text-paper">
       <div class="shell-breit flex flex-wrap justify-between gap-10 pt-14 pb-8">
         <div class="flex flex-[1_1_280px] items-center gap-4">
-          <img src="/logo.png" alt="" width="64" height="64" class="h-16 w-16 rounded-full bg-paper object-contain p-1.5" />
+          <Logo groesse={64} class="h-16 w-16 rounded-full bg-paper object-contain p-1.5" />
           <p class="text-[15px] leading-normal">{verein.name}<br />{verein.strasse}<br />{verein.ort}</p>
         </div>
         <div class="flex flex-[1_1_200px] flex-col gap-2 text-[15px]">
