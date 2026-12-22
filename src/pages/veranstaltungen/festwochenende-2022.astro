@@ -1,49 +1,231 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
+import Icon from '../../components/Icon.astro';
 import Zurueck from '../../components/Zurueck.astro';
+import { verein } from '../../data/site';
+import festzelt from '../../assets/bilder/jubilaeum/festzelt.jpg';
+import kingRalf from '../../assets/bilder/jubilaeum/king-ralf.jpg';
+import lasershow from '../../assets/bilder/jubilaeum/lasershow.jpg';
+import party from '../../assets/bilder/jubilaeum/party.jpg';
+import djPult from '../../assets/bilder/jubilaeum/dj-pult.jpg';
+import flyerUebersicht from '../../assets/bilder/jubilaeum/flyer-uebersicht.jpg';
+import flyerProgramm from '../../assets/bilder/jubilaeum/flyer-programm.jpg';
 
-const programm = [
-  { tag: 'Freitag, 1. Juli', text: 'King Ralf, Acoustic Rock. Dazu Bars, Weinlaube und Whisky.', link: { href: 'https://kingralf.com', label: 'kingralf.com' } },
-  { tag: 'Samstag, 2. Juli', text: 'Luke Miller mit Lasershow.' },
-  { tag: 'Sonntag, 3. Juli', text: 'Festgottesdienst mit Pfarrer Dörflinger, anschließend Mittagstisch und Unterhaltung mit der Musikkapelle Tiefenbach.' },
+type Tag = {
+  id: string;
+  wochentag: string;
+  tag: string;
+  titel: string;
+  untertitel: string;
+  stichworte: string[];
+  programm: [string, string][];
+  extra?: string;
+  hinweis?: string;
+  link?: { href: string; label: string };
+  fotos: { src: ImageMetadata; text: string }[];
+};
+
+const tage: Tag[] = [
+  {
+    id: 'freitag',
+    wochentag: 'Freitag',
+    tag: '1',
+    titel: 'King Ralf',
+    untertitel: 'Acoustic Rock',
+    stichworte: ['Fassanstich', 'Live-Musik'],
+    programm: [
+      ['18.30 Uhr', 'Start ins Festwochenende'],
+      ['19.00 Uhr', 'Fassanstich mit Bürgermeister Hepp'],
+      ['20.00 Uhr', 'King Ralf, Acoustic Rock'],
+    ],
+    extra: 'Bar, Cocktailbar, Whiskey-Bar, Hefestand und Weinlaube',
+    hinweis: 'Ausweiskontrolle, kein Einlass unter 16 Jahren',
+    link: { href: 'https://kingralf.com', label: 'Mehr über King Ralf' },
+    fotos: [{ src: kingRalf, text: 'King Ralf spielt auf der Ladefläche eines alten Pick-ups, daneben eine große 50 aus Vereinsfotos' }],
+  },
+  {
+    id: 'samstag',
+    wochentag: 'Samstag',
+    tag: '2',
+    titel: 'Seebeben',
+    untertitel: 'DJ Luke Miller',
+    stichworte: ['Lasershow', 'Party im Festzelt'],
+    programm: [['20.00 Uhr', 'Seebeben mit DJ Luke Miller und großer Lasershow']],
+    extra: 'Hefestand, Schnaps-Bar und Cocktail-Bar',
+    hinweis: 'Ausweiskontrolle, kein Einlass unter 16 Jahren',
+    fotos: [
+      { src: party, text: 'Volles Festzelt in rotem und blauem Licht mit Laserstrahlen über der Menge' },
+      { src: djPult, text: 'Blick vom DJ-Pult auf das Publikum mit leuchtenden Handylichtern' },
+    ],
+  },
+  {
+    id: 'sonntag',
+    wochentag: 'Sonntag',
+    tag: '3',
+    titel: 'Hockete',
+    untertitel: 'für Jung und Alt',
+    stichworte: ['Festgottesdienst', 'Kaffee & Kuchen', 'Spiele für Groß und Klein'],
+    programm: [
+      ['10.15 Uhr', 'Zeltgottesdienst mit Pfarrer Dörflinger und der Musikkapelle Tiefenbach'],
+      ['11.30 Uhr', 'Mittagstisch mit der Musikkapelle Tiefenbach'],
+      ['13.00 Uhr', 'Kaffee und Kuchen, Spiele für Groß und Klein'],
+      ['17.00 Uhr', 'Wurstsalatvesper mit musikalischer Unterhaltung'],
+      ['19.00 Uhr', 'Festausklang mit musikalischer Unterhaltung'],
+    ],
+    fotos: [],
+  },
+];
+
+const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/bilder/sponsoren/*.png', { eager: true });
+const sponsoren = [
+  ['zuern', 'Zürn'],
+  ['rommel', 'TUI TravelStar Reisebüro Rommel, Bad Schussenried'],
+  ['rehm', 'Elektro Rehm GmbH'],
+  ['kaiser', 'Kaiser – Wir bearbeiten Beton'],
+  ['traub', 'Traub, Bussenbäcker und Konditor'],
+  ['may', 'May Schirm-Systeme'],
+  ['gaiser', 'Gaiser, Moosburg'],
+  ['vrbank', 'VR Bank Riedlingen-Federsee eG'],
+  ['haemmerle', 'Hämmerle Bau'],
+  ['minschtl', 'minschtl hafner mediendesign'],
+].map(([datei, name]) => ({ name, logo: logos[`../../assets/bilder/sponsoren/${datei}.png`].default }));
+
+const flyer = [
+  { src: flyerUebersicht, text: 'Flyer mit der Übersicht der drei Festtage', titel: 'Die drei Tage', breite: 'md:flex-[1700_1_0%]' },
+  { src: flyerProgramm, text: 'Flyer mit dem Programm von Freitag bis Sonntag', titel: 'Das Programm', breite: 'md:flex-[3390_1_0%]' },
 ];
 ---
-<Layout title="Jubiläums-Festwochenende 2022" description="Rückblick auf das Jubiläums-Festwochenende des Amitié-Clubs vom 1. bis 3. Juli 2022.">
-  <Zurueck />
-  <section class="shell mt-5 flex flex-col gap-5">
-    <span class="eyebrow">Archiv · 1. bis 3. Juli 2022</span>
-    <h1 class="max-w-[900px] text-[clamp(32px,10vw,76px)] leading-none">Jubiläums-Festwochenende</h1>
-    <p class="lead max-w-[720px]">Drei Tage haben wir gemeinsam gefeiert. Hier findet ihr das Programm, die Flyer und den Busfahrplan von damals.</p>
+<Layout title="Jubiläums-Festwochenende 2022" description="50 Jahre Amitié-Club Alleshausen: Rückblick auf das Jubiläums-Festwochenende vom 1. bis 3. Juli 2022 mit Bildern, Programm und Sponsoren.">
+  <Zurueck breit />
+
+  <section class="shell-breit mt-5">
+    <div class="grid items-center gap-10 overflow-hidden rounded-[28px] bg-ink p-6 text-paper md:rounded-[40px] md:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:p-14">
+      <div class="flex min-w-0 flex-col items-start gap-6">
+        <span class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">1. bis 3. Juli 2022 · Festplatz Alleshausen</span>
+        <h1 class="leading-[.92]">
+          <span class="block text-[clamp(56px,11vw,150px)] text-accent-light">50 Jahre</span>
+          <span class="block text-[clamp(30px,5vw,64px)]">Jubiläums-Festwochenende</span>
+        </h1>
+        <p class="max-w-[560px] text-lg leading-relaxed text-night-muted md:text-xl">Ein halbes Jahrhundert Amitié-Club, ein volles Festzelt und drei Tage, über die wir heute noch reden. Vom Fassanstich über die Lasershow bis zum Festausklang: So haben wir gefeiert.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#programm" class="btn btn-light">Zum Programm</a>
+          <a href="#jubilaeum-2027" class="btn btn-outline-light">Und 2027?</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[600px] pb-[18%]">
+        <Bild label="Lasershow über der Bühne im vollen Festzelt" src={lasershow} sofort sizes="(min-width: 1024px) 480px, 80vw" class="ml-auto aspect-[4/5] w-[80%]" />
+        <Bild label="Abends vor dem Festzelt unter dem leuchtenden Schild „Amitie-Club Alleshausen“" src={festzelt} sofort sizes="(min-width: 1024px) 300px, 50vw" rund="rounded-[24px]" class="absolute bottom-0 left-0 aspect-[4/5] w-[50%] border-[6px] border-ink object-[50%_40%] md:border-8" />
+      </div>
+    </div>
   </section>
 
-  <section aria-labelledby="programm" class="shell mt-12">
-    <h2 id="programm" class="sr-only">Programm</h2>
-    <ol class="card overflow-hidden">
-      {programm.map((p) => (
-        <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-cream px-7 py-6 last:border-0">
-          <span class="w-48 flex-none font-display text-xl font-extrabold text-accent">{p.tag}</span>
-          <span class="flex-[1_1_280px] text-[17px] leading-relaxed">{p.text} {p.link && <a href={p.link.href} class="link">{p.link.label}</a>}</span>
+  <section aria-labelledby="ueberblick" class="shell-breit mt-20 flex flex-col gap-6">
+    <h2 id="ueberblick" class="text-4xl md:text-[52px]">Drei Tage, ein Fest</h2>
+    <ol class="grid gap-4 md:grid-cols-3">
+      {tage.map((t) => (
+        <li>
+          <a href={`#${t.id}`} class="tag group flex h-full flex-col items-center gap-4 rounded-[28px] border border-line px-5 py-9 text-center text-ink no-underline hover:border-accent">
+            <span class="font-display text-[clamp(34px,4vw,52px)] leading-none font-extrabold uppercase group-hover:text-accent">{t.titel}</span>
+            <span class="-mt-2 text-xl font-bold">{t.untertitel}</span>
+            <span class="w-full max-w-[260px] border-y-[1.5px] border-ink py-3 text-2xl">{t.wochentag}, {t.tag}. Juli</span>
+            <span class="leading-relaxed text-muted">{t.stichworte.join(' · ')}</span>
+          </a>
         </li>
       ))}
     </ol>
   </section>
 
-  <section aria-labelledby="flyer" class="shell mt-24 flex flex-col gap-6">
-    <h2 id="flyer" class="text-4xl md:text-[44px]">Flyer &amp; Busfahrplan</h2>
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
-      <Bild label="Flyer Freitag" rund="rounded-3xl" class="aspect-[3/4]" />
-      <Bild label="Flyer Samstag" rund="rounded-3xl" class="aspect-[3/4]" />
-      <Bild label="Flyer Sonntag" rund="rounded-3xl" class="aspect-[3/4]" />
-      <Bild label="Busfahrplan" rund="rounded-3xl" class="aspect-[3/4]" />
+  <section id="programm" aria-labelledby="programm-titel" class="shell-breit mt-24 flex flex-col gap-10">
+    <h2 id="programm-titel" class="text-4xl md:text-[52px]">Das Programm</h2>
+    {tage.map((t) => (
+      <article id={t.id} aria-labelledby={`${t.id}-titel`} class="grid items-center gap-8 border-t border-line pt-10 lg:grid-cols-2 lg:gap-14">
+        <div class:list={['flex min-w-0 flex-col gap-6', !t.fotos.length && 'lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-center lg:gap-14']}>
+          <div class="flex items-center gap-5">
+            <span aria-hidden="true" class="font-display text-[clamp(84px,10vw,140px)] leading-[.8] font-extrabold text-accent">{t.tag}</span>
+            <div class="min-w-0">
+              <span class="eyebrow">{t.wochentag}, {t.tag}. Juli 2022</span>
+              <h3 id={`${t.id}-titel`} class="mt-1 text-[clamp(30px,4vw,48px)] leading-none">{t.titel}</h3>
+              <p class="mt-1 text-lg text-muted">{t.untertitel}</p>
+            </div>
+          </div>
+          <ol class="card">
+            {t.programm.map(([wann, was]) => (
+              <li class="flex gap-4 border-b border-line px-5 py-4 last:border-0 md:gap-6 md:px-6">
+                <span class="w-[84px] flex-none font-bold text-accent">{wann}</span>
+                <span class="min-w-0 text-[17px] leading-snug">{was}</span>
+              </li>
+            ))}
+          </ol>
+          {(t.extra || t.link) && (
+            <div class="flex flex-col gap-1.5 leading-relaxed">
+              <p><strong>An den Bars:</strong> {t.extra}</p>
+              <p class="text-[15px] text-muted">{t.hinweis}</p>
+              {t.link && <a href={t.link.href} class="link self-start">{t.link.label}</a>}
+            </div>
+          )}
+        </div>
+        {t.fotos.length > 0 && (
+          <div class:list={['grid gap-3 md:gap-4', t.fotos.length > 1 && 'grid-cols-2']}>
+            {t.fotos.map((f, i) => (
+              <Bild label={f.text} src={f.src} sizes={t.fotos.length > 1 ? '(min-width: 1024px) 330px, 50vw' : '(min-width: 1024px) 660px, 100vw'} rund="rounded-[24px]" class:list={['w-full', t.fotos.length > 1 ? 'aspect-[3/4]' : 'aspect-[5/4]', t.fotos.length > 1 && i % 2 === 1 && 'mt-10']} />
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <section id="jubilaeum-2027" aria-labelledby="jubilaeum-titel" class="shell-breit mt-24">
+    <div class="flex flex-wrap items-center justify-between gap-x-14 gap-y-8 rounded-[28px] bg-accent p-7 text-card md:rounded-[40px] md:p-14">
+      <div class="flex flex-[1_1_480px] flex-col gap-5">
+        <h2 id="jubilaeum-titel" class="text-[clamp(38px,6vw,84px)] leading-[.95]">2027 werden wir 55!</h2>
+        <p class="max-w-[640px] text-lg leading-relaxed md:text-[22px]">Du hast 2022 verpasst oder willst das alles noch einmal erleben? 2027 steht das nächste Jubiläum an. Folge uns auf Instagram, dort erfährst du zuerst, was wir vorhaben.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={verein.social.instagram} class="btn btn-light"><Icon name="instagram" />{verein.social.instagramHandle}</a>
+        <a href="/veranstaltungen" class="btn btn-outline-light">Alle Veranstaltungen</a>
+      </div>
     </div>
   </section>
 
-  <section id="sponsoren" aria-labelledby="sponsoren-titel" class="shell mt-24 flex flex-wrap items-center gap-10 scroll-mt-6">
-    <div class="flex flex-[1_1_360px] flex-col gap-3">
-      <h2 id="sponsoren-titel" class="text-4xl md:text-[44px]">Danke an unsere Sponsoren</h2>
-      <p class="text-[17px] leading-relaxed text-muted">Ohne unsere Hauptsponsoren wäre das Festwochenende nicht möglich gewesen. Vielen Dank für die Unterstützung!</p>
+  <section id="sponsoren" aria-labelledby="sponsoren-titel" class="shell-breit mt-24 flex flex-col gap-10">
+    <div class="mx-auto flex max-w-[820px] flex-col items-center gap-5 text-center">
+      <span class="text-accent"><Icon name="herz" size={44} /></span>
+      <h2 id="sponsoren-titel" class="text-4xl md:text-[52px]">Von Herzen: Danke!</h2>
+      <p class="lead">Ein Fest wie dieses stemmt kein Verein allein. Liebe Sponsoren, ihr habt an uns geglaubt und unser Jubiläum erst möglich gemacht. Dank euch durfte ein ganzes Dorf drei Tage lang zusammen feiern, lachen und tanzen. Das vergessen wir euch nicht. Danke für eure Unterstützung und eure Verbundenheit mit dem Amitié-Club!</p>
     </div>
-    <Bild label="Sponsorenübersicht Festwochenende" rund="rounded-3xl" class="aspect-[4/3] flex-[1_1_420px]" />
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
+      {sponsoren.map((s) => (
+        <li class="flex h-[130px] items-center justify-center rounded-3xl border border-line bg-white p-4 md:h-[170px] md:p-6">
+          <img src={s.logo.src} alt={s.name} width={s.logo.width / 2} height={s.logo.height / 2} loading="lazy" class="h-auto max-h-full w-auto max-w-full object-contain" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="flyer" class="shell-breit mt-24 flex flex-col gap-6">
+    <h2 id="flyer" class="text-4xl md:text-[44px]">Die Flyer von damals</h2>
+    <div class="flex flex-col gap-5 md:flex-row">
+      {flyer.map((f) => (
+        <a href={f.src.src} class:list={['group flex min-w-0 flex-col gap-3 text-ink no-underline', f.breite]}>
+          <Bild label={f.text} src={f.src} sizes="(min-width: 768px) 60vw, 100vw" rund="rounded-2xl" class="h-auto w-full border border-line" />
+          <span class="font-semibold group-hover:text-accent">{f.titel} <span class="text-accent underline">groß ansehen</span></span>
+        </a>
+      ))}
+    </div>
   </section>
 </Layout>
+
+<style>
+  /* Dreiecksflächen wie auf dem Festflyer */
+  .tag {
+    background:
+      linear-gradient(155deg, #f3d3c4 0 16%, transparent 16.2%),
+      linear-gradient(205deg, #f8e2d6 0 20%, transparent 20.2%),
+      linear-gradient(25deg, #f3d3c4 0 14%, transparent 14.2%),
+      linear-gradient(335deg, #f8e2d6 0 18%, transparent 18.2%),
+      var(--color-card);
+  }
+</style>

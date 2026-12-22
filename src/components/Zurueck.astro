@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
+interface Props { breit?: boolean }
+const { breit = false } = Astro.props;
 ---
-<div class="shell pt-10">
+<div class:list={[breit ? 'shell-breit' : 'shell', 'pt-10']}>
   <a href="/veranstaltungen" class="link inline-flex items-center gap-2 text-[15px] no-underline hover:underline"><Icon name="arrow-left" size={16} />Alle Veranstaltungen</a>
 </div>
