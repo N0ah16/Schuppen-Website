@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Bild from '../components/Bild.astro';
+import Logo from '../components/Logo.astro';
 import Instagram from '../components/Instagram.astro';
 import Jubilaeum2027 from '../components/Jubilaeum2027.astro';
 import NaechsterTermin from '../components/NaechsterTermin.astro';
@@ -22,7 +23,7 @@ import { verein } from '../data/site';
       <span class="block text-[calc((100vw-3rem)/5.45)] tracking-[-0.045em] xl:text-[calc((min(100vw,1440px)-5rem)/5.45)]">Amitié-Club</span>
       <span class="sr-only"> Alleshausen</span>
     </h1>
-    <img src="/logo.png" alt="Vereinslogo: zwei Hände beim Handschlag" width="600" height="600" fetchpriority="high" class="mx-auto mt-8 aspect-square h-auto w-[min(78vw,340px)] md:mt-12 md:w-[480px]" />
+    <Logo groesse={480} sizes="(min-width: 768px) 480px, min(78vw, 340px)" alt="Vereinslogo: zwei Hände beim Handschlag" loading="eager" fetchpriority="high" class="mx-auto mt-8 aspect-square h-auto w-[min(78vw,340px)] md:mt-12 md:w-[480px]" />
     <div class="mt-8 md:mt-12">
       <Bild label="Die Mitglieder des Amitié-Clubs Alleshausen vor einer alten Scheune" src={mitglieder} sofort sizes="100vw" class="aspect-[20/13] w-full object-[50%_85%] md:aspect-[2/1]" />
     </div>

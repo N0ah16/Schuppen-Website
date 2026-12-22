@@ -1,6 +1,7 @@
 ---
 // Großer Auftritt fürs Jubiläum 2027. `start`: Bereich auf der Startseite mit
 // Festtagen und Sponsorenhinweis, sonst Kopf der Festseite.
+import { getImage } from 'astro:assets';
 import Bild from './Bild.astro';
 import Festkarte from './Festkarte.astro';
 import Icon from './Icon.astro';
@@ -15,6 +16,8 @@ interface Props { start?: boolean }
 const { start = false } = Astro.props;
 const seite = '/veranstaltungen/festwochenende-2027';
 const termin = terminFuer('Jubiläums-Festwochenende');
+// Füllung der großen 55: eine kleine Fassung genügt.
+const fuellung = await getImage({ src: lasershow, width: 800, quality: 75 });
 const Titel = start ? 'h2' : 'h1';
 ---
 <section aria-labelledby="jubilaeum" class:list={['shell-breit', start ? 'mt-14 md:mt-20' : 'mt-5']}>
@@ -23,7 +26,7 @@ const Titel = start ? 'h2' : 'h1';
       <div class="flex min-w-0 flex-col items-start gap-6">
         <Titel id="jubilaeum" class="w-full leading-none">
           <span class="flex items-baseline gap-2 md:gap-4">
-            <span class="zahl text-[min(37vw,230px)] leading-[.8] lg:text-[20vw] xl:text-[min(23.5vw,350px)] tracking-[-.06em]" style={`background-image: url(${lasershow.src})`}>55</span>
+            <span class="zahl text-[min(37vw,230px)] leading-[.8] lg:text-[20vw] xl:text-[min(23.5vw,350px)] tracking-[-.06em]" style={`background-image: url(${fuellung.src})`}>55</span>
             <span class="text-[clamp(30px,5.4vw,80px)] leading-[.9]">Jahre</span>
           </span>
           <span class="mt-5 block text-[clamp(27px,4.2vw,62px)] leading-[1] md:mt-7">Jubiläums-<wbr />Festwochenende</span>
@@ -40,7 +43,7 @@ const Titel = start ? 'h2' : 'h1';
         </div>
       </div>
       <div class="relative mx-auto aspect-[1/1.02] w-full max-w-[560px]">
-        <Bild label="Lasershow über der Bühne im vollen Festzelt 2022" src={lasershow} sofort={!start} sizes="(min-width: 1024px) 380px, 65vw" class="absolute top-0 right-0 aspect-[4/5] w-[68%]" />
+        <Bild label="Lasershow über der Bühne im vollen Festzelt 2022" src={lasershow} vorrang={!start} sizes="(min-width: 1024px) 380px, 65vw" class="absolute top-0 right-0 aspect-[4/5] w-[68%]" />
         <Bild label="King Ralf auf der Ladefläche eines alten Pick-ups im Festzelt 2022" src={kingRalf} sofort={!start} sizes="(min-width: 1024px) 250px, 45vw" rund="rounded-[22px]" class="rahmen absolute top-[16%] left-0 aspect-square w-[42%]" />
         <Bild label="Abends vor dem Festzelt unter dem leuchtenden Schild „Amitie-Club Alleshausen“" src={festzelt} sofort={!start} sizes="(min-width: 1024px) 270px, 48vw" rund="rounded-[22px]" class="rahmen absolute bottom-0 left-[14%] aspect-square w-[48%] object-[50%_30%]" />
       </div>

@@ -2,6 +2,7 @@
 // Großer Hinweis auf den Instagram-Kanal (Startseite und Über uns).
 import Bild from './Bild.astro';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import messe from '../assets/bilder/insta-ausbildungsmesse-2026.jpg';
 import gewinnspiel from '../assets/bilder/insta-gewinnspiel.jpg';
 import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
@@ -29,7 +30,7 @@ const karten = [
       <h2 id="instagram" class="text-[clamp(40px,6vw,84px)] leading-[.95]">Bleib immer up to date!</h2>
       <p class="max-w-[520px] text-lg leading-relaxed md:text-[24px]">Du willst noch mehr von uns mitbekommen? Dann schau auf unserem Instagram-Kanal vorbei!</p>
       <a href={verein.social.instagram} class="knopf group flex max-w-full items-center gap-4 rounded-full bg-ink py-2.5 pr-5 pl-2.5 text-white no-underline md:gap-5 md:py-3 md:pr-8 md:pl-3">
-        <span class="ring flex h-14 w-14 flex-none items-center justify-center rounded-full p-1 md:h-[76px] md:w-[76px]"><img src="/logo.png" alt="" width="600" height="600" loading="lazy" class="h-full w-full rounded-full bg-paper p-1 md:p-1.5" /></span>
+        <span class="ring flex h-14 w-14 flex-none items-center justify-center rounded-full p-1 md:h-[76px] md:w-[76px]"><Logo groesse={76} class="h-full w-full rounded-full bg-paper p-1 md:p-1.5" /></span>
         <span class="flex min-w-0 flex-col">
           <span class="text-sm text-white/80 md:text-base">Jetzt folgen</span>
           <span class="font-display text-[clamp(15px,4.5vw,30px)] lg:text-[clamp(22px,2.3vw,30px)] leading-tight font-extrabold tracking-tight">{verein.social.instagramHandle}</span>
