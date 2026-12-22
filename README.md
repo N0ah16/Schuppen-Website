@@ -23,6 +23,7 @@ npm run preview   # gebaute Seite ansehen
 | Vereinsdaten, Adresse, Vorstand, Mail, Social Links | `src/data/site.ts` |
 | Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
 | Veranstaltungskacheln und einfache Infoseiten | `src/data/veranstaltungen.ts` |
+| Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |
@@ -35,7 +36,7 @@ aktualisieren sich im Browser von selbst.
 ## Seiten
 
 Start, Über uns, Veranstaltungen (mit Äffles-Fescht, Maibaumstellen,
-Ausbildungsmesse, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
+Ausbildungsmesse, Jubiläum 2027, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
 Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
 
 Alte Wix-Adressen (`/aeffles-fescht`, `/2025`, `/member-area` …) leiten auf

@@ -1,0 +1,26 @@
+---
+// Ein Festtag als Karte mit den Dreiecksflächen des Flyers (2022 rosa, 2027 grün).
+import type { Festtag } from '../data/festwochenenden';
+interface Props { tag: Festtag; href: string; farbe: 'rosa' | 'gruen' }
+const { tag: t, href, farbe } = Astro.props;
+---
+<a href={href} class:list={['karte group flex h-full flex-col items-center gap-4 rounded-[28px] px-5 py-9 text-center text-ink no-underline', farbe]}>
+  <span class="font-display text-[clamp(34px,4vw,52px)] leading-none font-extrabold uppercase group-hover:underline">{t.karte.titel}</span>
+  {t.karte.zusatz && <span class="-mt-2 text-xl font-bold">{t.karte.zusatz}</span>}
+  <span class="w-full max-w-[260px] border-y-[1.5px] border-ink py-3 text-2xl">{t.wochentag}, {t.tag}. Juli</span>
+  <span class="leading-relaxed text-pretty text-muted">{t.karte.stichworte.join('\u00a0· ')}</span>
+</a>
+
+<style>
+  .rosa { --a: #f3d3c4; --b: #f8e2d6; }
+  .gruen { --a: #95d9b9; --b: #c2ffe0; }
+  .karte {
+    background:
+      linear-gradient(155deg, var(--a) 0 16%, transparent 16.2%),
+      linear-gradient(205deg, var(--b) 0 20%, transparent 20.2%),
+      linear-gradient(25deg, var(--a) 0 14%, transparent 14.2%),
+      linear-gradient(335deg, var(--b) 0 18%, transparent 18.2%),
+      var(--color-card);
+    border: 1px solid var(--a);
+  }
+</style>

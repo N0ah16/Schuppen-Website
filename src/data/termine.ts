@@ -6,6 +6,7 @@ export const termine: Record<number, Termin[]> = {
   2027: [
     { datum: '2027-02-28', titel: 'Ringpaschen' },
     { datum: '2027-04-30', titel: 'Maibaumstellen' },
+    { datum: '2027-07-02', bis: '2027-07-04', titel: 'Jubiläums-Festwochenende', ort: 'Festplatz' },
     { datum: '2027-07-31', titel: 'Cocktailparty', uhrzeit: 'ab 20 Uhr', ort: 'Schuppen' },
     { datum: '2027-08-01', titel: 'Dorfhockete', uhrzeit: 'ab 10 Uhr', ort: 'Schuppen' },
     { datum: '2027-10-08', titel: 'Äffles-Fescht', uhrzeit: 'ab 20 Uhr', ort: 'Federseehalle' },

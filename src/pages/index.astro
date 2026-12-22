@@ -2,20 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 import Bild from '../components/Bild.astro';
 import Instagram from '../components/Instagram.astro';
+import Jubilaeum2027 from '../components/Jubilaeum2027.astro';
 import NaechsterTermin from '../components/NaechsterTermin.astro';
 import mitglieder from '../assets/bilder/mitglieder.jpg';
-import aeffles from '../assets/bilder/aeffles-fescht-2027.jpg';
-import messe from '../assets/bilder/ausbildungsmesse-2027.jpg';
 import maibaum from '../assets/bilder/maibaumstellen.jpg';
 import { verein } from '../data/site';
-import { terminFuer, formatiere } from '../data/termine';
-
-const poster = [
-  { titel: 'Äffles-Fescht', href: '/veranstaltungen/aeffles-fescht', bild: aeffles },
-  { titel: 'Ausbildungsmesse', href: '/veranstaltungen/ausbildungsmesse', bild: messe },
-].map((p) => ({ ...p, zeile: formatiere(terminFuer(p.titel)).zeile }));
 ---
 <Layout>
+  <a href="/veranstaltungen/festwochenende-2027" class="group block bg-[#c2ffe0] text-ink no-underline hover:bg-[#95d9b9]">
+    <span class="shell-breit flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 py-3.5 text-center">
+      <span class="font-display text-lg font-extrabold md:text-xl">Wir werden 55!</span>
+      <span class="font-semibold text-balance md:text-lg">Jubiläums-Festwochenende, <span class="whitespace-nowrap">2. bis 4. Juli 2027</span></span>
+      <span class="hidden font-bold underline md:inline">Mehr erfahren</span>
+    </span>
+  </a>
+
   <section class="shell-breit pt-6 md:pt-8">
     <h1 class="text-center leading-[.8] whitespace-nowrap">
       <span class="block text-[calc((100vw-3rem)/5.45)] tracking-[-0.045em] xl:text-[calc((min(100vw,1440px)-5rem)/5.45)]">Amitié-Club</span>
@@ -25,7 +26,12 @@ const poster = [
     <div class="mt-8 md:mt-12">
       <Bild label="Die Mitglieder des Amitié-Clubs Alleshausen vor einer alten Scheune" src={mitglieder} sofort sizes="100vw" class="aspect-[20/13] w-full object-[50%_85%] md:aspect-[2/1]" />
     </div>
-    <div class="mt-10 grid items-start gap-x-16 gap-y-6 md:mt-14 lg:grid-cols-[5fr_7fr]">
+  </section>
+
+  <Jubilaeum2027 start />
+
+  <section class="shell-breit mt-16 md:mt-24">
+    <div class="grid items-start gap-x-16 gap-y-6 lg:grid-cols-[5fr_7fr]">
       <div class="flex flex-col gap-7">
         <h2 class="text-4xl leading-[1.05] md:text-[52px]">Der Jugendclub aus Alleshausen, seit {verein.gruendung}.</h2>
         <div class="hidden flex-wrap gap-3 lg:flex">
@@ -45,25 +51,6 @@ const poster = [
   </section>
 
   <NaechsterTermin />
-
-  <section aria-labelledby="events" class="shell-breit mt-24 flex flex-col gap-7">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 id="events" class="text-4xl md:text-[44px]">Schon mal vormerken</h2>
-      <a href="/veranstaltungen" class="link">Alle Veranstaltungen ansehen</a>
-    </div>
-    {/* Breite im Verhältnis zum Seitenformat, damit beide Poster gleich hoch und ungeschnitten sind. */}
-    <div class="flex flex-col gap-8 md:flex-row md:gap-5">
-      {poster.map((p) => (
-        <a href={p.href} style={`flex: ${p.bild.width / p.bild.height} 1 0%`} class="group flex min-w-0 flex-col gap-4 text-ink no-underline">
-          <Bild label={`Poster ${p.titel}`} src={p.bild} sizes="(min-width: 768px) 800px, 100vw" rund="rounded-3xl" class="h-auto w-full border border-line" />
-          <span class="flex flex-col gap-1">
-            <span class="font-display text-[26px] leading-tight font-extrabold tracking-tight group-hover:text-accent">{p.titel}</span>
-            <span class="text-muted">{p.zeile}</span>
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
 
   <section aria-labelledby="maibaum" class="shell-breit mt-24 grid items-center gap-10 md:grid-cols-2">
     <Bild label="Einladung zum Maibaumstellen 2026: 30. April, 18 Uhr, Dorfplatz Alleshausen, traditionelle Dennete aus dem Backhaus" src={maibaum} sizes="(min-width: 768px) 520px, 100vw" class="mx-auto h-auto w-full max-w-[520px]" />

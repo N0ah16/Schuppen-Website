@@ -6,6 +6,7 @@ import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
 import dorfhockete from '../assets/bilder/dorfhockete-2027.jpg';
 import irish from '../assets/bilder/irish-party.jpg';
 import ringpaschen from '../assets/bilder/ringpaschen.jpg';
+import jubilaeum from '../assets/bilder/jubilaeum/flyer-2027-uebersicht.jpg';
 import feierabend from '../assets/bilder/feierabendhockete.jpg';
 
 export type Veranstaltung = {
@@ -20,6 +21,8 @@ export type Veranstaltung = {
   ungewiss?: boolean;
   text: string;
   bilder: { foto?: ImageMetadata; text: string }[];
+  /** Eigener großer Hinweis statt Kachel (Jubiläum) */
+  hervorgehoben?: boolean;
   /** Doppelt breite Kachel */
   breit?: boolean;
   /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
@@ -61,6 +64,15 @@ export const veranstaltungen: Veranstaltung[] = [
     bilder: [{ foto: feierabend, text: 'Flyer Schuppen Feierabendhockete' }],
     grund: '#374db3',
     info: { absaetze: ['Nach der Arbeit in den Schuppen: Bei der Feierabendhockete gibt es kühle Getränke und Musik.', 'Ob es 2027 eine Feierabendhockete gibt, steht noch nicht fest. Sobald wir mehr wissen, erfahrt ihr es hier und auf Instagram.'] },
+  },
+  {
+    titel: '55 Jahre: Jubiläums-Festwochenende',
+    slug: 'festwochenende-2027',
+    termine: ['Jubiläums-Festwochenende'],
+    ohneTermin: 'Juli 2027',
+    text: 'Drei Tage Festzelt mit King Ralf, Seebeben und Hockete auf dem Festplatz Alleshausen.',
+    bilder: [{ foto: jubilaeum, text: 'Vorläufiger Flyer zum Festwochenende vom 2. bis 4. Juli 2027' }],
+    hervorgehoben: true,
   },
   {
     titel: 'Cocktailparty & Dorfhockete',
