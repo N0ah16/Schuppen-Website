@@ -2,7 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
 import Jahreskalender from '../../components/Jahreskalender.astro';
+import Bild from '../../components/Bild.astro';
 import Icon from '../../components/Icon.astro';
+import kingRalf from '../../assets/bilder/jubilaeum/king-ralf.jpg';
+import lasershow from '../../assets/bilder/jubilaeum/lasershow.jpg';
 import { ausgaben } from '../../data/kalender';
 import { formatiere } from '../../data/termine';
 import { doppeltBreit, naechstesDatum } from '../../data/reihenfolge';
@@ -31,21 +34,20 @@ const lg = doppeltBreit(breit, 3);
   <Jahreskalender />
 
   <section aria-labelledby="archiv" class="shell-breit mt-24">
-    <div class="flex flex-wrap gap-10 rounded-[28px] bg-ink p-8 text-paper md:p-10">
+    <div class="flex flex-wrap items-center gap-10 rounded-[28px] bg-ink p-6 text-paper md:p-10">
       <div class="flex flex-[1_1_360px] flex-col gap-3.5">
         <span class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Archiv</span>
         <h2 id="archiv" class="text-[clamp(26px,8vw,36px)] leading-[1.05] md:text-[40px]">Jubiläums-Festwochenende<br />1.–3. Juli 2022</h2>
-        <p class="leading-relaxed text-night-muted">Drei Tage Fest mit Bars, Weinlaube und Whisky-Verkostung. Danke an alle Hauptsponsoren, die das möglich gemacht haben.</p>
+        <p class="leading-relaxed text-night-muted">50 Jahre Amitié-Club: King Ralf auf der Ladefläche, Luke Miller mit Lasershow und zum Abschluss die Hockete für Jung und Alt. Schaut euch an, wie wir gefeiert haben, denn 2027 steht das nächste Jubiläum an.</p>
         <div class="mt-1.5 flex flex-wrap gap-3">
-          <a href="/veranstaltungen/festwochenende-2022" class="btn btn-light">Programm &amp; Flyer</a>
+          <a href="/veranstaltungen/festwochenende-2022" class="btn btn-light">Bilder &amp; Programm</a>
           <a href="/veranstaltungen/festwochenende-2022#sponsoren" class="btn btn-outline-light">Unsere Sponsoren</a>
         </div>
       </div>
-      <dl class="flex flex-[1_1_420px] flex-col">
-        <div class="flex gap-5 border-b border-night-line py-4"><dt class="w-[90px] flex-none font-bold text-accent-light">Freitag</dt><dd class="leading-normal">King Ralf, Acoustic Rock</dd></div>
-        <div class="flex gap-5 border-b border-night-line py-4"><dt class="w-[90px] flex-none font-bold text-accent-light">Samstag</dt><dd class="leading-normal">Luke Miller mit Lasershow</dd></div>
-        <div class="flex gap-5 py-4"><dt class="w-[90px] flex-none font-bold text-accent-light">Sonntag</dt><dd class="leading-normal">Festgottesdienst mit Pfarrer Dörflinger, Mittagstisch, Musikkapelle Tiefenbach</dd></div>
-      </dl>
+      <div class="grid flex-[1_1_420px] grid-cols-2 gap-3 md:gap-4">
+        <Bild label="King Ralf auf der Ladefläche eines alten Pick-ups im Festzelt" src={kingRalf} sizes="(min-width: 1024px) 330px, 50vw" rund="rounded-[20px]" class="aspect-[4/5] w-full" />
+        <Bild label="Lasershow über der Bühne im vollen Festzelt" src={lasershow} sizes="(min-width: 1024px) 330px, 50vw" rund="rounded-[20px]" class="aspect-[4/5] w-full" />
+      </div>
     </div>
   </section>
 </Layout>

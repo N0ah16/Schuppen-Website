@@ -48,7 +48,8 @@ export const veranstaltungen: Veranstaltung[] = [
     termine: ['Maibaumstellen'],
     ohneTermin: '30. April',
     text: 'Das Dorf kommt zusammen: mit Dennete aus dem Backhaus und Getränken zugunsten des Kindergartens.',
-    bilder: [{ foto: maibaum, text: 'Geschmückter Maibaum in Alleshausen vor blauem Abendhimmel' }],
+    bilder: [{ foto: maibaum, text: 'Einladung zum Maibaumstellen 2026: 30. April, 18 Uhr, Dorfplatz Alleshausen, traditionelle Dennete aus dem Backhaus' }],
+    grund: '#b9bcad',
   },
   {
     titel: 'Feierabendhockete',
