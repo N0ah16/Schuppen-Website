@@ -1,0 +1,125 @@
+---
+// Kopfbereich der Äffles-Fescht-Seite: Dschungel, fallende Buchstaben, Affen und
+// Bananen. Bewegung nur, wenn das Gerät sie nicht reduziert haben möchte.
+import type { ImageMetadata } from 'astro';
+import Bild from '../Bild.astro';
+import TerminUndKalender from '../TerminUndKalender.astro';
+import type { Veranstaltung } from '../../data/veranstaltungen';
+import Affe from './Affe.astro';
+import { banane, palmwedel } from './zeichnung';
+interface Props { ev: Veranstaltung; poster: ImageMetadata; posterText: string }
+const { ev, poster, posterText } = Astro.props;
+
+const titel = ['Äffles-', 'Fescht'];
+const wedel = [
+  { platz: 'left-[-3%] top-[-6%]', dreh: 8, ton: '#0b7a3b', von: '-120%' },
+  { platz: 'left-[-5%] top-[30%]', dreh: -24, ton: '#074a26', von: '-120%' },
+  { platz: 'left-[-4%] bottom-[-4%]', dreh: -58, ton: '#0a6733', von: '-120%' },
+  { platz: 'right-[-3%] top-[-6%] -scale-x-100', dreh: 6, ton: '#0b7a3b', von: '120%' },
+  { platz: 'right-[-6%] top-[36%] -scale-x-100', dreh: -22, ton: '#074a26', von: '120%' },
+  { platz: 'right-[-3%] bottom-[-4%] -scale-x-100', dreh: -56, ton: '#0a6733', von: '120%' },
+];
+const regen = [[6, 0, 210], [17, .5, -160], [29, .2, 260], [41, .8, -220], [54, .1, 180], [66, .6, -260], [78, .3, 200], [91, .75, -190]];
+---
+<div class="buehne relative isolate rounded-[28px] bg-[#04140c] text-paper md:rounded-[40px]">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+    <div class="strahler absolute top-[-20%] left-[18%] h-[150%] w-[34%] origin-top bg-[#19b5ff]" />
+    <div class="strahler absolute top-[-20%] right-[16%] h-[150%] w-[34%] origin-top bg-[#ff2f8e] [animation-delay:-4s]" />
+    {wedel.map((w, i) => (
+      <div class:list={['absolute w-[clamp(210px,36vw,520px)]', w.platz]}>
+        <svg viewBox="0 0 420 260" class="wedel block h-auto w-full overflow-visible" style={`--dreh:${w.dreh}deg;--i:${i}`} set:html={palmwedel(w.ton)} />
+      </div>
+    ))}
+  </div>
+
+  <div class="px-6 pt-8 pb-12 md:px-10 md:pt-10 md:pb-14 lg:px-14">
+    <h1 class="titel text-[clamp(60px,19.5vw,150px)] leading-[.92] lg:text-[clamp(120px,12.9vw,190px)] lg:whitespace-nowrap">
+      <span class="sr-only">Äffles-Fescht</span>
+      <span aria-hidden="true">
+        {titel.map((wort, w) => <span class="block lg:inline">{[...wort].map((b, i) => <span class="buchstabe inline-block" style={`--i:${w * 7 + i}`}>{b}</span>)}</span>)}
+      </span>
+    </h1>
+
+    <div class="relative mt-5 grid items-center gap-x-[16%] gap-y-16 lg:mt-5 lg:grid-cols-[1fr_1.35fr]">
+      <div class="min-w-0">
+        <div aria-hidden="true" class="fall float-right -mt-8 -mr-2 ml-3 w-[92px] sm:w-[120px] lg:hidden"><Affe pose="arm" hand="banane" class="schaukelt block h-auto w-full" /></div>
+        <p class="text-lg leading-relaxed md:text-xl">Einmal im Jahr wird die Federseehalle zum Affenhaus. DJs Luke Miller &amp; Philhouse legen auf, verkleidete Affen tanzen auf der Bar und jeder 10. Gast bekommt am Eingang ein Stoff-Äffchen geschenkt.</p>
+        <div class="clear-both pt-6"><TerminUndKalender ev={ev} banane /></div>
+      </div>
+
+      <div aria-hidden="true" class="fall absolute top-[-40px] left-[37.4%] hidden w-[12.5%] lg:block"><Affe pose="arm" hand="banane" class="schaukelt block h-auto w-full" /></div>
+
+      <div class="plakat relative">
+        <Affe pose="guckt" farbe="rosa" class="guckt absolute right-[9%] bottom-full z-0 w-[24%] translate-y-[14%]" />
+        <Bild label={posterText} src={poster} sofort sizes="(min-width: 1440px) 630px, (min-width: 1024px) 46vw, 100vw" rund="rounded-[18px] md:rounded-[24px]" class="h-auto w-full border-4 border-[#ffe600] shadow-2xl" />
+      </div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="einmalig pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+    <div class="liane absolute top-[-260px] left-1/2 w-0">
+      <div class="absolute left-[-4px] h-[430px] w-2 rounded bg-[#4d7a1f]" />
+      <Affe pose="arm" class="absolute top-[415px] left-[-85px] w-[170px]" />
+    </div>
+    {regen.map(([x, s, d]) => <svg viewBox="-50 -30 100 60" class="regen absolute top-0 w-[clamp(44px,6vw,84px)]" style={`left:${x - 3}%;--s:${s}s;--d:${d}deg`} set:html={banane} />)}
+  </div>
+
+  <div aria-hidden="true" class="absolute top-full right-[5%] flex items-start md:right-[4%] md:w-[44%] justify-between max-md:left-[5%]">
+    <Affe pose="schwanz" hand="banane" class="schaukelt -mt-2.5 w-[27%] max-w-[136px] [--dauer:3.4s]" />
+    <Affe pose="arm" farbe="rosa" hand="cocktail" class="schaukelt -mt-2.5 w-[31%] max-w-[156px] [--dauer:4.1s]" />
+    <Affe pose="schwanz" class="schaukelt -mt-2.5 w-[24%] max-w-[118px] [--dauer:2.9s]" />
+  </div>
+</div>
+
+<style is:global>
+  .buehne .titel {
+    color: #ffe600;
+    text-shadow: .022em .022em 0 #04140c, .034em .034em 0 #04140c, .048em .048em 0 #ffe600;
+  }
+  .buehne .strahler {
+    opacity: .26;
+    filter: blur(14px);
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+    mask-image: linear-gradient(#000, transparent 92%);
+  }
+  .buehne .wedel { rotate: var(--dreh); transform-origin: 0 0; }
+  .buehne .schaukelt { transform-origin: 50% 4%; }
+  .buehne .einmalig { display: none; }
+  .buehne .banane { transition: scale .2s; }
+  .buehne .banane:hover { scale: 1.05; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .buehne .einmalig { display: block; }
+    .buehne .strahler { animation: strahler 9s ease-in-out infinite alternate; }
+    .buehne .wedel { animation: wedel-rein .9s cubic-bezier(.2, .8, .3, 1) calc(var(--i) * 70ms) backwards, wedel 6s ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
+    .buehne .buchstabe { animation: buchstabe .85s calc(.15s + var(--i) * 65ms) backwards; }
+    .buehne .plakat { animation: plakat 1s cubic-bezier(.3, 1.5, .5, 1) .5s backwards; }
+    .buehne .fall { animation: fall .9s cubic-bezier(.3, 1.4, .5, 1) 1.2s backwards; }
+    .buehne .schaukelt { animation: schaukeln var(--dauer, 3.6s) ease-in-out infinite alternate; }
+    .buehne .schaukelt:hover { animation-duration: .7s; }
+    .buehne .guckt { animation: gucken 7s ease-in-out 1.6s infinite backwards; }
+    .buehne .affe-augen { animation: blinzeln 4.5s infinite; transform-origin: 0 -6px; }
+    .buehne .banane svg { animation: banane-rein .9s cubic-bezier(.3, 1.5, .5, 1) 1s backwards, wackeln 6s ease-in-out 3s infinite; }
+    .buehne .liane { animation: liane 2.9s cubic-bezier(.45, .05, .55, .95) .7s both; }
+    .buehne .regen { animation: regen 1.9s cubic-bezier(.5, .1, .8, .7) calc(.6s + var(--s)) both; }
+  }
+
+  @keyframes strahler { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+  @keyframes wedel-rein { from { transform: translateX(-120%); } }
+  @keyframes wedel { from { rotate: calc(var(--dreh) - 3deg); } to { rotate: calc(var(--dreh) + 3deg); } }
+  @keyframes buchstabe {
+    0% { transform: translateY(-260%) rotate(-14deg); }
+    55% { transform: translateY(0) scaleY(.86); }
+    75% { transform: translateY(-12%) rotate(4deg); }
+    100% { transform: none; }
+  }
+  @keyframes plakat { from { transform: translateY(60px) rotate(9deg) scale(.86); opacity: 0; } }
+  @keyframes fall { from { transform: translateY(-130%); opacity: 0; } 30% { opacity: 1; } }
+  @keyframes schaukeln { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  @keyframes gucken { 0%, 72%, 100% { transform: none; } 80%, 88% { transform: translateY(86%); } }
+  @keyframes blinzeln { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+  @keyframes banane-rein { from { transform: translateX(-140%) rotate(-160deg); } }
+  @keyframes wackeln { 0%, 84%, 100% { rotate: 0deg; } 87% { rotate: -5deg; } 90% { rotate: 4deg; } 93% { rotate: -3deg; } 96% { rotate: 2deg; } }
+  @keyframes liane { from { transform: translateX(-20vw) rotate(88deg); } to { transform: translateX(20vw) rotate(-88deg); visibility: hidden; } }
+  @keyframes regen { from { transform: translateY(-110px); } to { transform: translateY(1500px) rotate(var(--d)); visibility: hidden; } }
+</style>
