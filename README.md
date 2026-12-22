@@ -76,9 +76,6 @@ Kommt ein neuer Dienst dazu (Karte, Video, Statistik, Ticketverkauf …), muss
 
 - Fotos vom Vereinsheim auf „Über uns“ einsetzen (dort stehen noch Platzhalter).
 - Vorläufige Bilder ersetzen: Maibaum-Einladung 2026, Funkenringe, Flyer zum Jubiläum 2027.
-- Impressum (`src/pages/impressum.astro`): Umsatzsteuer- oder
-  Wirtschafts-Identifikationsnummer ergänzen, sobald der Verein eine hat. Die
-  normale Steuernummer gehört nicht hinein.
 - Kontaktformular: läuft auf Netlify über Netlify Forms (in Netlify unter
   Forms → Form notifications eine Mail-Benachrichtigung einrichten). Bei
   einem anderen Hoster die Adresse eines Formular-Dienstes als
