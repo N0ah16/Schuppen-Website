@@ -9,3 +9,6 @@ import foto from '../assets/bilder/dateiname.jpg';
 ```
 
 Ohne `src` zeigt `<Bild>` einen Platzhalter.
+
+Mehrere Fotos mit Vergrößerung zeigt `<Galerie>` (Beispiel: `src/pages/ueber-uns.astro`).
+Vor dem Ablegen die Metadaten entfernen, Handyfotos enthalten oft den Aufnahmeort.
