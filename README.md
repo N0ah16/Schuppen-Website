@@ -28,6 +28,7 @@ npm run preview   # gebaute Seite ansehen
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |
 | Fotos und Flyer | `src/assets/bilder/` (siehe `LIESMICH.md` dort) |
+| Fotostrecken der Infoseiten | `info.fotos` in `src/data/veranstaltungen.ts`, Anzeige über `src/components/Galerie.astro` |
 
 Neuen Termin eintragen: in `src/data/termine.ts` beim Jahr eine Zeile ergänzen.
 Der Block „Nächster Termin“, die Reihenfolge der Kacheln und der Kalender
@@ -62,7 +63,8 @@ liefert die Inhalte erst danach aus. Aufgebaut werden sie in
 
 ## Vor dem Livegang offen
 
-- Restliche Platzhalter durch Fotos und Flyer ersetzen.
+- Fotos vom Vereinsheim auf „Über uns“ einsetzen (dort stehen noch Platzhalter).
+- Vorläufige Bilder ersetzen: Maibaum-Einladung 2026, Funkenringe, Flyer zum Jubiläum 2027.
 - Alle `[offen: …]`-Stellen in Impressum und Datenschutz ausfüllen
   (`grep -rn "<Offen" src`), u. a. die Vereinsadresse in der
   Datenschutzerklärung (Hauptstraße 15 oder Obere Torgasse 5) und das

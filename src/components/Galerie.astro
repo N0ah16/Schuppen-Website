@@ -1,26 +1,46 @@
 ---
-// Bildergalerie mit Vergrößerung (natives <dialog>). Bis echte Fotos da sind,
-// zeigt jede Kachel einen Platzhalter.
-interface Props { bilder: { label: string; src?: string }[]; id: string }
-const { bilder, id } = Astro.props;
+// Fotogalerie mit Vergrößerung (natives <dialog>). Die Anordnung gibt die
+// Seite vor: `class` für das Raster, `class` je Foto für Größe und Platz darin.
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+export type Foto = {
+  foto: ImageMetadata;
+  /** Beschreibt das Bild für Screenreader. */
+  label: string;
+  /** Kurze Bildunterschrift auf dem Foto */
+  text?: string;
+  class?: string;
+  /** Ausschnitt, zum Beispiel 'object-[50%_70%]' */
+  ausschnitt?: string;
+  sizes?: string;
+};
+interface Props { bilder: Foto[]; class?: string }
+const { bilder, class: klasse = '' } = Astro.props;
+const fotos = await Promise.all(bilder.map(async (b) => ({
+  ...b,
+  gross: (await getImage({ src: b.foto, width: Math.min(2000, b.foto.width), quality: 82 })).src,
+  breiten: [...new Set([480, 800, 1200, 1600, b.foto.width].filter((w) => w <= b.foto.width))],
+})));
 ---
-<div class="galerie" data-galerie={id}>
-  <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-3">
-    {bilder.map((b, i) => (
-      <li>
-        <button type="button" data-index={i} data-label={b.label} data-src={b.src} aria-label={`${b.label} vergrößern`} class="flex aspect-[4/3] w-full cursor-zoom-in items-end overflow-hidden rounded-2xl bg-cream p-3 text-left">
-          {b.src ? <img src={b.src} alt="" loading="lazy" class="h-full w-full object-cover" /> : <span class="rounded-full bg-paper px-2.5 py-1 text-xs text-muted">{b.label}</span>}
+<div data-galerie>
+  <ul class:list={['grid gap-3 md:gap-4', klasse]}>
+    {fotos.map((b, i) => (
+      <li class:list={['min-w-0', b.class]}>
+        <button type="button" data-index={i} data-label={b.label} data-src={b.gross} aria-label={`Foto vergrößern: ${b.label}`} class="group relative block h-full w-full cursor-zoom-in overflow-hidden rounded-[20px] bg-cream text-left md:rounded-[28px]">
+          <Image src={b.foto} alt="" quality={82} widths={b.breiten} sizes={b.sizes ?? '(min-width: 768px) 50vw, 100vw'} class:list={['absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]', b.ausschnitt]} />
+          {b.text && <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/85 to-transparent px-5 pt-16 pb-4 font-display text-xl leading-tight font-extrabold text-paper md:px-7 md:pb-6 md:text-2xl">{b.text}</span>}
         </button>
       </li>
     ))}
+    <slot />
   </ul>
-  <dialog class="m-auto w-[min(900px,calc(100%-2rem))] bg-transparent p-0 backdrop:bg-ink/90">
+  <dialog aria-label="Foto vergrößert" class="m-auto w-[min(1200px,calc(100%-2rem))] max-w-none bg-transparent p-0 backdrop:bg-ink/90">
     <div class="flex flex-col gap-4">
-      <div data-ansicht role="img" class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[20px] bg-cream text-lg text-muted"></div>
-      <div class="flex justify-between gap-3">
-        <button type="button" data-schritt="-1" class="btn btn-outline-light">Zurück</button>
-        <button type="button" data-schliessen class="btn btn-light">Schließen</button>
-        <button type="button" data-schritt="1" class="btn btn-outline-light">Weiter</button>
+      <img data-ansicht alt="" class="mx-auto max-h-[calc(100dvh-8rem)] max-w-full rounded-[20px]" />
+      <div class="flex justify-center gap-2 md:gap-3">
+        <button type="button" data-schritt="-1" class="btn btn-outline-light px-5">Zurück</button>
+        <button type="button" data-schliessen class="btn btn-light px-5">Schließen</button>
+        <button type="button" data-schritt="1" class="btn btn-outline-light px-5">Weiter</button>
       </div>
     </div>
   </dialog>
@@ -30,22 +50,13 @@ const { bilder, id } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-galerie]').forEach((galerie) => {
     const kacheln = [...galerie.querySelectorAll<HTMLButtonElement>('button[data-index]')];
     const dialog = galerie.querySelector('dialog')!;
-    const ansicht = dialog.querySelector<HTMLElement>('[data-ansicht]')!;
+    const ansicht = dialog.querySelector<HTMLImageElement>('[data-ansicht]')!;
     let aktuell = 0;
     const zeige = (i: number) => {
       aktuell = (i + kacheln.length) % kacheln.length;
-      const { label = '', src } = kacheln[aktuell].dataset;
-      ansicht.setAttribute('aria-label', label);
-      ansicht.replaceChildren();
-      if (src) {
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = label;
-        img.className = 'h-full w-full object-contain';
-        ansicht.append(img);
-      } else {
-        ansicht.textContent = label;
-      }
+      const { label = '', src = '' } = kacheln[aktuell].dataset;
+      ansicht.src = src;
+      ansicht.alt = label;
     };
     kacheln.forEach((k, i) => k.addEventListener('click', () => { zeige(i); dialog.showModal(); }));
     dialog.querySelectorAll<HTMLButtonElement>('[data-schritt]').forEach((b) =>

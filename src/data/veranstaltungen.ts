@@ -1,10 +1,13 @@
 import type { ImageMetadata } from 'astro';
+import type { Foto } from '../components/Galerie.astro';
 import aeffles from '../assets/bilder/aeffles-fescht-2027.jpg';
 import messe from '../assets/bilder/ausbildungsmesse-2027.jpg';
 import maibaum from '../assets/bilder/maibaumstellen.jpg';
 import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
 import dorfhockete from '../assets/bilder/dorfhockete-2027.jpg';
 import irish from '../assets/bilder/irish-party.jpg';
+import irishMusik from '../assets/bilder/irish-party/musik.jpg';
+import irishPublikum from '../assets/bilder/irish-party/publikum.jpg';
 import ringpaschen from '../assets/bilder/ringpaschen.jpg';
 import jubilaeum from '../assets/bilder/jubilaeum/flyer-2027-uebersicht.jpg';
 import feierabend from '../assets/bilder/feierabendhockete.jpg';
@@ -28,7 +31,7 @@ export type Veranstaltung = {
   /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
   grund?: string;
   /** Inhalt der einfachen Infoseite. Fehlt er, gibt es eine eigene Seite in src/pages/veranstaltungen/. */
-  info?: { absaetze: string[]; programm?: { wann: string; was: string }[] };
+  info?: { absaetze: string[]; programm?: { wann: string; was: string }[]; fotos?: { titel: string; text: string; bilder: Foto[] } };
 };
 
 export const veranstaltungen: Veranstaltung[] = [
@@ -122,7 +125,17 @@ export const veranstaltungen: Veranstaltung[] = [
     text: 'Irish Party im Schuppen mit Open Stage: Zeig dein Talent auf der Bühne!',
     bilder: [{ foto: irish, text: 'Flyer Irish Party im Schuppen am 26. Dezember, 20 Uhr, mit Open Stage' }],
     grund: '#efe6cf',
-    info: { absaetze: ['Am 2. Weihnachtsfeiertag wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'] },
+    info: {
+      absaetze: ['Am 2. Weihnachtsfeiertag wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'],
+      fotos: {
+        titel: 'Volles Haus, Livemusik',
+        text: 'Gitarre in die Hand, ran ans Mikro und los: Bei der Open Stage spielst du mittendrin statt weit weg auf einer großen Bühne. Und wer lieber zuhört, singt einfach mit.',
+        bilder: [
+          { foto: irishPublikum, label: 'Der volle Schuppen in grünem und blauem Licht, vorne spielen zwei Musiker', class: 'aspect-[4/3]' },
+          { foto: irishMusik, label: 'Zwei Musiker mit Akustikgitarren singen auf der Bühne im Schuppen', class: 'aspect-[4/3] md:aspect-auto', ausschnitt: 'object-[45%_50%]' },
+        ],
+      },
+    },
   },
 ];
 

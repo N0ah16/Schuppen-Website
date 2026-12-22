@@ -6,8 +6,15 @@ import Zurueck from '../../components/Zurueck.astro';
 import TerminUndKalender from '../../components/TerminUndKalender.astro';
 import { veranstaltungen } from '../../data/veranstaltungen';
 import foto from '../../assets/bilder/maibaumstellen.jpg';
+import imWald from '../../assets/bilder/maibaumstellen/im-wald.jpg';
+import mitStangen from '../../assets/bilder/maibaumstellen/mit-stangen.jpg';
+import stehtFast from '../../assets/bilder/maibaumstellen/baum-steht-fast.jpg';
 
-const bilder = Array.from({ length: 6 }, (_, i) => ({ label: `Maibaumstellen 2024 · Bild ${i + 1}` }));
+const bilder = [
+  { foto: imWald, label: 'Mitglieder bearbeiten im Wald den geschälten Stamm, hinten steht der Traktor', text: 'Im Wald: Der Stamm wird geschält', class: 'aspect-[3/4] md:row-span-2 md:aspect-auto', ausschnitt: 'object-[50%_65%]' },
+  { foto: mitStangen, label: 'Viele Helfer drücken den geschmückten Maibaum mit langen Stangen nach oben', text: 'Auf dem Dorfplatz: Alle packen mit an', class: 'aspect-[4/3]' },
+  { foto: stehtFast, label: 'Der Maibaum mit Kranz und bunten Bändern ragt in den blauen Abendhimmel, das Dorf schaut zu', text: 'Geschafft: Gleich steht er', class: 'aspect-[4/3]' },
+];
 const ev = veranstaltungen.find((v) => v.slug === 'maibaumstellen')!;
 ---
 <Layout title="Maibaumstellen" description="Maibaumstellen in Alleshausen am 30. April: Maibaum vor Publikum, Maiwacht am Lagerfeuer und Dennete aus dem Backhaus.">
@@ -26,8 +33,11 @@ const ev = veranstaltungen.find((v) => v.slug === 'maibaumstellen')!;
     </figure>
   </section>
 
-  <section aria-labelledby="bilder" class="shell mt-24 flex flex-col gap-6">
-    <h2 id="bilder" class="text-4xl md:text-[44px]">Bilder vom Maibaumstellen 2024</h2>
-    <Galerie id="maibaum" bilder={bilder} />
+  <section aria-labelledby="bilder" class="shell-breit mt-20 flex flex-col gap-8 md:mt-24">
+    <div class="flex max-w-[760px] flex-col gap-3">
+      <h2 id="bilder" class="text-4xl md:text-[52px]">Vom Wald auf den Dorfplatz</h2>
+      <p class="lead">Bis der Maibaum steht, braucht es viele Hände. Und wenn er dann nach oben geht, schaut das ganze Dorf zu.</p>
+    </div>
+    <Galerie bilder={bilder} class="md:grid-cols-[1fr_1.1fr]" />
   </section>
 </Layout>
