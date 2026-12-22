@@ -10,6 +10,8 @@ export const verein = {
     { name: 'Daniel Rettich', rolle: '2. Vorstand', amt: 'stellvertretender Vorsitzender' },
   ],
   register: { gericht: 'Amtsgericht Ulm', nummer: 'VR 720704' },
+  // Wirtschafts-Identifikationsnummer, immer mit dem Unterscheidungsmerkmal am Ende
+  widNr: 'DE425765648-00001',
   mail: {
     vorstand: 'vorstandschaft@amitie-club.de',
   },
