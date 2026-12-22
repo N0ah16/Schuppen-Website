@@ -1,7 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Offen from '../components/Offen.astro';
 import { verein } from '../data/site';
+
+// Bei neuen Diensten (Karten, Videos, Statistik, Ticketverkauf …) muss diese
+// Erklärung vor der Veröffentlichung ergänzt werden.
+const stand = '22. Dezember 2026';
+const inhalt = [
+  ['verantwortlich', 'Wer verantwortlich ist'],
+  ['hosting', 'Aufruf der Website und Hosting'],
+  ['cookies', 'Cookies, Schriften und Statistik'],
+  ['kontakt', 'Kontaktformular und E-Mail'],
+  ['mitglieder', 'Mitgliederbereich'],
+  ['fotos', 'Fotos, Namen und Sponsoren'],
+  ['instagram', 'Unser Auftritt bei Instagram'],
+  ['links', 'Links zu anderen Seiten und Kalender'],
+  ['empfaenger', 'Empfänger und Übermittlung in die USA'],
+  ['speicherdauer', 'Wie lange wir Daten speichern'],
+  ['rechte', 'Eure Rechte'],
+  ['sonstiges', 'Freiwilligkeit, Sicherheit und Änderungen'],
+];
+const titel = (id: string) => {
+  const i = inhalt.findIndex(([k]) => k === id);
+  return `${i + 1}. ${inhalt[i][1]}`;
+};
 ---
 <Layout title="Datenschutz" description="Datenschutzerklärung des Amitié-Club Alleshausen e.V.">
   <section class="shell flex flex-wrap items-start gap-12 pt-14">
@@ -11,33 +32,142 @@ import { verein } from '../data/site';
       <a href="/datenschutz" aria-current="page" class="text-ink">Datenschutzerklärung</a>
     </nav>
     <article class="prose-legal flex min-w-0 max-w-[760px] flex-[999_1_560px] flex-col gap-3">
-      <h1 class="text-[clamp(40px,5vw,60px)] leading-none">Datenschutz</h1>
-      <p class="mt-2 rounded-[14px] bg-cream px-4 py-3 text-[15px]">Entwurf: Die neue Website setzt keine Cookies (Ausnahme: Anmeldung im Mitgliederbereich), bindet keine Social-Media-Plugins ein und lädt Schriften vom eigenen Server. Diese Erklärung ist darauf zugeschnitten und muss vor dem Livegang noch geprüft werden.</p>
+      <h1 class="text-[clamp(32px,5vw,60px)] leading-none hyphens-auto">Datenschutz&shy;erklärung</h1>
+      <p>Hier erfahrt ihr, welche personenbezogenen Daten wir verarbeiten, wenn ihr unsere Website oder unseren Instagram-Kanal besucht oder uns schreibt, wozu wir das tun und welche Rechte ihr habt.</p>
 
-      <h2>1. Verantwortlicher</h2>
-      <p>{verein.name}<br />
-        <Offen hinweis="Alte Datenschutzerklärung nennt „c/o Hauptstraße 15“, das Impressum „Obere Torgasse 5“.">Adresse klären: Hauptstraße 15 oder Obere Torgasse 5</Offen><br />
-        88422 Alleshausen<br />
-        E-Mail: <a class="link" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a></p>
+      <div class="card mt-2 flex flex-col gap-3 p-6 md:p-7">
+        <h2 class="mt-0!">Das Wichtigste in Kürze</h2>
+        <ul>
+          <li>Wir nutzen keine Statistik-, Werbe- oder Tracking-Dienste.</li>
+          <li>Nur wer sich im Mitgliederbereich anmeldet, bekommt ein Cookie, und zwar für diese Anmeldung.</li>
+          <li>Schriften und Bilder kommen von unserer eigenen Website. Inhalte von Instagram, Google oder anderen Diensten sind nicht eingebettet.</li>
+          <li>Was ihr uns schreibt, nutzen wir nur für eure Anfrage. Wir verkaufen keine Daten.</li>
+        </ul>
+      </div>
 
-      <h2>2. Aufruf der Website</h2>
-      <p>Beim Aufruf dieser Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser-Informationen) in Server-Logfiles. Das ist nötig, um die Seite auszuliefern und ihre Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach kurzer Zeit gelöscht.</p>
-      <p>Hosting-Anbieter: <Offen>Anbieter, Anschrift und Hinweis auf Auftragsverarbeitung nach Wahl des Hostings</Offen></p>
+      <nav aria-label="Inhalt der Datenschutzerklärung" class="mt-4">
+        <ol class="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          {inhalt.map(([id]) => <li><a class="link" href={`#${id}`}>{titel(id)}</a></li>)}
+        </ol>
+      </nav>
 
-      <h2>3. Cookies und Tracking</h2>
-      <p>Diese Website verwendet keine Analyse- oder Tracking-Werkzeuge. Nur wenn ihr euch im Mitgliederbereich anmeldet, setzen wir ein technisch notwendiges Cookie. Es merkt sich die Anmeldung für 30 Tage und wird beim Abmelden gelöscht (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. b DSGVO).</p>
+      <h2 id="verantwortlich">{titel('verantwortlich')}</h2>
+      <p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+      <p>{verein.name}<br />{verein.strasse}<br />{verein.ort}<br />Vertreten durch {verein.vorstand.map((p) => `${p.name} (${p.amt})`).join(' und ')}<br />E-Mail: <a class="link whitespace-nowrap" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a></p>
+      <p>An diese Adresse könnt ihr euch mit allen Fragen zum Datenschutz wenden.</p>
 
-      <h2>4. Kontakt per E-Mail und Kontaktformular</h2>
-      <p>Wenn ihr uns per E-Mail oder über das Kontaktformular schreibt, verarbeiten wir eure Angaben (Name, E-Mail-Adresse, Nachricht), um eure Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Die Daten löschen wir, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen.</p>
-      <p>Formular-Dienst: <Offen>Anbieter des Formular-Dienstes, sobald festgelegt</Offen></p>
+      <h2 id="hosting">{titel('hosting')}</h2>
+      <p>Wenn ihr unsere Website aufruft, überträgt euer Browser automatisch technische Daten. Ohne sie kann die Seite nicht angezeigt werden. Dazu gehören:</p>
+      <ul>
+        <li>die IP-Adresse eures Geräts,</li>
+        <li>Datum und Uhrzeit des Aufrufs,</li>
+        <li>die aufgerufene Seite oder Datei und die übertragene Datenmenge,</li>
+        <li>die zuvor besuchte Seite, falls euer Browser sie mitteilt,</li>
+        <li>Browser, Betriebssystem und Gerätetyp.</li>
+      </ul>
+      <p>Diese Daten werden vorübergehend in Protokollen (Server-Logfiles) gespeichert. Wir brauchen sie, um die Website auszuliefern, Fehler zu finden und Angriffe abzuwehren. Wir führen sie nicht mit anderen Daten zusammen und erstellen daraus keine Nutzungsprofile.</p>
+      <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist eine sichere und funktionierende Website.</p>
+      <p><strong>Hosting-Anbieter</strong> ist die Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. Netlify verarbeitet die Daten in unserem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28 DSGVO) und liefert die Website über ein weltweites Servernetz aus. Dabei können Daten in die USA gelangen, siehe <a class="link" href="#empfaenger">Abschnitt 9</a>. Mehr dazu steht in der <a class="link" href="https://www.netlify.com/privacy/">Datenschutzerklärung von Netlify</a> (Englisch).</p>
 
-      <h2>5. Link zu Instagram</h2>
-      <p>Wir verlinken auf unsere Seite bei Instagram. Es handelt sich um einen einfachen Link: Erst wenn ihr darauf klickt, werden Daten an Meta übertragen. Für die Verarbeitung dort gelten die Datenschutzbestimmungen von Meta.</p>
+      <h2 id="cookies">{titel('cookies')}</h2>
+      <p>Beim normalen Besuch unserer Website setzen wir keine Cookies und speichern auch sonst nichts auf eurem Gerät, das euch wiedererkennt. Statistik-, Werbe- oder Tracking-Dienste verwenden wir nicht. Deshalb gibt es auch kein Cookie-Banner.</p>
+      <p>Die einzige Ausnahme ist die Anmeldung im Mitgliederbereich. Dabei setzen wir ein technisch notwendiges Cookie:</p>
+      <ul>
+        <li><strong>Name:</strong> mitglied</li>
+        <li><strong>Zweck:</strong> Es merkt sich, dass ihr angemeldet seid.</li>
+        <li><strong>Inhalt:</strong> das Ablaufdatum und eine Prüfsumme, aber weder euer Name noch eine persönliche Kennung</li>
+        <li><strong>Dauer:</strong> 30 Tage oder bis ihr euch abmeldet</li>
+      </ul>
+      <p><strong>Rechtsgrundlage</strong> für das Speichern und Auslesen ist § 25 Abs. 2 Nr. 2 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes (TDDDG), weil das Cookie für die von euch gewünschte Anmeldung unbedingt erforderlich ist. Für die weitere Verarbeitung gilt Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist, interne Inhalte zu schützen.</p>
+      <p>Schriften laden wir von unserer eigenen Website. Es besteht dabei keine Verbindung zu Google Fonts oder ähnlichen Diensten.</p>
 
-      <h2>6. Eure Rechte</h2>
-      <p>Ihr habt das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem könnt ihr euch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+      <h2 id="kontakt">{titel('kontakt')}</h2>
+      <h3>Kontaktformular</h3>
+      <p>Über das Formular verarbeiten wir euren Namen, eure E-Mail-Adresse, das gewählte Thema und eure Nachricht. Beim Absenden fallen außerdem Zeitpunkt, IP-Adresse und Browser-Informationen an. Wir verwenden die Angaben nur, um eure Anfrage zu bearbeiten und Missbrauch des Formulars zu verhindern.</p>
+      <p>Die Nachrichten werden bei unserem Hosting-Anbieter Netlify gespeichert und per E-Mail an die Vorstandschaft weitergeleitet. Zum Schutz vor Spam prüft Netlify die Eingaben mit dem Dienst Akismet der Automattic Inc., USA. Dafür werden die Formularangaben und die technischen Daten der Übermittlung an Akismet übertragen. Ihr möchtet das nicht? Dann schreibt uns einfach direkt eine E-Mail.</p>
+      <h3>E-Mail</h3>
+      <p>Schreibt ihr uns eine E-Mail, verarbeiten wir eure E-Mail-Adresse, den Inhalt und die Anhänge sowie die üblichen technischen Angaben der Nachricht. Unser E-Mail-Anbieter speichert die Nachrichten in unserem Auftrag. Bitte schickt uns keine besonders vertraulichen Angaben, zum Beispiel zu eurer Gesundheit, über das Formular oder per unverschlüsselter E-Mail.</p>
+      <h3>Rechtsgrundlagen</h3>
+      <ul>
+        <li>Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder dessen Vorbereitung geht, zum Beispiel um Sponsoring, einen Stand auf der Ausbildungsmesse oder eine Mitgliedschaft.</li>
+        <li>Art. 6 Abs. 1 lit. f DSGVO bei allen anderen Anfragen und beim Spamschutz. Unser berechtigtes Interesse ist, eure Nachrichten zu beantworten und das Formular vor Missbrauch zu schützen.</li>
+      </ul>
+      <p>Wir löschen eure Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzliche Pflicht zur Aufbewahrung besteht, siehe <a class="link" href="#speicherdauer">Abschnitt 10</a>.</p>
 
-      <p class="mt-6 text-sm">Stand: <Offen>Datum beim Livegang</Offen></p>
+      <h2 id="mitglieder">{titel('mitglieder')}</h2>
+      <p>Der Mitgliederbereich ist nur für Vereinsmitglieder bestimmt und durch ein gemeinsames Passwort geschützt. Es gibt keine persönlichen Benutzerkonten. Wir protokollieren nicht, welches Mitglied sich wann anmeldet.</p>
+      <p>Bei der Anmeldung verarbeiten wir das eingegebene Passwort, das beschriebene Cookie und eure IP-Adresse. Mit der IP-Adresse begrenzen wir kurzzeitig die Zahl der Zugriffe, damit niemand das Passwort durch Ausprobieren herausfinden kann. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der Schutz der internen Inhalte.</p>
+      <p>Im geschützten Bereich stehen Informationen, die Mitglieder für das Vereinsleben brauchen. Dazu gehören Namen, Aufgaben und Einteilungen, Kontaktdaten und Geburtstage von Mitgliedern sowie Vereinsdokumente. Diese Daten liegen verschlüsselt bei unserem Hosting-Anbieter und werden erst nach der Anmeldung angezeigt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Angaben für die Mitgliedschaft und die Aufgaben im Verein nötig sind. Alles darüber hinaus, zum Beispiel Geburtstage, stellen wir nur mit Einwilligung des Mitglieds bereit (Art. 6 Abs. 1 lit. a DSGVO).</p>
+      <p>Mitglieder dürfen diese Daten nur für Vereinszwecke nutzen und nicht weitergeben. Verlässt jemand den Verein oder widerruft die Einwilligung, entfernen wir die betreffenden Angaben.</p>
+
+      <h2 id="fotos">{titel('fotos')}</h2>
+      <p>Wir zeigen auf der Website und bei Instagram Fotos von unseren Veranstaltungen und aus dem Vereinsleben. Darauf können Personen erkennbar sein.</p>
+      <ul>
+        <li><strong>Mit Einwilligung:</strong> Porträts und Bilder, die einzelne Personen gezielt herausstellen, veröffentlichen wir auf Grundlage einer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 22 Kunsturhebergesetz). Bei Minderjährigen brauchen wir dafür die Einwilligung der Sorgeberechtigten und, je nach Alter und Einsichtsfähigkeit, auch die der abgebildeten Person.</li>
+        <li><strong>Übersichtsbilder:</strong> Aufnahmen, die das Geschehen auf einer Veranstaltung zeigen, veröffentlichen wir auf Grundlage unseres berechtigten Interesses, über das Vereinsleben zu berichten (Art. 6 Abs. 1 lit. f DSGVO, § 23 Kunsturhebergesetz), sofern keine schutzwürdigen Interessen der Abgebildeten überwiegen.</li>
+      </ul>
+      <p><strong>Ihr seid auf einem Bild zu sehen und möchtet das nicht?</strong> Schreibt uns an <a class="link whitespace-nowrap" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a>. Eine Einwilligung könnt ihr jederzeit widerrufen, einer Veröffentlichung auf Grundlage unseres berechtigten Interesses könnt ihr widersprechen. Bilder von Kindern und Jugendlichen nehmen wir auf Wunsch sofort herunter.</p>
+      <p>Bilder im Internet sind weltweit abrufbar. Wir können nicht ausschließen, dass andere sie kopieren oder weiterverbreiten.</p>
+      <p>Die Namen unserer Vorstände nennen wir im Impressum, weil das Gesetz es verlangt (Art. 6 Abs. 1 lit. c DSGVO, § 5 DDG). Namen und Logos von Sponsoren, Künstlern und Partnern zeigen wir im Rahmen der jeweiligen Vereinbarung (Art. 6 Abs. 1 lit. b DSGVO) oder aufgrund unseres berechtigten Interesses, auf unsere Veranstaltungen und ihre Unterstützer hinzuweisen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+      <h2 id="instagram">{titel('instagram')}</h2>
+      <p>Wir betreiben den Instagram-Kanal <a class="link break-all" href={verein.social.instagram}>{verein.social.instagramHandle}</a>, um über unsere Veranstaltungen zu berichten und mit euch in Kontakt zu bleiben. Anbieter ist die Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland.</p>
+      <p>Auf unserer Website ist Instagram nur verlinkt. Erst wenn ihr den Link anklickt, werden Daten an Meta übertragen. Besucht ihr dann unseren Kanal, verarbeitet Meta unter anderem eure IP-Adresse, Angaben zu eurem Gerät und euer Verhalten auf der Plattform. Meta kann dabei Cookies setzen, Nutzungsprofile bilden und Daten in die USA übertragen. Darauf haben wir keinen Einfluss.</p>
+      <p>Wir selbst sehen, was ihr öffentlich mit unserem Kanal teilt, also zum Beispiel Kommentare, Markierungen und „Gefällt mir“-Angaben, und was ihr uns als Nachricht schickt. Das nutzen wir, um euch zu antworten und den Kanal zu betreuen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse sind Öffentlichkeitsarbeit und Austausch.</p>
+      <p>Soweit Meta uns zusammengefasste Statistiken über die Nutzung unseres Kanals bereitstellt (Insights), sind Meta und wir dafür gemeinsam verantwortlich (Art. 26 DSGVO). Nach der <a class="link" href="https://www.facebook.com/legal/terms/page_controller_addendum">Vereinbarung mit Meta</a> übernimmt Meta dabei die wesentlichen Datenschutzpflichten und beantwortet Anfragen zu euren Rechten. Ihr könnt euch trotzdem auch an uns wenden. Wir sehen in diesen Statistiken keine Daten einzelner Personen.</p>
+      <p>Mehr dazu steht in der <a class="link" href="https://privacycenter.instagram.com/policy">Datenschutzrichtlinie von Meta</a>. Alles Wichtige zu unseren Veranstaltungen findet ihr auch hier auf der Website, ganz ohne Instagram.</p>
+
+      <h2 id="links">{titel('links')}</h2>
+      <p>Wir verlinken auf Seiten anderer Anbieter, zum Beispiel auf Google Maps für die Anfahrt, auf PartyPass und auf Seiten von Partnern und Künstlern. Es sind einfache Links. Erst wenn ihr sie anklickt, verarbeitet der jeweilige Anbieter eure Daten in eigener Verantwortung. Es gelten dann dessen Datenschutzhinweise.</p>
+      <p>Mit „In den Kalender“ ladet ihr eine kleine Datei mit dem Termin herunter. Wir erfahren dabei nicht, ob ihr den Termin speichert oder welchen Kalender ihr benutzt.</p>
+
+      <h2 id="empfaenger">{titel('empfaenger')}</h2>
+      <p>Innerhalb des Vereins bekommen nur die Personen eure Daten, die sie für ihre Aufgabe brauchen, in der Regel die Vorstandschaft. Außerhalb des Vereins erhalten Daten:</p>
+      <ul>
+        <li>unser Hosting-Anbieter Netlify und dessen Unterauftragnehmer, darunter Akismet für den Spamschutz,</li>
+        <li>unser E-Mail-Anbieter,</li>
+        <li>Behörden, Gerichte oder Beratungsstellen wie ein Steuerbüro, wenn wir gesetzlich dazu verpflichtet sind oder es zur Klärung rechtlicher oder steuerlicher Fragen erforderlich ist (Art. 6 Abs. 1 lit. c oder f DSGVO).</li>
+      </ul>
+      <p>Netlify und Akismet haben ihren Sitz in den USA. Netlify ist nach eigenen Angaben nach dem <a class="link" href="https://www.dataprivacyframework.gov/list">EU-U.S. Data Privacy Framework</a> zertifiziert. Für zertifizierte Unternehmen hat die Europäische Kommission ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Zusätzlich enthält der Vertrag mit Netlify die Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO). Netlify muss auch seine Unterauftragnehmer vertraglich zum Schutz der Daten verpflichten. Eine Kopie der Klauseln könnt ihr bei uns anfordern oder in den <a class="link" href="https://www.netlify.com/gdpr-ccpa/">Unterlagen von Netlify</a> einsehen.</p>
+      <p>Trotz dieser Garantien können US-Behörden unter bestimmten Voraussetzungen auf Daten zugreifen.</p>
+
+      <h2 id="speicherdauer">{titel('speicherdauer')}</h2>
+      <p>Wir speichern personenbezogene Daten nur so lange, wie wir sie für den jeweiligen Zweck brauchen oder das Gesetz es verlangt:</p>
+      <ul>
+        <li><strong>Server-Logfiles:</strong> Netlify löscht sie, wenn sie für Betrieb und Sicherheit nicht mehr gebraucht werden. Wir selbst legen keine Kopien an.</li>
+        <li><strong>Anfragen:</strong> bis sie abschließend bearbeitet sind und keine Rückfragen mehr zu erwarten sind.</li>
+        <li><strong>Geschäftliche Unterlagen,</strong> zum Beispiel zu Sponsoring, Messeständen oder Rechnungen: nach § 147 Abgabenordnung je nach Art der Unterlage sechs, acht oder zehn Jahre (Art. 6 Abs. 1 lit. c DSGVO).</li>
+        <li><strong>Anmeldung im Mitgliederbereich:</strong> höchstens 30 Tage.</li>
+        <li><strong>Angaben im Mitgliederbereich:</strong> solange sie für das Vereinsleben gebraucht werden, längstens bis zum Ende der Mitgliedschaft oder bis zum Widerruf der Einwilligung.</li>
+        <li><strong>Fotos:</strong> solange wir über die Veranstaltung oder das Vereinsleben berichten, oder bis zu einem berechtigten Widerspruch oder Widerruf.</li>
+      </ul>
+      <p>Länger speichern wir Daten nur, wenn wir sie brauchen, um Rechtsansprüche geltend zu machen, auszuüben oder zu verteidigen.</p>
+
+      <h2 id="rechte">{titel('rechte')}</h2>
+      <p>Ihr habt uns gegenüber folgende Rechte:</p>
+      <ul>
+        <li><strong>Auskunft</strong> darüber, ob und welche Daten wir über euch verarbeiten, samt Kopie (Art. 15 DSGVO)</li>
+        <li><strong>Berichtigung</strong> falscher und Ergänzung unvollständiger Daten (Art. 16 DSGVO)</li>
+        <li><strong>Löschung</strong> eurer Daten, sofern keine gesetzlichen Gründe dagegensprechen (Art. 17 DSGVO)</li>
+        <li><strong>Einschränkung</strong> der Verarbeitung (Art. 18 DSGVO)</li>
+        <li><strong>Datenübertragbarkeit</strong> für Daten, die ihr uns gegeben habt und die wir aufgrund einer Einwilligung oder eines Vertrags automatisiert verarbeiten (Art. 20 DSGVO)</li>
+        <li><strong>Widerruf</strong> einer Einwilligung, jederzeit und ohne Angabe von Gründen. Was bis dahin geschehen ist, bleibt rechtmäßig (Art. 7 Abs. 3 DSGVO).</li>
+      </ul>
+      <div class="mt-4 flex flex-col gap-3 rounded-3xl border-2 border-ink bg-card p-6 md:p-7">
+        <h3 class="mt-0!">Widerspruchsrecht nach Art. 21 DSGVO</h3>
+        <p><strong>Verarbeiten wir eure Daten aufgrund eines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO), könnt ihr jederzeit aus Gründen, die sich aus eurer besonderen Situation ergeben, widersprechen. Wir verarbeiten die Daten dann nicht mehr, außer wir können zwingende schutzwürdige Gründe nachweisen, die eure Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient Rechtsansprüchen. Einer Nutzung für Direktwerbung könnt ihr jederzeit ohne Begründung widersprechen.</strong></p>
+      </div>
+      <p class="mt-3">Für alle Anliegen genügt eine formlose Nachricht an <a class="link whitespace-nowrap" href={`mailto:${verein.mail.vorstand}`}>{verein.mail.vorstand}</a>. Das kostet euch nichts. Wir antworten so schnell wie möglich, spätestens innerhalb der gesetzlichen Frist von in der Regel einem Monat. Können wir nicht erkennen, ob die Anfrage wirklich von euch kommt, fragen wir nach.</p>
+      <h3>Beschwerde bei der Aufsichtsbehörde</h3>
+      <p>Ihr könnt euch außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel dort, wo ihr wohnt oder arbeitet. Für uns zuständig ist:</p>
+      <p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg<br />Heilbronner Straße 35, 70191 Stuttgart<br />Postfach 10 29 32, 70025 Stuttgart<br />Telefon: 0711 615541-0<br /><a class="link break-all" href="https://www.baden-wuerttemberg.datenschutz.de/">www.baden-wuerttemberg.datenschutz.de</a></p>
+
+      <h2 id="sonstiges">{titel('sonstiges')}</h2>
+      <p><strong>Freiwilligkeit:</strong> Ihr seid weder gesetzlich noch vertraglich verpflichtet, uns über diese Website Daten zu geben. Ohne die technischen Daten kann die Seite aber nicht angezeigt werden, und ohne E-Mail-Adresse können wir eine Anfrage nicht beantworten.</p>
+      <p><strong>Keine automatisierten Entscheidungen:</strong> Wir treffen keine Entscheidungen, die ausschließlich auf automatisierter Verarbeitung beruhen, und erstellen keine Profile (Art. 22 DSGVO).</p>
+      <p><strong>Sicherheit:</strong> Die Verbindung zu unserer Website ist verschlüsselt (TLS). Ihr erkennt das an „https://“ in der Adresszeile.</p>
+      <p><strong>Änderungen:</strong> Ändert sich etwas an unserer Website oder an der Rechtslage, passen wir diese Erklärung an. Es gilt die hier veröffentlichte Fassung.</p>
+      <p class="mt-6 text-sm">Stand: {stand}</p>
     </article>
   </section>
 </Layout>

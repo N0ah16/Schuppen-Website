@@ -61,14 +61,24 @@ liefert die Inhalte erst danach aus. Aufgebaut werden sie in
   sich alle neu anmelden.
 - **Nie** Klartext, Passwort oder Schlüssel committen.
 
+## Logo und Bilder
+
+Das Logo kommt immer über `src/components/Logo.astro` auf die Seite, Fotos über
+`src/components/Bild.astro`. Beide erzeugen passende Größen. `vorrang` bekommt
+höchstens ein Bild je Seite, nämlich das größte beim Öffnen sichtbare.
+
+## Rechtstexte
+
+Kommt ein neuer Dienst dazu (Karte, Video, Statistik, Ticketverkauf …), muss
+`src/pages/datenschutz.astro` vorher ergänzt und `stand` dort angepasst werden.
+
 ## Vor dem Livegang offen
 
 - Fotos vom Vereinsheim auf „Über uns“ einsetzen (dort stehen noch Platzhalter).
 - Vorläufige Bilder ersetzen: Maibaum-Einladung 2026, Funkenringe, Flyer zum Jubiläum 2027.
-- Alle `[offen: …]`-Stellen in Impressum und Datenschutz ausfüllen
-  (`grep -rn "<Offen" src`), u. a. die Vereinsadresse in der
-  Datenschutzerklärung (Hauptstraße 15 oder Obere Torgasse 5) und das
-  Vereinsregister.
+- Impressum (`src/pages/impressum.astro`): Umsatzsteuer- oder
+  Wirtschafts-Identifikationsnummer ergänzen, sobald der Verein eine hat. Die
+  normale Steuernummer gehört nicht hinein.
 - Kontaktformular: läuft auf Netlify über Netlify Forms (in Netlify unter
   Forms → Form notifications eine Mail-Benachrichtigung einrichten). Bei
   einem anderen Hoster die Adresse eines Formular-Dienstes als
