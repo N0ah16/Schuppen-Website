@@ -1,0 +1,60 @@
+---
+// Übersicht der drei Festtage und das Programm je Tag.
+import Bild from './Bild.astro';
+import Festkarte from './Festkarte.astro';
+import type { Festtag } from '../data/festwochenenden';
+interface Props { tage: Festtag[]; jahr: number; farbe: 'rosa' | 'gruen'; hinweis?: string; bildnote?: string }
+const { tage, jahr, farbe, hinweis, bildnote } = Astro.props;
+const ton = farbe === 'gruen' ? 'text-[#1c6b49]' : 'text-accent';
+---
+<section aria-labelledby="ueberblick" class="shell-breit mt-20 flex flex-col gap-6">
+  <h2 id="ueberblick" class="text-4xl md:text-[52px]">Übersicht</h2>
+  <ol class="grid gap-4 md:grid-cols-3">
+    {tage.map((t) => <li><Festkarte tag={t} href={`#${t.id}`} farbe={farbe} /></li>)}
+  </ol>
+</section>
+
+<section id="programm" aria-labelledby="programm-titel" class="shell-breit mt-24 flex flex-col gap-10">
+  <div class="flex flex-col gap-3">
+    <h2 id="programm-titel" class="text-4xl md:text-[52px]">Das Programm</h2>
+    {hinweis && <p class="text-[17px] text-muted">{hinweis}</p>}
+  </div>
+  {tage.map((t) => (
+    <article id={t.id} aria-labelledby={`${t.id}-titel`} class="grid items-center gap-8 border-t border-line pt-10 lg:grid-cols-2 lg:gap-14">
+      <div class:list={['flex min-w-0 flex-col gap-6', !t.fotos.length && 'lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-center lg:gap-14']}>
+        <div class="flex items-center gap-5">
+          <span aria-hidden="true" class:list={['font-display text-[clamp(84px,10vw,140px)] leading-[.8] font-extrabold', ton]}>{t.tag}</span>
+          <div class="min-w-0">
+            <span class:list={['text-[13px] font-bold tracking-[0.14em] uppercase', ton]}>{t.wochentag}, {t.tag}. Juli {jahr}</span>
+            <h3 id={`${t.id}-titel`} class="mt-1 text-[clamp(30px,4vw,48px)] leading-none">{t.titel}</h3>
+            {t.untertitel && <p class="mt-1 text-lg text-muted">{t.untertitel}</p>}
+          </div>
+        </div>
+        <ol class="card">
+          {t.programm.map(([wann, was]) => (
+            <li class="flex gap-4 border-b border-line px-5 py-4 last:border-0 md:gap-6 md:px-6">
+              <span class:list={['w-[84px] flex-none font-bold', ton]}>{wann}</span>
+              <span class="min-w-0 text-[17px] leading-snug">{was}</span>
+            </li>
+          ))}
+        </ol>
+        {(t.specials || t.link) && (
+          <div class="flex flex-col gap-1.5 leading-relaxed">
+            {t.specials && <p><strong>Specials:</strong> {t.specials}</p>}
+            {t.link && <a href={t.link.href} class="link self-start">{t.link.label}</a>}
+          </div>
+        )}
+      </div>
+      {t.fotos.length > 0 && (
+        <figure class="flex flex-col gap-3">
+          <div class:list={['grid gap-3 md:gap-4', t.fotos.length > 1 && 'grid-cols-2']}>
+            {t.fotos.map((f, i) => (
+              <Bild label={f.text} src={f.src} sizes={t.fotos.length > 1 ? '(min-width: 1024px) 330px, 50vw' : '(min-width: 1024px) 660px, 100vw'} rund="rounded-[24px]" class={`w-full ${t.fotos.length > 1 ? 'aspect-[3/4]' : 'aspect-[5/4]'} ${i % 2 === 1 ? 'mt-10' : ''}`} />
+            ))}
+          </div>
+          {bildnote && <figcaption class="text-[15px] text-muted">{bildnote}</figcaption>}
+        </figure>
+      )}
+    </article>
+  ))}
+</section>

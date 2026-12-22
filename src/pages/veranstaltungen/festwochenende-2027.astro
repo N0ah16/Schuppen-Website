@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Festprogramm from '../../components/Festprogramm.astro';
+import Flyer from '../../components/Flyer.astro';
+import Icon from '../../components/Icon.astro';
+import Jubilaeum2027 from '../../components/Jubilaeum2027.astro';
+import Zurueck from '../../components/Zurueck.astro';
+import { fest2027 } from '../../data/festwochenenden';
+import { verein } from '../../data/site';
+import flyerUebersicht from '../../assets/bilder/jubilaeum/flyer-2027-uebersicht.jpg';
+import flyerProgramm from '../../assets/bilder/jubilaeum/flyer-2027-programm.jpg';
+---
+<Layout title="Jubiläums-Festwochenende 2027" description="55 Jahre Amitié-Club Alleshausen: Jubiläums-Festwochenende vom 2. bis 4. Juli 2027 mit King Ralf, Seebeben mit DJ LOK und Hockete auf dem Festplatz Alleshausen.">
+  <Zurueck breit />
+  <Jubilaeum2027 />
+  <Festprogramm tage={fest2027} jahr={2027} farbe="gruen" hinweis="Das Programm ist vorläufig, Änderungen sind möglich. Einlass am Freitag und Samstag ab 16 Jahren, mit Ausweiskontrolle." bildnote="Bilder vom Festwochenende 2022" />
+
+  <section id="sponsor-werden" aria-labelledby="sponsor-titel" class="shell-breit mt-24">
+    <div class="grid items-center gap-x-14 gap-y-8 rounded-[28px] bg-[#c2ffe0] p-7 md:rounded-[40px] md:p-14 lg:grid-cols-[1.4fr_1fr]">
+      <div class="flex min-w-0 flex-col gap-5">
+        <h2 id="sponsor-titel" class="text-[clamp(34px,5.4vw,76px)] leading-[.95]">Werdet Sponsor unseres Jubiläums!</h2>
+        <p class="max-w-[680px] text-lg leading-relaxed md:text-[21px]">Ein Fest wie dieses stemmt kein Verein allein. Schon 2022 haben uns zehn Sponsoren geholfen, drei unvergessliche Tage auf die Beine zu stellen. Ihr möchtet 2027 dabei sein und das Dorf mitfeiern lassen? Dann meldet euch bei uns, wir freuen uns über jede Unterstützung.</p>
+      </div>
+      <div class="flex flex-col items-start gap-3 lg:items-stretch">
+        <a href="/kontakt?thema=Sponsoring" class="btn btn-dark px-8 py-4 text-lg"><Icon name="herz" />Sponsor werden</a>
+        <a href={`mailto:${verein.mail.vorstand}?subject=${encodeURIComponent('Sponsoring Jubiläum 2027')}`} class="btn btn-outline max-w-full py-4 break-all hover:bg-white/50">{verein.mail.vorstand}</a>
+        <a href="/veranstaltungen/festwochenende-2022#sponsoren" class="mt-2 font-semibold text-ink underline lg:text-center">Unsere Sponsoren von 2022</a>
+      </div>
+    </div>
+  </section>
+
+  <Flyer titel="Vorläufige Flyer" flyer={[
+    { src: flyerUebersicht, text: 'Flyer mit der Übersicht der drei Festtage 2027', titel: 'Die drei Tage' },
+    { src: flyerProgramm, text: 'Flyer mit dem Programm von Freitag bis Sonntag 2027', titel: 'Das Programm' },
+  ]} />
+
+  <section aria-labelledby="rueckblick" class="shell-breit mt-24">
+    <div class="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+      <h2 id="rueckblick" class="text-[28px] md:text-4xl">So war’s beim 50. Jubiläum</h2>
+      <a href="/veranstaltungen/festwochenende-2022" class="btn btn-outline">Rückblick auf 2022</a>
+    </div>
+  </section>
+</Layout>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
+import JubilaeumBanner from '../../components/JubilaeumBanner.astro';
 import Jahreskalender from '../../components/Jahreskalender.astro';
 import Bild from '../../components/Bild.astro';
 import Icon from '../../components/Icon.astro';
@@ -13,7 +14,7 @@ import { veranstaltungen } from '../../data/veranstaltungen';
 
 const heute = new Date().toISOString().slice(0, 10);
 const datum = (titel: string[]) => naechstesDatum(ausgaben(titel).map((a) => formatiere(a[a.length - 1]).ende), heute);
-const sortiert = [...veranstaltungen].sort((a, b) => datum(a.termine).localeCompare(datum(b.termine)));
+const sortiert = veranstaltungen.filter((ev) => !ev.hervorgehoben).sort((a, b) => datum(a.termine).localeCompare(datum(b.termine)));
 const breit = sortiert.map((ev) => !!ev.breit);
 const md = doppeltBreit(breit, 2);
 const lg = doppeltBreit(breit, 3);
@@ -22,12 +23,14 @@ const lg = doppeltBreit(breit, 3);
   <section class="shell-breit flex flex-wrap items-end justify-between gap-6 pt-14">
     <div class="flex flex-col gap-4">
       <h1 class="text-[clamp(32px,10vw,76px)] leading-none">Veranstaltungen</h1>
-      <p class="lead max-w-[640px]">Vom Ringpaschen im Februar bis zur Irish Party an Weihnachten: Hier findet ihr alles, was wir übers Jahr organisieren.</p>
+      <p class="lead max-w-[640px]">Vom Ringpaschen im Februar bis zur Irish Party an Weihnachten: Hier findet ihr alles, was wir übers Jahr organisieren. 2027 kommt noch etwas Besonderes dazu.</p>
     </div>
     <a href="/termine.ics" download class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
   </section>
 
-  <section aria-label="Veranstaltungen" data-kacheln class="shell-breit mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+  <div class="shell-breit mt-10"><JubilaeumBanner /></div>
+
+  <section aria-label="Veranstaltungen" data-kacheln class="shell-breit mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     {sortiert.map((ev, i) => <EventCard ev={ev} doppeltMd={md[i]} doppeltLg={lg[i]} />)}
   </section>
 
@@ -38,10 +41,10 @@ const lg = doppeltBreit(breit, 3);
       <div class="flex flex-[1_1_360px] flex-col gap-3.5">
         <span class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Archiv</span>
         <h2 id="archiv" class="text-[clamp(26px,8vw,36px)] leading-[1.05] md:text-[40px]">Jubiläums-Festwochenende<br />1.–3. Juli 2022</h2>
-        <p class="leading-relaxed text-night-muted">50 Jahre Amitié-Club: King Ralf auf der Ladefläche, Luke Miller mit Lasershow und zum Abschluss die Hockete für Jung und Alt. Schaut euch an, wie wir gefeiert haben, denn 2027 steht das nächste Jubiläum an.</p>
+        <p class="leading-relaxed text-night-muted">50 Jahre Amitié-Club: King Ralf auf der Ladefläche, Luke Miller mit Lasershow und zum Abschluss die Hockete für Jung und Alt. Schaut euch an, wie wir gefeiert haben, denn vom 2. bis 4. Juli 2027 geht es wieder rund.</p>
         <div class="mt-1.5 flex flex-wrap gap-3">
           <a href="/veranstaltungen/festwochenende-2022" class="btn btn-light">Bilder &amp; Programm</a>
-          <a href="/veranstaltungen/festwochenende-2022#sponsoren" class="btn btn-outline-light">Unsere Sponsoren</a>
+          <a href="/veranstaltungen/festwochenende-2027" class="btn btn-outline-light">Zum Jubiläum 2027</a>
         </div>
       </div>
       <div class="grid flex-[1_1_420px] grid-cols-2 gap-3 md:gap-4">

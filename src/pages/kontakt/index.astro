@@ -50,3 +50,10 @@ const themen = ['Allgemeine Frage', 'Veranstaltungen', 'Sponsoring', 'Ausbildung
     </div>
   </section>
 </Layout>
+
+<script>
+  // Links wie /kontakt?thema=Sponsoring wählen das Thema vor.
+  const thema = new URLSearchParams(location.search).get('thema');
+  const auswahl = document.querySelector<HTMLSelectElement>('select[name="thema"]');
+  if (auswahl && [...auswahl.options].some((o) => o.value === thema)) auswahl.value = thema!;
+</script>
