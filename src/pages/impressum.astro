@@ -34,6 +34,10 @@ const ueberschrift = 'text-xs font-bold tracking-[0.1em] text-muted uppercase';
           <span class={ueberschrift}>Vereinsregister</span>
           <span>Eingetragener Verein, Sitz Alleshausen<br />Registergericht: {verein.register.gericht}<br />Registernummer: {verein.register.nummer}</span>
         </div>
+        <div class="flex flex-col gap-1.5">
+          <span class={ueberschrift}>Wirtschafts-ID</span>
+          <span>Wirtschafts-Identifikationsnummer nach §&nbsp;139c Abgabenordnung:<br />{verein.widNr}</span>
+        </div>
       </div>
 
       <h2>Verantwortlich für redaktionelle Inhalte</h2>
