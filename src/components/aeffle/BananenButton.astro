@@ -1,0 +1,18 @@
+---
+// Kalender-Button in Bananenform, die Schrift folgt der Krümmung.
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<a href={href} download aria-label={label} class="banane block w-[min(400px,100%)] rounded-[40px]">
+  <svg aria-hidden="true" viewBox="0 0 420 196" class="block h-auto w-full overflow-visible">
+    <defs>
+      <linearGradient id="schale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff04a" /><stop offset=".6" stop-color="#ffd800" /><stop offset="1" stop-color="#f2b200" /></linearGradient>
+      <path id="bananentext" d="M54 74C116 178 300 188 378 96" />
+    </defs>
+    <path d="M24 26C40 224 344 244 402 74l-14-12C330 130 120 124 62 18Z" fill="url(#schale)" stroke="#15130f" stroke-width="6" stroke-linejoin="round" />
+    <path d="M24 28 18 4q18-8 32-2l14 18Q44 32 24 28Z" fill="#7a5514" stroke="#15130f" stroke-width="6" stroke-linejoin="round" />
+    <path d="m386 61 8-11 17 13-8 13Z" fill="#5a3d0d" stroke="#15130f" stroke-width="6" stroke-linejoin="round" />
+    <path d="M52 92C96 196 300 214 372 118" fill="none" stroke="#d99a00" stroke-width="4" stroke-linecap="round" opacity=".75" />
+    <text fill="#15130f" font-size="35" class="font-display font-extrabold" text-anchor="middle"><textPath href="#bananentext" startOffset="48.5%">In den Kalender</textPath></text>
+  </svg>
+</a>

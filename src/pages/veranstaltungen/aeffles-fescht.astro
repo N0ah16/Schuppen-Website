@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Bild from '../../components/Bild.astro';
+import Buehne from '../../components/aeffle/Buehne.astro';
 import Galerie from '../../components/Galerie.astro';
 import Zurueck from '../../components/Zurueck.astro';
 import TerminUndKalender from '../../components/TerminUndKalender.astro';
@@ -10,7 +10,6 @@ import poster from '../../assets/bilder/aeffles-fescht-2027.jpg';
 import affe from '../../assets/bilder/aeffles-fescht/affe-auf-der-bar.jpg';
 import halle from '../../assets/bilder/aeffles-fescht/halle.jpg';
 import cocktailbar from '../../assets/bilder/aeffles-fescht/cocktailbar.jpg';
-import weizenstand from '../../assets/bilder/aeffles-fescht/weizenstand.jpg';
 import { terminFuer, formatiere } from '../../data/termine';
 
 const termin = terminFuer('Äffles-Fescht');
@@ -23,7 +22,7 @@ const fakten = [
 ];
 const bilder = [
   { foto: halle, label: 'Blau beleuchtete Federseehalle mit der großen Holzbar zwischen Birken', text: 'Die Bar mitten in der Halle', class: 'aspect-[4/3]' },
-  { foto: weizenstand, label: 'Leuchtschilder Weizenstand und Cocktails über der Bar mit bunten Lichterketten', text: 'Weizenstand', class: 'aspect-[3/4] md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-auto' },
+  { foto: affe, label: 'Ein rosa Affe tanzt auf der Bar, davor feiern fünf Gäste mit Cocktails', text: 'Lerne den Baraffen kennen!', class: 'aspect-[3/4] md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-auto' },
   { foto: cocktailbar, label: 'Leuchtschild Cocktails, daran hängen Stoffaffen kopfüber', text: 'Cocktail-Bar mit Stammgästen', class: 'aspect-[4/3]' },
 ];
 const ev = veranstaltungen.find((v) => v.slug === 'aeffles-fescht')!;
@@ -31,18 +30,10 @@ const ev = veranstaltungen.find((v) => v.slug === 'aeffles-fescht')!;
 <Layout title="Äffles-Fescht" description="Das Äffles-Fescht in der Federseehalle Alleshausen: DJs Luke Miller & Philhouse, vier Bars, Affen-Tänzer. Einlass ab 16.">
   <Zurueck breit />
   <section class="shell-breit mt-5">
-    <div class="grid overflow-hidden rounded-[28px] bg-ink text-paper md:rounded-[40px] lg:grid-cols-[1.15fr_1fr]">
-      <div class="flex min-w-0 flex-col items-start justify-center gap-6 p-6 md:p-10 lg:p-14">
-        <span class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Party · jedes Jahr Anfang Oktober</span>
-        <h1 class="text-[clamp(52px,9vw,128px)] leading-[.9]">Äffles-<br />Fescht</h1>
-        <p class="max-w-[560px] text-lg leading-relaxed text-night-muted md:text-xl">Einmal im Jahr wird die Federseehalle zum Affenhaus. DJs Luke Miller &amp; Philhouse legen auf, verkleidete Affen tanzen auf der Bar und jeder 10. Gast bekommt am Eingang ein Stoff-Äffchen geschenkt.</p>
-        <TerminUndKalender ev={ev} dunkel />
-      </div>
-      <Bild label="Ein rosa Affe tanzt auf der Bar, davor feiern fünf Gäste mit Cocktails" src={affe} sofort rund="" sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw" class="order-first aspect-[4/5] h-full w-full object-[50%_70%] md:aspect-[4/3] lg:order-none lg:aspect-[4/5]" />
-    </div>
+    <Buehne ev={ev} poster={poster} posterText="Poster Äffles-Fescht am 8. Oktober 2027, Federseehalle Alleshausen, ab 20 Uhr" />
   </section>
 
-  <section aria-labelledby="impressionen" class="shell-breit mt-20 flex flex-col gap-8 md:mt-24">
+  <section aria-labelledby="impressionen" class="shell-breit mt-52 flex flex-col gap-8 md:mt-72 xl:mt-44">
     <div class="flex max-w-[760px] flex-col gap-3">
       <h2 id="impressionen" class="text-4xl md:text-[52px]">Willkommen im Affenhaus</h2>
       <p class="lead">Birken in der Halle, Lichterketten an der Bar und Affen, wohin man schaut.</p>
@@ -50,23 +41,20 @@ const ev = veranstaltungen.find((v) => v.slug === 'aeffles-fescht')!;
     <Galerie bilder={bilder} class="md:grid-cols-[1fr_1.1fr]" />
   </section>
 
-  <section aria-labelledby="fakten" class="shell mt-20 grid items-center gap-10 md:mt-24 md:grid-cols-2 md:gap-14">
-    <div class="flex min-w-0 flex-col gap-6">
-      <h2 id="fakten" class="text-4xl md:text-[44px]">Das Wichtigste</h2>
-      <dl class="grid gap-3">
-        {fakten.map((f) => (
-          <div class="card flex flex-col gap-1 rounded-[18px] p-[18px]">
-            <dt class="text-xs font-bold tracking-[0.1em] text-muted uppercase">{f.label}</dt>
-            <dd class="text-xl font-bold">{f.wert}</dd>
-            {f.link && <dd><a href={f.link.href} class="link inline-flex items-center gap-1 text-sm"><Icon name="map" size={14} />{f.link.label}</a></dd>}
-          </div>
-        ))}
-      </dl>
-    </div>
-    <Bild label="Poster Äffles-Fescht am 8. Oktober 2027, Federseehalle Alleshausen, ab 20 Uhr" src={poster} rund="rounded-3xl" class="h-auto w-full" />
+  <section aria-labelledby="fakten" class="shell-breit mt-20 flex flex-col gap-8 md:mt-24">
+    <h2 id="fakten" class="text-4xl md:text-[52px]">Das Wichtigste</h2>
+    <dl class="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+      {fakten.map((f) => (
+        <div class="card flex flex-col gap-1 p-5 md:p-6">
+          <dt class="text-xs font-bold tracking-[0.1em] text-muted uppercase">{f.label}</dt>
+          <dd class="text-xl font-bold">{f.wert}</dd>
+          {f.link && <dd><a href={f.link.href} class="link inline-flex items-center gap-1 text-sm"><Icon name="map" size={14} />{f.link.label}</a></dd>}
+        </div>
+      ))}
+    </dl>
   </section>
 
-  <section aria-labelledby="einlass" class="shell mt-14">
+  <section aria-labelledby="einlass" class="shell-breit mt-4">
     <div class="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-accent px-8 py-7 text-card">
       <div class="flex max-w-[680px] flex-col gap-1.5">
         <h2 id="einlass" class="text-[28px]">Einlass ab 16 Jahren</h2>

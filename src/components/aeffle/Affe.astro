@@ -1,0 +1,9 @@
+---
+// Gezeichneter Affe. Der Haltepunkt (Hand oder Schwanz) liegt oben in der Mitte,
+// dort dreht er sich auch beim Schaukeln.
+import { affe, type Farbe, type InDerHand, type Pose } from './zeichnung';
+interface Props { pose: Pose; farbe?: Farbe; hand?: InDerHand; class?: string; style?: string }
+const { pose, farbe = 'schwarz', hand, class: klasse, style } = Astro.props;
+const { svg, breite, hoehe } = affe(pose, farbe, hand);
+---
+<svg aria-hidden="true" viewBox={`0 0 ${breite} ${hoehe}`} class:list={['overflow-visible', klasse]} style={style} set:html={svg} />
