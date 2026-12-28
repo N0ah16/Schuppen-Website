@@ -8,10 +8,13 @@ import { navigation, verein } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Seite nicht in Suchmaschinen aufnehmen */
+  noindex?: boolean;
 }
 const {
   title,
   description = 'Der Amitié-Club ist der Jugendclub aus Alleshausen am Federsee: Maibaumstellen, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und mehr.',
+  noindex = false,
 } = Astro.props;
 const fullTitle = title ? `${title} – ${verein.name}` : verein.name;
 const pfad = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -25,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#f6f3ed" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
@@ -80,6 +84,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <span class="text-xs tracking-[0.12em] text-night-muted uppercase">Seiten</span>
           <a href="/veranstaltungen" class="text-paper">Veranstaltungen</a>
           <a href="/veranstaltungen#termine" class="text-paper">Termine</a>
+          <a href="/stehtische" class="text-paper">Stehtischverleih</a>
           <a href="/kontakt" class="text-paper">Kontakt</a>
           <a href="/impressum" class="text-paper">Impressum</a>
           <a href="/datenschutz" class="text-paper">Datenschutz</a>

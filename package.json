@@ -8,10 +8,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "mitglieder": "node scripts/mitglieder-verschluesseln.mjs",
+    "stehtische-passwort": "node scripts/stehtische-passwort.mjs",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
+    "@netlify/blobs": "^11.1.15",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"

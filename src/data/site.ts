@@ -25,5 +25,6 @@ export const navigation = [
   { href: '/', label: 'Start' },
   { href: '/ueber-uns', label: 'Über uns' },
   { href: '/veranstaltungen', label: 'Veranstaltungen' },
+  { href: '/stehtische', label: 'Stehtischverleih' },
   { href: '/kontakt', label: 'Kontakt' },
 ];

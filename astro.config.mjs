@@ -13,7 +13,7 @@ const alteJahre = Object.fromEntries(
 export default defineConfig({
   site: 'https://www.amitie-club.de',
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (url) => !url.includes('/mitglieder') && !url.includes('/kontakt/danke') })],
+  integrations: [sitemap({ filter: (url) => !['/mitglieder', '/danke', '/stehtische/verwaltung'].some((teil) => url.includes(teil)) })],
   vite: {
     plugins: [tailwindcss()],
   },
