@@ -3,7 +3,7 @@
 Neue Website für www.amitie-club.de, gebaut mit [Astro](https://astro.build) und
 [Tailwind CSS](https://tailwindcss.com). Die Seite ist komplett statisch:
 keine Datenbank, Schriften liegen im Repository. Ausnahme ist der
-Mitgliederbereich (siehe unten).
+Mitgliederbereich und der Kalender des Stehtischverleihs (siehe unten).
 
 ## Lokal starten
 
@@ -24,6 +24,7 @@ npm run preview   # gebaute Seite ansehen
 | Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
 | Veranstaltungskacheln und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
+| Stehtischverleih: Bestand, Preise, Mietdauer | `src/data/stehtische.mjs` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |
@@ -38,7 +39,7 @@ aktualisieren sich im Browser von selbst.
 
 Start, Über uns, Veranstaltungen (mit Äffles-Fescht, Maibaumstellen,
 Ausbildungsmesse, Jubiläum 2027, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
-Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
+Stehtischverleih, Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
 
 Alte Wix-Adressen (`/aeffles-fescht`, `/2025`, `/member-area` …) leiten auf
 die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
@@ -60,6 +61,20 @@ liefert die Inhalte erst danach aus. Aufgebaut werden sie in
   committen. Auch das Passwort steht in `inhalt.mjs`; wird es geändert, müssen
   sich alle neu anmelden.
 - **Nie** Klartext, Passwort oder Schlüssel committen.
+
+## Stehtischverleih
+
+Die Seite `/stehtische` besteht aus zwei getrennten Teilen:
+
+- **Formular** `stehtische` über Netlify Forms. Die Empfängeradresse wird nur in
+  Netlify eingestellt (Forms → Form notifications), nicht im Code.
+- **Kalender** über `netlify/functions/stehtische.mjs`. Gespeichert werden in
+  Netlify Blobs nur Zeitraum, Anzahl und Anfragenummer, keine Namen. Vorschauen
+  haben einen eigenen Speicher, Tests landen also nicht im echten Kalender.
+
+Unter `/stehtische/verwaltung` werden Anfragen zugesagt, gelöscht oder selbst
+eingetragen. Das Passwort leitet sich aus `MITGLIEDER_SCHLUESSEL` ab und lässt
+sich mit `npm run stehtische-passwort -- <schluessel.txt>` anzeigen.
 
 ## Logo und Bilder
 
