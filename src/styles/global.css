@@ -16,18 +16,18 @@
 }
 
 @theme {
-  --color-paper: #f6f3ed;
-  --color-cream: #e9e0d0;
-  --color-card: #fffdfa;
+  --color-paper: #ffffff;
+  --color-hell: #f1f1f1;
+  --color-card: #ffffff;
   --color-ink: #1d1c19;
-  --color-muted: #57524a;
-  --color-line: #d7d0c3;
-  --color-line-strong: #b5ac9c;
+  --color-muted: #555555;
+  --color-line: #dedede;
+  --color-line-strong: #949494;
   --color-accent: #b8410f;
   --color-accent-dark: #8a300a;
   --color-accent-light: #f4a26b;
-  --color-night-muted: #c9c1b3;
-  --color-night-line: #3a3833;
+  --color-night-muted: #c6c6c6;
+  --color-night-line: #3a3a3a;
 
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -85,10 +85,10 @@
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold no-underline transition-colors;
   }
-  .btn-dark { @apply bg-ink text-paper hover:bg-[#3b3832]; }
-  .btn-outline { @apply border-[1.5px] border-ink text-ink hover:bg-cream; }
+  .btn-dark { @apply bg-ink text-paper hover:bg-[#3a3a3a]; }
+  .btn-outline { @apply border-[1.5px] border-ink text-ink hover:bg-hell; }
   .btn-accent { @apply bg-accent text-card hover:bg-accent-dark; }
-  .btn-light { @apply bg-paper text-ink hover:bg-cream; }
+  .btn-light { @apply bg-paper text-ink hover:bg-hell; }
   .btn-outline-light { @apply border-[1.5px] border-paper text-paper hover:bg-white/10; }
 
   .link {

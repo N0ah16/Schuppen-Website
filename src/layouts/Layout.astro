@@ -30,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f6f3ed" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
@@ -55,7 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           </summary>
           <nav aria-label="Hauptnavigation" class="absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-3xl border border-line bg-card p-3 shadow-lg">
             {navigation.map((n) => (
-              <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-2xl px-4 py-3 font-semibold no-underline', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
+              <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-2xl px-4 py-3 font-semibold no-underline', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-hell']}>{n.label}</a>
             ))}
             <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class="mt-1 flex items-center gap-2 rounded-2xl border-[1.5px] border-ink px-4 py-3 font-semibold text-ink no-underline"><Icon name="lock" size={16} />Mitglieder</a>
           </nav>
@@ -63,9 +63,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
         <nav aria-label="Hauptnavigation" class="hidden flex-1 items-center justify-between gap-1 lg:flex">
           {navigation.map((n) => (
-            <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-full px-4 py-2.5 font-semibold no-underline xl:px-6', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}>{n.label}</a>
+            <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined} class:list={['rounded-full px-4 py-2.5 font-semibold no-underline xl:px-6', aktiv(n.href) ? 'bg-ink text-paper' : 'text-ink hover:bg-hell']}>{n.label}</a>
           ))}
-          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 font-semibold no-underline min-[1800px]:absolute min-[1800px]:top-1/2 min-[1800px]:right-10 min-[1800px]:-translate-y-1/2 xl:px-6', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-cream']}><Icon name="lock" size={16} />Mitglieder</a>
+          <a href="/mitglieder" aria-current={aktiv('/mitglieder') ? 'page' : undefined} class:list={['inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 font-semibold no-underline min-[1800px]:absolute min-[1800px]:top-1/2 min-[1800px]:right-10 min-[1800px]:-translate-y-1/2 xl:px-6', aktiv('/mitglieder') ? 'bg-ink text-paper' : 'text-ink hover:bg-hell']}><Icon name="lock" size={16} />Mitglieder</a>
         </nav>
       </div>
     </header>

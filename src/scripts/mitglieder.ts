@@ -147,7 +147,7 @@ function mails(gruppen: Inhalt['mails']) {
     const block = el('div', 'flex flex-col gap-4', [
       el('h3', h3, [g.gruppe]),
       kurz ? el('ul', `${karte} grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3`, reihen.map((r) => r.reihe)) : el('div', 'card overflow-hidden', [el('table', 'w-full text-left', [
-        el('thead', 'hidden bg-cream md:table-header-group', [el('tr', '', [el('th', 'px-6 py-3', ['E-Mail'], { scope: 'col' }), el('th', 'px-6 py-3', ['Weiterleitung'], { scope: 'col' })])]),
+        el('thead', 'hidden bg-hell md:table-header-group', [el('tr', '', [el('th', 'px-6 py-3', ['E-Mail'], { scope: 'col' }), el('th', 'px-6 py-3', ['Weiterleitung'], { scope: 'col' })])]),
         el('tbody', 'block md:table-row-group', reihen.map((r) => r.reihe)),
       ])]),
     ]);

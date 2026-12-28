@@ -1,55 +1,29 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Galerie from '../../components/Galerie.astro';
 import MiniTisch from '../../components/MiniTisch.astro';
-import freigestellt from '../../assets/bilder/stehtische/freigestellt.webp';
 import zweiTische from '../../assets/bilder/stehtische/zwei-tische.jpg';
 import tischplatte from '../../assets/bilder/stehtische/tischplatte.jpg';
 import { BESTAND, MIETTAGE, PREISE } from '../../data/stehtische.mjs';
 
-const lampen = Array.from({ length: 13 }, (_, i) => {
-  const x = 30 + i * 95;
-  // Die Kette hängt in zwei Bögen durch.
-  const t = (x % 600) / 600;
-  return { x, y: 14 + 4 * 46 * t * (1 - t), farbe: ['#ffe9a8', '#ffc27a', '#fff6dc'][i % 3], start: `${(i * 0.37) % 2.4}s` };
-});
-const schritte = [
-  { titel: 'Zeitraum wählen', text: 'Im Kalender seht ihr sofort, was schon angefragt oder vergeben ist.' },
-  { titel: 'Anfrage schicken', text: 'Kostenlos und unverbindlich. Mehrere Anfragen für denselben Tag sind kein Problem.' },
-  { titel: 'Zusage bekommen', text: 'Wir melden uns per E-Mail und klären Abholung, Rückgabe und Bezahlung.' },
-  { titel: 'Abholen und feiern', text: 'Die Tische holt ihr in Alleshausen ab und bringt sie danach wieder zurück.' },
-];
 const fotos = [
   { foto: zweiTische, label: 'Zwei Stehtische mit weißer Husse in der Halle', ausschnitt: 'object-[50%_45%]', class: 'aspect-[4/5]' },
-  { foto: tischplatte, label: 'Stehtisch mit weißer Husse schräg von oben, die Husse sitzt glatt auf der Tischplatte', ausschnitt: 'object-[50%_30%]', class: 'aspect-[4/5] mt-8 md:mt-14' },
+  { foto: tischplatte, label: 'Stehtisch mit weißer Husse schräg von oben, die Husse sitzt glatt auf der Tischplatte', ausschnitt: 'object-[50%_30%]', class: 'aspect-[4/5]' },
 ];
 const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
 ---
 <Layout title="Stehtischverleih" description={`Stehtische mieten in Alleshausen: ${BESTAND} Stehtische mit weißer Husse zum Abholen, ab ${PREISE.tisch} € pro Tisch. Verfügbarkeit im Kalender ansehen und unverbindlich anfragen.`}>
   <section class="shell-breit pt-5">
-    <div class="buehne relative isolate grid overflow-hidden rounded-[28px] text-paper md:rounded-[40px] lg:grid-cols-[1.1fr_1fr]">
-      <svg aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" class="absolute inset-x-0 top-0 -z-10 h-[90px] w-full overflow-visible">
-        <path d="M0 14Q300 106 600 14Q900 106 1200 14" fill="none" stroke="#5a1f06" stroke-width="2.5" />
-        {lampen.map((l) => <g transform={`translate(${l.x} ${l.y})`}><rect x="-3" y="-1" width="6" height="7" rx="1.5" fill="#5a1f06" /><circle cy="13" r="8" fill={l.farbe} class="lampe" style={`animation-delay: -${l.start}`} /></g>)}
-      </svg>
-      <div class="flex flex-col items-start justify-center gap-6 p-6 pt-24 md:p-10 md:pt-28 lg:py-28 lg:pl-14">
-        <h1 class="text-[clamp(46px,12.5vw,84px)] leading-[.92] lg:text-[clamp(64px,6.9vw,108px)]">{BESTAND} Stehtische für&nbsp;euer Fest</h1>
-        <p class="max-w-[560px] text-lg leading-relaxed md:text-[22px]">Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Leiht euch unsere Stehtische aus, auf Wunsch mit frisch gewaschener weißer Husse. Abholung in Alleshausen.</p>
+    <div class="grid items-center gap-x-14 gap-y-8 rounded-[28px] bg-hell p-6 md:rounded-[40px] md:p-10 lg:grid-cols-[1fr_1.1fr] lg:p-14">
+      <div class="flex flex-col items-start gap-6">
+        <h1 class="text-[clamp(38px,5vw,72px)] leading-[1]">{BESTAND} Stehtische für&nbsp;euer Fest</h1>
+        <p class="lead max-w-[560px]">Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Leiht euch unsere Stehtische aus. Abholung in Alleshausen.</p>
         <div class="flex flex-wrap gap-3">
-          <a href="#anfrage" class="btn btn-light">Verfügbarkeit prüfen</a>
-          <a href="#preise" class="btn btn-outline-light">Preise ansehen</a>
+          <a href="#anfrage" class="btn btn-accent">Verfügbarkeit prüfen</a>
+          <a href="#preise" class="btn btn-outline">Preise ansehen</a>
         </div>
       </div>
-      <div class="relative mx-auto w-full max-w-[560px] self-end px-6 pb-8 lg:max-w-none lg:pr-12 lg:pb-12">
-        <div aria-hidden="true" class="absolute inset-x-[12%] bottom-[7%] h-[13%] rounded-[50%] bg-[#3f1503]/45 blur-xl"></div>
-        <Image src={freigestellt} alt="Zwei Stehtische mit weißer, straff sitzender Husse" widths={[480, 800, 1200, freigestellt.width]} sizes="(min-width: 1024px) 600px, 90vw" quality={88} loading="eager" fetchpriority="high" class="tische relative h-auto w-full" />
-        <p class="preis absolute top-[1%] left-[4%] flex h-28 w-28 -rotate-12 flex-col items-center justify-center rounded-full bg-[#ffe9a8] text-center leading-none text-ink md:h-36 md:w-36">
-          <span class="text-sm font-bold md:text-base">ab</span>
-          <span class="font-display text-[40px] font-extrabold tracking-tight md:text-[54px]">{PREISE.tisch} €</span>
-          <span class="text-sm font-bold md:text-base">pro Tisch</span>
-        </p>
-      </div>
+      <Galerie bilder={fotos.map((f) => ({ ...f, sizes: '(min-width: 1024px) 340px, 45vw' }))} class="grid-cols-2" />
     </div>
   </section>
 
@@ -66,7 +40,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
       ].map((p) => (
         <div class:list={['flex flex-col gap-3 rounded-[28px] p-6 md:p-8', p.dunkel ? 'bg-ink text-paper' : 'border border-line bg-card']}>
           <dt class="flex items-center justify-between gap-4 font-display text-2xl font-extrabold md:text-[28px]">{p.name}
-            <span class:list={['w-12 flex-none', p.dunkel ? 'text-[#ffe9a8]' : 'text-accent']}>
+            <span class:list={['w-12 flex-none', p.dunkel ? 'text-paper' : 'text-accent']}>
               <svg aria-hidden="true" viewBox="0 0 40 52" class="h-auto w-full">{p.husse ? <path d="M4 10c6 12 9 22 6 37 7-2 13-2 20 0-3-15 0-25 6-37z" fill="currentColor" opacity=".8" /> : <path d="M20 10v36M9 48l11-7 11 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />}<ellipse cx="20" cy="8" rx="18" ry="5.5" fill="currentColor" /></svg>
             </span>
           </dt>
@@ -96,10 +70,10 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
           <li class="flex items-center gap-2"><span class="tag-muster teils"></span>teilweise vergeben</li>
           <li class="flex items-center gap-2"><span class="tag-muster bg-ink"></span>alle vergeben</li>
         </ul>
-        <p data-lage role="status" class="mt-5 rounded-2xl bg-cream px-5 py-4 leading-relaxed empty:hidden"></p>
+        <p data-lage role="status" class="mt-5 rounded-2xl bg-hell px-5 py-4 leading-relaxed empty:hidden"></p>
       </div>
 
-      <div class="card min-w-0 rounded-[28px] p-6 md:p-8">
+      <div class="card min-w-0 rounded-[28px] p-4 min-[380px]:p-6 md:p-8">
         <form name="stehtische" method="post" action="/stehtische/danke" data-netlify="true" netlify-honeypot="_gotcha" class="flex flex-col gap-5">
           <input type="hidden" name="form-name" value="stehtische" />
           <input type="hidden" name="subject" value="Neue Stehtischanfrage über die Website" />
@@ -123,14 +97,31 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
               </div>
             ))}
           </div>
-          <div class="rounded-2xl bg-paper p-4 md:p-5">
-            <div aria-hidden="true" class="grid grid-cols-10 gap-1.5 md:gap-2.5" data-tische>
-              {Array.from({ length: BESTAND }, () => <MiniTisch />)}
+          <div aria-hidden="true" class="grid grid-cols-10 gap-1.5 px-1 md:gap-2.5" data-tische>
+            {Array.from({ length: BESTAND }, () => <MiniTisch />)}
+          </div>
+          <div class="rounded-2xl border border-line-strong p-3 min-[360px]:p-4 sm:p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h4 id="beleg" class="font-display text-xl font-extrabold">Kostenübersicht</h4>
+              <p data-beleg-zeitraum class="text-[15px] text-muted"></p>
             </div>
-            <p class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-4">
-              <span data-rechnung class="text-muted"></span>
-              <output data-summe class="font-display text-[34px] leading-none font-extrabold"></output>
+            <table aria-labelledby="beleg" class="mt-3 w-full text-[13px] tabular-nums min-[360px]:text-sm sm:text-[15px]">
+              <thead class="border-b border-ink text-left text-[13px] text-muted">
+                <tr><th scope="col" class="py-2 pr-2 font-semibold">Position</th><th scope="col" class="px-1 py-2 text-right font-semibold sm:px-2">Menge</th><th scope="col" class="px-1 py-2 text-right font-semibold sm:px-2 max-[339px]:hidden">Preis</th><th scope="col" class="py-2 pl-1 text-right font-semibold sm:pl-2">Betrag</th></tr>
+              </thead>
+              <tbody>
+                {[{ art: 'tisch', name: 'Stehtisch' }, { art: 'husse', name: 'Husse inkl. Wäsche' }].map((z) => (
+                  <tr data-zeile={z.art} class="border-b border-line">
+                    <th scope="row" class="py-2.5 pr-2 text-left font-medium">{z.name}</th><td data-menge class="px-1 py-2.5 text-right sm:px-2"></td><td data-einzel class="max-[339px]:hidden px-1 py-2.5 text-right sm:px-2 whitespace-nowrap"></td><td data-betrag class="py-2.5 pl-1 text-right sm:pl-2 whitespace-nowrap"></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 sm:items-baseline">
+              <span class="font-bold">Gesamtbetrag <span data-mwst class="font-normal text-muted max-sm:block max-sm:text-sm">inkl. MwSt.</span></span>
+              <output data-summe class="font-display ml-auto text-[22px] leading-none font-extrabold whitespace-nowrap tabular-nums sm:text-[26px]"></output>
             </p>
+            <p data-beleg-hinweis class="mt-3 text-sm text-muted"></p>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
             <label class={feld}>Name<input class="field" type="text" name="name" required autocomplete="name" /></label>
@@ -151,49 +142,16 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
       </div>
     </div>
   </section>
-
-  <section aria-labelledby="ablauf" class="shell-breit mt-20 md:mt-28">
-    <div class="grid items-center gap-x-14 gap-y-12 rounded-[28px] bg-ink p-6 py-10 text-paper md:rounded-[40px] md:p-12 lg:grid-cols-[1.1fr_1fr] lg:p-16">
-      <div>
-        <h2 id="ablauf" class="text-[clamp(38px,5vw,68px)] leading-[.98]">So einfach geht’s</h2>
-        <ol class="mt-9 flex flex-col gap-7">
-          {schritte.map((s, i) => (
-            <li class="flex gap-5">
-              <span aria-hidden="true" class="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-accent font-display text-xl font-extrabold">{i + 1}</span>
-              <div class="flex flex-col gap-1"><h3 class="text-2xl">{s.titel}</h3><p class="text-[17px] leading-relaxed text-night-muted">{s.text}</p></div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <Galerie bilder={fotos.map((f) => ({ ...f, sizes: '(min-width: 1024px) 300px, 45vw' }))} class="grid-cols-2" />
-    </div>
-  </section>
 </Layout>
 
 <style is:global>
-  .buehne {
-    background:
-      radial-gradient(60% 70% at 78% 62%, rgb(255 201 120 / .5), transparent 70%),
-      linear-gradient(160deg, #a5380b, #c24a12 55%, #d9641f);
-  }
-  .tische { filter: drop-shadow(0 10px 14px rgb(63 21 3 / .3)); }
-  .preis { box-shadow: 0 12px 28px rgb(63 21 3 / .35); }
-  @media (prefers-reduced-motion: no-preference) {
-    .lampe { animation: leuchten 2.4s ease-in-out infinite; }
-    @keyframes leuchten { 50% { opacity: .55; } }
-    .tische { animation: aufstellen .7s cubic-bezier(.2, 1.3, .4, 1) both; transform-origin: 50% 100%; }
-    @keyframes aufstellen { from { transform: translateY(24px) rotate(-1.5deg); } }
-    .preis { animation: kleben .5s .45s cubic-bezier(.2, 1.6, .4, 1) both; }
-    @keyframes kleben { from { scale: 0; } }
-  }
-
   /* Plus und Minus stehen daneben, die kleinen Pfeile im Feld stören. */
   [data-zaehler] input { appearance: textfield; }
   [data-zaehler] input::-webkit-inner-spin-button { appearance: none; }
 
   /* Kalender: Schraffur = angefragt, dunkler Sockel = teilweise vergeben */
   .angefragt { background: repeating-linear-gradient(135deg, #f8d3b3 0 5px, #fdeee0 5px 10px); }
-  .teils { background: linear-gradient(to top, var(--color-ink) 0 34%, var(--color-cream) 34%); }
+  .teils { background: linear-gradient(to top, var(--color-ink) 0 34%, var(--color-hell) 34%); }
   .teils.angefragt { background: linear-gradient(to top, var(--color-ink) 0 34%, transparent 34%), repeating-linear-gradient(135deg, #f8d3b3 0 5px, #fdeee0 5px 10px); }
   .tag-muster { display: inline-block; width: 22px; height: 22px; border-radius: 7px; }
   .kal-tag {
@@ -203,7 +161,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
   .kal-tag:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
   .kal-tag:disabled { cursor: default; color: var(--color-line-strong); font-weight: 400; }
   .kal-tag.teils { align-items: flex-start; padding-top: 14%; line-height: 1; }
-  .kal-tag.voll, .kal-tag.voll:disabled { background: var(--color-ink); color: #a9a293; text-decoration: line-through; }
+  .kal-tag.voll, .kal-tag.voll:disabled { background: var(--color-ink); color: #aaaaaa; text-decoration: line-through; }
   .kal-tag.im-zeitraum { box-shadow: inset 0 0 0 2.5px var(--color-accent); }
   .kal-tag.rand { background: var(--color-accent); color: var(--color-card); box-shadow: none; align-items: center; padding: 0; }
   @media (forced-colors: active) { .kal-tag.rand, .kal-tag.im-zeitraum { outline: 2px solid Highlight; } }

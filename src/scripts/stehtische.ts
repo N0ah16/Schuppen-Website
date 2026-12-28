@@ -23,6 +23,7 @@ const heute = `${jetzt.getFullYear()}-${zwei(jetzt.getMonth() + 1)}-${zwei(jetzt
 const datum = (iso: string, art: Intl.DateTimeFormatOptions) => new Date(`${iso}T12:00:00`).toLocaleDateString('de-DE', art);
 const lang = (iso: string) => datum(iso, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 const kurz = (iso: string) => datum(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
+const euro = (n: number) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const stueck = (n: number) => `${n} ${n === 1 ? 'Tisch' : 'Tische'}`;
 
 /** Monate seit dem Jahr 0, damit sich über Jahresgrenzen rechnen lässt. */
@@ -113,13 +114,22 @@ function zeichneAuswahl() {
   });
 
   const tage = vollstaendig ? anzahlTage(von, bis) : 0;
-  const summe = `${anzahl * PREISE.tisch + mitHusse * PREISE.husse} €`;
+  const summe = euro(anzahl * PREISE.tisch + mitHusse * PREISE.husse);
   const laenger = tage > MIETTAGE;
-  finde('[data-rechnung]').textContent = laenger
-    ? `Mehr als ${MIETTAGE} Tage: Den Preis nennen wir euch mit der Antwort.`
-    : `${anzahl} × ${PREISE.tisch} €${mitHusse ? ` + ${mitHusse} × ${PREISE.husse} €` : ''}`;
+  for (const [art, menge, preis] of [['tisch', anzahl, PREISE.tisch], ['husse', mitHusse, PREISE.husse]] as const) {
+    const zeile = finde(`[data-zeile="${art}"]`);
+    zeile.hidden = menge === 0;
+    zeile.querySelector('[data-menge]')!.textContent = String(menge);
+    zeile.querySelector('[data-einzel]')!.textContent = laenger ? '–' : euro(preis);
+    zeile.querySelector('[data-betrag]')!.textContent = laenger ? '–' : euro(menge * preis);
+  }
+  finde('[data-beleg-zeitraum]').textContent = tage ? `${kurz(von)} bis ${kurz(bis)}` : `bis zu ${MIETTAGE} Tage`;
+  finde('[data-mwst]').hidden = laenger;
+  finde('[data-beleg-hinweis]').textContent = laenger
+    ? `Für mehr als ${MIETTAGE} Tage nennen wir euch den Preis mit unserer Antwort.`
+    : 'Unverbindliche Übersicht, keine Rechnung.';
   finde('[data-summe]').textContent = laenger ? 'auf Anfrage' : summe;
-  feld('richtpreis').value = laenger ? 'auf Anfrage (längerer Zeitraum)' : summe;
+  feld('richtpreis').value = laenger ? 'auf Anfrage (längerer Zeitraum)' : `${summe} inkl. MwSt.`;
 
   finde('[data-hinweis]').textContent = !von ? 'Tippt auf den Tag der Abholung.' : !bis ? 'Und wann bringt ihr sie zurück?' : 'Euer Zeitraum ist markiert.';
 

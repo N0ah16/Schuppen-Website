@@ -3,9 +3,9 @@
 // Datei nach src/assets/bilder/ legen und als `foto` übergeben.
 import type { ImageMetadata } from 'astro';
 import Bild from './Bild.astro';
-interface Props { titel: string; motiv: 'haus' | 'tisch' | 'holz'; ton: 'dunkel' | 'orange' | 'creme'; foto?: ImageMetadata; class?: string; sizes?: string }
+interface Props { titel: string; motiv: 'haus' | 'tisch' | 'holz'; ton: 'dunkel' | 'orange' | 'hell'; foto?: ImageMetadata; class?: string; sizes?: string }
 const { titel, motiv, ton, foto, class: klasse = '', sizes } = Astro.props;
-const toene = { dunkel: 'bg-ink text-accent-light', orange: 'bg-accent-light text-ink', creme: 'bg-cream text-accent' };
+const toene = { dunkel: 'bg-ink text-accent-light', orange: 'bg-accent-light text-ink', hell: 'bg-hell text-accent' };
 ---
 {foto ? <Bild label={titel} src={foto} sizes={sizes} class={klasse} /> : (
   <div role="img" aria-label={`${titel}, Foto folgt`} class:list={['relative flex flex-col justify-end overflow-hidden rounded-[28px] p-5 md:p-7', toene[ton], klasse]}>

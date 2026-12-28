@@ -32,7 +32,7 @@ const start = kalenderJahre.includes(naechstes) ? naechstes : kalenderJahre[kale
     <h2 id="termine-titel" class="text-4xl md:text-[52px]">Termine</h2>
     <div role="group" aria-label="Jahr wählen" class="flex rounded-full border-[1.5px] border-ink p-1">
       {kalenderJahre.map((j) => (
-        <button type="button" data-jahr={j} aria-pressed={String(j === start)} class="min-h-11 cursor-pointer rounded-full px-6 font-display text-lg font-extrabold hover:bg-cream aria-pressed:bg-ink aria-pressed:text-paper">{j}</button>
+        <button type="button" data-jahr={j} aria-pressed={String(j === start)} class="min-h-11 cursor-pointer rounded-full px-6 font-display text-lg font-extrabold hover:bg-hell aria-pressed:bg-ink aria-pressed:text-paper">{j}</button>
       ))}
     </div>
   </div>
