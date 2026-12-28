@@ -99,6 +99,12 @@
     @apply rounded-3xl border border-line bg-card;
   }
 
+  /* Stehtischverleih: Schwarz statt Orange, auch bei Links und Fokusrahmen */
+  .in-schwarz {
+    --color-accent: var(--color-ink);
+    --color-accent-dark: #3a3a3a;
+  }
+
   [hidden] { display: none !important; }
 
   .field {

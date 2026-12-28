@@ -13,13 +13,14 @@ const fotos = [
 const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
 ---
 <Layout title="Stehtischverleih" description={`Stehtische mieten in Alleshausen: ${BESTAND} Stehtische mit weißer Husse zum Abholen, ab ${PREISE.tisch} € pro Tisch. Verfügbarkeit im Kalender ansehen und unverbindlich anfragen.`}>
+  <div class="in-schwarz">
   <section class="shell-breit pt-5">
     <div class="grid items-center gap-x-14 gap-y-8 rounded-[28px] bg-hell p-6 md:rounded-[40px] md:p-10 lg:grid-cols-[1fr_1.1fr] lg:p-14">
       <div class="flex flex-col items-start gap-6">
         <h1 class="text-[clamp(38px,5vw,72px)] leading-[1]">{BESTAND} Stehtische für&nbsp;euer Fest</h1>
         <p class="lead max-w-[560px]">Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Leiht euch unsere Stehtische aus. Abholung in Alleshausen.</p>
         <div class="flex flex-wrap gap-3">
-          <a href="#anfrage" class="btn btn-accent">Verfügbarkeit prüfen</a>
+          <a href="#anfrage" class="btn btn-dark">Verfügbarkeit prüfen</a>
           <a href="#preise" class="btn btn-outline">Preise ansehen</a>
         </div>
       </div>
@@ -40,9 +41,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
       ].map((p) => (
         <div class:list={['flex flex-col gap-3 rounded-[28px] p-6 md:p-8', p.dunkel ? 'bg-ink text-paper' : 'border border-line bg-card']}>
           <dt class="flex items-center justify-between gap-4 font-display text-2xl font-extrabold md:text-[28px]">{p.name}
-            <span class:list={['w-12 flex-none', p.dunkel ? 'text-paper' : 'text-accent']}>
-              <svg aria-hidden="true" viewBox="0 0 40 52" class="h-auto w-full">{p.husse ? <path d="M4 10c6 12 9 22 6 37 7-2 13-2 20 0-3-15 0-25 6-37z" fill="currentColor" opacity=".8" /> : <path d="M20 10v36M9 48l11-7 11 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />}<ellipse cx="20" cy="8" rx="18" ry="5.5" fill="currentColor" /></svg>
-            </span>
+            <MiniTisch an husse={p.husse} class="w-12 flex-none" />
           </dt>
           <dd class="font-display text-[72px] leading-none font-extrabold tracking-[-.04em] md:text-[88px]">{p.plus && '+ '}{p.preis} €</dd>
           <dd class:list={['text-[17px] leading-relaxed', p.dunkel ? 'text-night-muted' : 'text-muted']}>{p.text}</dd>
@@ -68,7 +67,8 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
           <li class="flex items-center gap-2"><span class="tag-muster border border-line bg-paper"></span>frei</li>
           <li class="flex items-center gap-2"><span class="tag-muster angefragt"></span>angefragt, noch offen</li>
           <li class="flex items-center gap-2"><span class="tag-muster teils"></span>teilweise vergeben</li>
-          <li class="flex items-center gap-2"><span class="tag-muster bg-ink"></span>alle vergeben</li>
+          <li class="flex items-center gap-2"><span class="tag-muster bg-line-strong"></span>alle vergeben</li>
+          <li class="flex items-center gap-2"><span class="tag-muster bg-ink"></span>eure Auswahl</li>
         </ul>
         <p data-lage role="status" class="mt-5 rounded-2xl bg-hell px-5 py-4 leading-relaxed empty:hidden"></p>
       </div>
@@ -130,8 +130,8 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
           <label class={feld}><span>Telefon <span class="font-normal text-muted">(freiwillig, für schnelle Rückfragen)</span></span><input class="field" type="tel" name="telefon" autocomplete="tel" /></label>
           <label class={feld}><span>Nachricht <span class="font-normal text-muted">(freiwillig)</span></span><textarea class="field py-3" name="nachricht" rows="3"></textarea></label>
           <p class="text-sm leading-normal text-muted">Im Kalender erscheinen nur Zeitraum und Anzahl der Tische, nie euer Name. Mehr dazu in der <a class="link" href="/datenschutz#stehtische">Datenschutzerklärung</a>.</p>
-          <p data-fehler role="alert" class="font-semibold text-accent empty:hidden"></p>
-          <button type="submit" class="btn btn-accent cursor-pointer self-start px-7 text-lg disabled:opacity-60">Anfrage senden</button>
+          <p data-fehler role="alert" class="font-semibold empty:hidden"></p>
+          <button type="submit" class="btn btn-dark cursor-pointer self-start px-7 text-lg disabled:opacity-60">Anfrage senden</button>
         </form>
         <div data-danke hidden class="flex flex-col items-start gap-4">
           <h3 tabindex="-1" class="text-[clamp(32px,4vw,48px)] leading-none outline-none">Danke, eure Anfrage ist da!</h3>
@@ -142,6 +142,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
       </div>
     </div>
   </section>
+  </div>
 </Layout>
 
 <style is:global>
@@ -149,10 +150,10 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
   [data-zaehler] input { appearance: textfield; }
   [data-zaehler] input::-webkit-inner-spin-button { appearance: none; }
 
-  /* Kalender: Schraffur = angefragt, dunkler Sockel = teilweise vergeben */
-  .angefragt { background: repeating-linear-gradient(135deg, #f8d3b3 0 5px, #fdeee0 5px 10px); }
-  .teils { background: linear-gradient(to top, var(--color-ink) 0 34%, var(--color-hell) 34%); }
-  .teils.angefragt { background: linear-gradient(to top, var(--color-ink) 0 34%, transparent 34%), repeating-linear-gradient(135deg, #f8d3b3 0 5px, #fdeee0 5px 10px); }
+  /* Kalender: Schraffur = angefragt, grauer Sockel = teilweise vergeben, grau = voll, schwarz = eigene Auswahl */
+  .angefragt { background: repeating-linear-gradient(135deg, #cfcfcf 0 3px, #f4f4f4 3px 9px); }
+  .teils { background: linear-gradient(to top, var(--color-line-strong) 0 34%, var(--color-hell) 34%); }
+  .teils.angefragt { background: linear-gradient(to top, var(--color-line-strong) 0 34%, transparent 34%), repeating-linear-gradient(135deg, #cfcfcf 0 3px, #f4f4f4 3px 9px); }
   .tag-muster { display: inline-block; width: 22px; height: 22px; border-radius: 7px; }
   .kal-tag {
     position: relative; display: flex; aspect-ratio: 1; width: 100%; align-items: center; justify-content: center;
@@ -161,9 +162,9 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
   .kal-tag:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
   .kal-tag:disabled { cursor: default; color: var(--color-line-strong); font-weight: 400; }
   .kal-tag.teils { align-items: flex-start; padding-top: 14%; line-height: 1; }
-  .kal-tag.voll, .kal-tag.voll:disabled { background: var(--color-ink); color: #aaaaaa; text-decoration: line-through; }
-  .kal-tag.im-zeitraum { box-shadow: inset 0 0 0 2.5px var(--color-accent); }
-  .kal-tag.rand { background: var(--color-accent); color: var(--color-card); box-shadow: none; align-items: center; padding: 0; }
+  .kal-tag.voll, .kal-tag.voll:disabled { background: var(--color-line-strong); color: var(--color-ink); text-decoration: line-through; }
+  .kal-tag.im-zeitraum { box-shadow: inset 0 0 0 2.5px var(--color-ink); }
+  .kal-tag.rand { background: var(--color-ink); color: var(--color-card); box-shadow: none; align-items: center; padding: 0; }
   @media (forced-colors: active) { .kal-tag.rand, .kal-tag.im-zeitraum { outline: 2px solid Highlight; } }
 </style>
 
