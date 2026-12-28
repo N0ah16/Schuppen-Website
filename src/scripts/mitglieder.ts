@@ -3,12 +3,14 @@
 type Inhalt = {
   dokumente: { gruppe: string; dateien: { id: string; titel: string; stand: string }[] }[];
   kalender: Kalenderjahr[];
+  /** Geheime Adresse der Kalender zum Abonnieren, ohne Kategorie am Ende */
+  kalenderLink: string;
   aufraeumgruppen: { name: string; mitglieder: string[] }[];
   wirtsteams: string[][];
   organisation: { bereiche: { titel: string; leitung: [string, string][]; aufgaben: [string, string[]][] }[]; veranstaltungen: [string, string[]][] };
   mails: { gruppe: string; adressen: { mail: string; an: string }[] }[];
 };
-type Kalenderjahr = { jahr: number; ferien: [string, string][]; tage: [string, Art, string][] };
+type Kalenderjahr = { jahr: number; ferien: [string, string][]; tage: [string, Art, string, vorlaeufig?: boolean][] };
 type Art = 'v' | 'a' | 'g' | 'f' | 's';
 
 type Kind = Node | string | false | undefined;
@@ -59,7 +61,39 @@ const ARTEN: Record<Art, { name: string; farbe: string }> = {
   s: { name: 'Sonstiges', farbe: 'bg-[#dcc48c] text-ink' },
 };
 
-function kalender(jahre: Kalenderjahr[]) {
+const PROGRAMME = [
+  { name: 'Google Kalender', hinweis: 'Öffnet das am besten am Computer, in der Google-App auf dem Handy lassen sich keine Kalender abonnieren. Google übernimmt keine Farben: Fügt die Kategorien einzeln hinzu, dann könnt ihr jeder links in der Liste über die drei Punkte ihre Farbe geben. Neue und geänderte Termine kommen später von selbst dazu.' },
+  { name: 'iPhone und Mac', hinweis: 'Es öffnet sich die Kalender-App, dort bestätigt ihr das Abo. Neue und geänderte Termine kommen später von selbst dazu.' },
+  { name: 'Datei', hinweis: 'Zum einmaligen Importieren, zum Beispiel in Outlook. Spätere Änderungen kommen nicht nach, deshalb fehlen vorläufige Termine.' },
+];
+
+/** Buttons, mit denen Mitglieder alle Termine oder einzelne Kategorien in ihren Kalender holen. */
+function uebernehmen(link: string) {
+  const ziele = [['alle', 'Alle Termine', ''], ['veranstaltungen', 'Veranstaltungen', ARTEN.v.farbe], ['aufbau', 'Auf- und Abbau', ARTEN.a.farbe], ['geburtstage', 'Geburtstage', ARTEN.g.farbe], ['feiertage', 'Feiertage', ARTEN.f.farbe], ['sonstiges', 'Sonstiges', ARTEN.s.farbe], ['ferien', 'Schulferien', 'bg-line-strong']];
+  const links = ziele.map(([, name, farbe]) => el('a', `btn ${farbe ? 'btn-outline' : 'btn-dark'} px-5`, [farbe && el('span', `h-3.5 w-3.5 flex-none rounded-full ${farbe}`), name]));
+  const hinweis = el('p', 'max-w-[820px] leading-relaxed text-muted', [], { role: 'status' });
+  const wahl = PROGRAMME.map((p) => el('button', 'min-h-11 cursor-pointer rounded-full border-[1.5px] border-line-strong px-4 font-semibold hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper', [p.name], { type: 'button' }));
+  const zeige = (i: number) => {
+    wahl.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    hinweis.textContent = PROGRAMME[i].hinweis;
+    links.forEach((a, j) => {
+      const adresse = `${location.host}${link}/${ziele[j][0]}.ics`;
+      a.href = [`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(`webcal://${adresse}`)}`, `webcal://${adresse}`, `${link}/${ziele[j][0]}.ics?datei`][i];
+      if (i === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.removeAttribute('target');
+    });
+  };
+  wahl.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
+  zeige(/iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 1 : 0);
+  return el('div', `${karte} scroll-mt-24 flex flex-col gap-5`, [
+    el('h3', h3, ['In den eigenen Kalender übernehmen']),
+    el('div', 'flex flex-wrap gap-2', wahl, { role: 'group', 'aria-label': 'Kalenderprogramm wählen' }),
+    hinweis,
+    el('div', 'flex flex-wrap gap-2.5', links),
+    el('p', 'max-w-[820px] text-sm leading-relaxed text-muted', ['„Alle Termine“ ist ein gemeinsamer Kalender ohne Schulferien. Damit man die Kategorien erkennt, steht vor jedem Termin ein farbiger Punkt und vor Geburtstagen eine Torte. Die Links sind nur für Mitglieder, bitte gebt sie nicht weiter.']),
+  ], { id: 'uebernehmen' });
+}
+
+function kalender(jahre: Kalenderjahr[], link: string) {
   const legende = el('ul', 'flex flex-wrap gap-x-5 gap-y-2 text-[15px]', [
     ...Object.values(ARTEN).map((a) => el('li', 'flex items-center gap-2', [el('span', `h-4 w-4 rounded-full ${a.farbe}`), a.name])),
     el('li', 'flex items-center gap-2', [el('span', 'h-4 w-4 rounded-sm bg-line'), 'Schulferien']),
@@ -71,8 +105,15 @@ function kalender(jahre: Kalenderjahr[]) {
     knoepfe.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
   };
   knoepfe.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
-  zeige(jahre.length - 1);
-  return [el('div', 'flex self-start rounded-full border-[1.5px] border-ink p-1', knoepfe, { role: 'group', 'aria-label': 'Jahr wählen' }), legende, ...blaetter];
+  // Offen ist das Jahr des nächsten Festes, nach der Open Stage also schon das neue.
+  const heute = new Date();
+  const jetzt = `${heute.getFullYear()}-${zwei(heute.getMonth() + 1)}-${zwei(heute.getDate())}`;
+  const naechstes = jahre.findIndex((k) => k.tage.some(([t, art]) => art === 'v' && `${k.jahr}-${t}` >= jetzt));
+  zeige(naechstes < 0 ? jahre.length - 1 : naechstes);
+  return [el('div', 'flex flex-wrap items-center justify-between gap-4', [
+    el('div', 'flex rounded-full border-[1.5px] border-ink p-1', knoepfe, { role: 'group', 'aria-label': 'Jahr wählen' }),
+    el('a', 'btn btn-dark', ['In den eigenen Kalender übernehmen'], { href: '#uebernehmen' }),
+  ]), legende, ...blaetter, uebernehmen(link)];
 }
 
 function monatsblaetter(k: Kalenderjahr) {
@@ -82,7 +123,9 @@ function monatsblaetter(k: Kalenderjahr) {
     const anzahl = new Date(k.jahr, m + 1, 0).getDate();
     const felder = Array.from({ length: anzahl }, (_, i) => {
       const md = `${zwei(m + 1)}-${zwei(i + 1)}`;
-      const art = eintraege.find(([t]) => t === md)?.[1];
+      // Feste und Aufbau gehen bei mehreren Einträgen am selben Tag vor.
+      const arten = eintraege.filter(([t]) => t === md).map(([, a]) => a);
+      const art = (Object.keys(ARTEN) as Art[]).find((a) => arten.includes(a));
       const ferien = k.ferien.some(([von, bis]) => von <= md && md <= bis);
       const feld = el('span', `flex h-7 items-center justify-center ${ferien ? 'bg-line/70' : ''}`, [
         el('span', `flex h-7 w-7 items-center justify-center rounded-full ${art ? `font-bold ${ARTEN[art].farbe}` : ''}`, [String(i + 1)]),
@@ -93,12 +136,12 @@ function monatsblaetter(k: Kalenderjahr) {
     return el('li', `${karte} flex flex-col gap-4`, [
       el('h3', h3, [name]),
       el('div', 'grid grid-cols-7 gap-y-1 text-center text-xs text-muted', [...WOCHE.map((t) => el('span', 'pb-1 font-bold', [t])), ...felder], { 'aria-hidden': 'true' }),
-      el('ul', 'flex flex-col gap-1.5 border-t border-line pt-4 text-[15px] leading-snug', eintraege.map(([t, art, titel]) => {
+      el('ul', 'flex flex-col gap-1.5 border-t border-line pt-4 text-[15px] leading-snug', eintraege.map(([t, art, titel, vorlaeufig]) => {
         const tag = Number(t.slice(3));
         return el('li', 'flex items-baseline gap-2.5', [
           el('span', `h-2.5 w-2.5 flex-none rounded-full ${ARTEN[art].farbe}`),
           el('span', 'w-[52px] flex-none text-muted', [`${TAGE[new Date(k.jahr, m, tag).getDay()]} ${tag}.`]),
-          el('span', art === 'v' || art === 'a' ? 'min-w-0 font-bold' : 'min-w-0', [titel, el('span', 'sr-only', [` (${ARTEN[art].name})`])]),
+          el('span', art === 'v' || art === 'a' ? 'min-w-0 font-bold' : 'min-w-0', [titel, vorlaeufig && el('span', 'font-normal text-muted', [' (vorläufig)']), el('span', 'sr-only', [` (${ARTEN[art].name})`])]),
         ]);
       })),
     ]);
@@ -181,7 +224,7 @@ function mails(gruppen: Inhalt['mails']) {
 export function baue(d: Inhalt) {
   const teile = [
     abschnitt('dokumente', 'Dokumente', dokumente(d.dokumente)),
-    abschnitt('jahreskalender', 'Jahreskalender', kalender(d.kalender), 'Bitte nicht an Dritte weitergeben. Änderungen sind kurzfristig möglich.'),
+    abschnitt('jahreskalender', 'Jahreskalender', kalender(d.kalender, d.kalenderLink), 'Bitte nicht an Dritte weitergeben. Änderungen sind kurzfristig möglich.'),
     abschnitt('wirtsteams', 'Wirtsteams', wirtsteams(d.wirtsteams)),
     abschnitt('aufraeumgruppen', 'Aufräumgruppen', aufraeumgruppen(d.aufraeumgruppen)),
     abschnitt('organisation', 'Organisationsstruktur', organisation(d.organisation)),

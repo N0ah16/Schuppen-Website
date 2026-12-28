@@ -60,6 +60,9 @@ liefert die Inhalte erst danach aus. Aufgebaut werden sie in
   `npm run mitglieder -- <Ordner>` ausführen und `intern/mitglieder.mjs`
   committen. Auch das Passwort steht in `inhalt.mjs`; wird es geändert, müssen
   sich alle neu anmelden.
+- **Kalender zum Abonnieren:** `netlify/lib/mitglieder-kalender.mjs` baut sie aus
+  dem Jahreskalender. Die Links enthalten eine geheime Kennung, die sich mit dem
+  Passwort ändert; danach müssen alle ihre Kalender neu abonnieren.
 - **Nie** Klartext, Passwort oder Schlüssel committen.
 
 ## Stehtischverleih
