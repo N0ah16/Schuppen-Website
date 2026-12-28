@@ -2,12 +2,13 @@
 // /api/mitglieder; hier und im übrigen Repo stehen keine internen Daten.
 type Inhalt = {
   dokumente: { gruppe: string; dateien: { id: string; titel: string; stand: string }[] }[];
-  kalender: { jahr: number; ferien: [string, string][]; tage: [string, Art, string][] };
+  kalender: Kalenderjahr[];
   aufraeumgruppen: { name: string; mitglieder: string[] }[];
   wirtsteams: string[][];
   organisation: { bereiche: { titel: string; leitung: [string, string][]; aufgaben: [string, string[]][] }[]; veranstaltungen: [string, string[]][] };
   mails: { gruppe: string; adressen: { mail: string; an: string }[] }[];
 };
+type Kalenderjahr = { jahr: number; ferien: [string, string][]; tage: [string, Art, string][] };
 type Art = 'v' | 'a' | 'g' | 'f' | 's';
 
 type Kind = Node | string | false | undefined;
@@ -58,12 +59,24 @@ const ARTEN: Record<Art, { name: string; farbe: string }> = {
   s: { name: 'Sonstiges', farbe: 'bg-[#dcc48c] text-ink' },
 };
 
-function kalender(k: Inhalt['kalender']) {
+function kalender(jahre: Kalenderjahr[]) {
   const legende = el('ul', 'flex flex-wrap gap-x-5 gap-y-2 text-[15px]', [
     ...Object.values(ARTEN).map((a) => el('li', 'flex items-center gap-2', [el('span', `h-4 w-4 rounded-full ${a.farbe}`), a.name])),
     el('li', 'flex items-center gap-2', [el('span', 'h-4 w-4 rounded-sm bg-line'), 'Schulferien']),
   ]);
-  const monate = el('ol', 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4', MONATE.map((name, m) => {
+  const blaetter = jahre.map(monatsblaetter);
+  const knoepfe = jahre.map((k) => el('button', 'min-h-11 cursor-pointer rounded-full px-6 font-display text-lg font-extrabold hover:bg-hell aria-pressed:bg-ink aria-pressed:text-paper', [String(k.jahr)], { type: 'button' }));
+  const zeige = (i: number) => {
+    blaetter.forEach((b, j) => { b.hidden = j !== i; });
+    knoepfe.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  };
+  knoepfe.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
+  zeige(jahre.length - 1);
+  return [el('div', 'flex self-start rounded-full border-[1.5px] border-ink p-1', knoepfe, { role: 'group', 'aria-label': 'Jahr wählen' }), legende, ...blaetter];
+}
+
+function monatsblaetter(k: Kalenderjahr) {
+  return el('ol', 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4', MONATE.map((name, m) => {
     const eintraege = k.tage.filter(([t]) => Number(t.slice(0, 2)) === m + 1);
     const leer = (new Date(k.jahr, m, 1).getDay() + 6) % 7;
     const anzahl = new Date(k.jahr, m + 1, 0).getDate();
@@ -89,8 +102,7 @@ function kalender(k: Inhalt['kalender']) {
         ]);
       })),
     ]);
-  }));
-  return [legende, monate];
+  }), { 'aria-label': `Jahreskalender ${k.jahr}` });
 }
 
 const wirtsteams = (teams: string[][]) => [
@@ -169,7 +181,7 @@ function mails(gruppen: Inhalt['mails']) {
 export function baue(d: Inhalt) {
   const teile = [
     abschnitt('dokumente', 'Dokumente', dokumente(d.dokumente)),
-    abschnitt('jahreskalender', `Jahreskalender ${d.kalender.jahr}`, kalender(d.kalender), 'Bitte nicht an Dritte weitergeben. Änderungen sind kurzfristig möglich.'),
+    abschnitt('jahreskalender', 'Jahreskalender', kalender(d.kalender), 'Bitte nicht an Dritte weitergeben. Änderungen sind kurzfristig möglich.'),
     abschnitt('wirtsteams', 'Wirtsteams', wirtsteams(d.wirtsteams)),
     abschnitt('aufraeumgruppen', 'Aufräumgruppen', aufraeumgruppen(d.aufraeumgruppen)),
     abschnitt('organisation', 'Organisationsstruktur', organisation(d.organisation)),
