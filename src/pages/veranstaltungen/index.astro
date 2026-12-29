@@ -6,14 +6,13 @@ import Bild from '../../components/Bild.astro';
 import Icon from '../../components/Icon.astro';
 import kingRalf from '../../assets/bilder/jubilaeum/king-ralf.jpg';
 import lasershow from '../../assets/bilder/jubilaeum/lasershow.jpg';
-import { ausgaben } from '../../data/kalender';
-import { formatiere } from '../../data/termine';
+import { ausgaben, wechseltage } from '../../data/kalender';
 import { einordnen } from '../../data/reihenfolge';
 import { veranstaltungen } from '../../data/veranstaltungen';
 
 const heute = new Date().toISOString().slice(0, 10);
 const zeilen = veranstaltungen
-  .map((ev) => ({ ev, ...einordnen(ausgaben(ev.termine).map((a) => ({ beginn: a[0].datum, ende: formatiere(a[a.length - 1]).ende })), heute) }))
+  .map((ev) => ({ ev, ...einordnen(ausgaben(ev.termine), heute) }))
   .sort((a, b) => a.wert.localeCompare(b.wert));
 ---
 <Layout title="Veranstaltungen" description="Alle Feste des Amitié-Clubs Alleshausen: Ringpaschen, Maibaumstellen, Feierabendhockete, Cocktailparty, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und Irish Party.">
@@ -22,7 +21,7 @@ const zeilen = veranstaltungen
       <h1 class="text-[clamp(32px,10vw,60px)] leading-none">Veranstaltungen</h1>
       <p class="lead max-w-[640px]">Unser Jahr auf einen Blick, Monat für Monat.</p>
     </div>
-    <a href="/termine.ics" download class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
+    <a href="/termine.ics" download data-alle={wechseltage().join(' ')} class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
   </section>
 
   <ol aria-label="Veranstaltungen nach Monaten" data-zeilen class="uebersicht shell-breit mt-8 md:mt-10">
@@ -59,9 +58,13 @@ const zeilen = veranstaltungen
   // Ist seit dem letzten Bauen der Seite ein Termin vorbei, rücken die Zeilen nach.
   const j = new Date();
   const heute = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
+  const alle = document.querySelector<HTMLElement>('[data-alle]')!;
+  const stand = alle.dataset.alle!.split(' ').find((tag) => tag >= heute);
+  if (stand) alle.setAttribute('href', `/kalender/alle-${stand}.ics`);
+
   const liste = document.querySelector<HTMLElement>('[data-zeilen]')!;
   const zeilen = [...liste.querySelectorAll<HTMLElement>('.zeile')]
-    .map((el) => ({ el, ...einordnen([...el.querySelectorAll<HTMLElement>('[data-ausgabe]')].map((a) => ({ beginn: a.dataset.beginn!, ende: a.dataset.ausgabe! })), heute) }))
+    .map((el) => ({ el, ...einordnen([...el.querySelectorAll<HTMLElement>('[data-ausgabe]')].map((a) => ({ beginn: a.dataset.beginn!, ende: a.dataset.ausgabe!, ungewiss: 'ungewiss' in a.dataset })), heute) }))
     .sort((a, b) => a.wert.localeCompare(b.wert));
   zeilen.forEach(({ el, monat, jahr }, i) => {
     el.querySelector('[data-name]')!.textContent = monat;

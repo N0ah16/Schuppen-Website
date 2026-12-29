@@ -19,6 +19,7 @@ const info = ev.info!;
     <div class="flex min-w-0 flex-col gap-5">
       <h1 class="text-[clamp(28px,9vw,72px)] leading-none md:text-[clamp(32px,4.6vw,68px)]">{ev.titel}</h1>
       {info.absaetze.map((a) => <p class="lead">{a}</p>)}
+      {info.hinweis && <p class="lead" data-hinweis-bis={info.hinweis.bis}>{info.hinweis.text}</p>}
       <TerminUndKalender ev={ev} />
       {info.programm && ev.ungewiss && <h2 class="mt-2 text-2xl">So läuft es normalerweise ab</h2>}
       {info.programm && (
@@ -45,3 +46,10 @@ const info = ev.info!;
     </section>
   )}
 </Layout>
+
+<script>
+  // Hinweise, die nur bis zu einem bestimmten Tag gelten
+  const j = new Date();
+  const heute = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('[data-hinweis-bis]').forEach((el) => { el.hidden = el.dataset.hinweisBis! < heute; });
+</script>

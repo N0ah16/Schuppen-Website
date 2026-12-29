@@ -16,7 +16,7 @@ const { ev, monat, jahr, neu } = Astro.props;
     </div>
     <div class="flex min-w-0 flex-col gap-1.5">
       <h3 class="text-[clamp(18px,5.6vw,22px)] leading-tight break-words hyphens-auto md:text-[26px]"><a href={`/veranstaltungen/${ev.slug}`} class="text-ink no-underline hover:underline after:absolute after:inset-0 after:rounded-3xl">{ev.titel}</a></h3>
-      <p class="leading-snug text-muted max-md:text-[15px]">{ev.text}</p>
+      <p class="leading-snug text-muted max-md:text-[15px]">{ev.wann && `${ev.wann} `}{ev.text}</p>
     </div>
     {/* Klicks gehen auf den Link der ganzen Zeile, nur die Knöpfe liegen darüber. */}
     <div class="knoepfe col-span-2 md:col-span-1"><TerminUndKalender ev={ev} mitInfos /></div>

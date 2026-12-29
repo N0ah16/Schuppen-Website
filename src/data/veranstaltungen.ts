@@ -22,6 +22,8 @@ export type Veranstaltung = {
   ohneTermin: string;
   /** Es steht noch nicht fest, ob die Veranstaltung stattfindet. */
   ungewiss?: boolean;
+  /** Einleitungssatz: Wann ist das Fest immer? Steht in der Übersicht vor `text`. */
+  wann?: string;
   text: string;
   bilder: { foto?: ImageMetadata; text: string }[];
   /** In der Übersicht farbig hervorheben (Jubiläum) */
@@ -29,7 +31,7 @@ export type Veranstaltung = {
   /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
   grund?: string;
   /** Inhalt der einfachen Infoseite. Fehlt er, gibt es eine eigene Seite in src/pages/veranstaltungen/. */
-  info?: { absaetze: string[]; programm?: { wann: string; was: string }[]; fotos?: { titel: string; bilder: Foto[] } };
+  info?: { absaetze: string[]; /** Zusatz, der nach dem Tag `bis` verschwindet */ hinweis?: { bis: string; text: string }; programm?: { wann: string; was: string }[]; fotos?: { titel: string; bilder: Foto[] } };
 };
 
 export const veranstaltungen: Veranstaltung[] = [
@@ -38,10 +40,11 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'ringpaschen',
     termine: ['Ringpaschen'],
     ohneTermin: 'Februar / März, Datum folgt',
+    wann: 'Immer am Sonntag nach Aschermittwoch.',
     text: 'Würfeln, Daumen drücken und mit etwas Glück einen Funkenring gewinnen.',
     bilder: [{ foto: ringpaschen, text: 'Geflochtene Funkenringe mit Hagelzucker' }],
     info: { absaetze: [
-        'Das Ringpaschen ist bei uns ein echter Klassiker: Gemeinsam sitzen wir am Tisch und lassen die Würfel rollen. Wer die höchste Zahl wirft, gewinnt einen Funkenring.',
+        'Immer am Sonntag nach Aschermittwoch ist Ringpaschen, bei uns ein echter Klassiker: Gemeinsam sitzen wir am Tisch und lassen die Würfel rollen. Wer die höchste Zahl wirft, gewinnt einen Funkenring.',
         'Für die nötige Stärkung sorgt unser Weißwurst- und Saitenfrühstück.',
         'Du möchtest dein Glück lieber nicht herausfordern? Kein Problem: Die Funkenringe kannst du auch einfach so kaufen und mit nach Hause nehmen.',
       ] },
@@ -51,6 +54,7 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'maibaumstellen',
     termine: ['Maibaumstellen'],
     ohneTermin: '30. April',
+    wann: 'Jedes Jahr am 30. April.',
     text: 'Das Dorf kommt zusammen: mit Dennete aus dem Backhaus und Getränken zugunsten des Kindergartens.',
     bilder: [{ foto: maibaum, text: 'Einladung zum Maibaumstellen 2026: 30. April, 18 Uhr, Dorfplatz Alleshausen, traditionelle Dennete aus dem Backhaus' }],
     grund: '#b9bcad',
@@ -71,6 +75,7 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'festwochenende-2027',
     termine: ['Jubiläums-Festwochenende'],
     ohneTermin: 'Juli 2027',
+    wann: 'Alle fünf Jahre feiern wir groß.',
     text: 'Drei Tage Festzelt mit King Ralf, Seebeben und Hockete auf dem Festplatz Alleshausen.',
     bilder: [{ foto: jubilaeum, text: 'Vorläufiger Flyer zum Festwochenende vom 2. bis 4. Juli 2027' }],
     hervorgehoben: true,
@@ -81,6 +86,7 @@ export const veranstaltungen: Veranstaltung[] = [
     termine: ['Cocktailparty', 'Dorfhockete'],
     ohneTermin: '2027 noch ungewiss',
     ungewiss: true,
+    wann: 'Normalerweise am Wochenende um den 1. August, in Jubiläumsjahren meist nicht.',
     text: 'Zwei Tage hintereinander im Schuppen: samstags Cocktails, sonntags Frühschoppen, Mittagessen, Kaffee und Kuchen.',
     bilder: [
       { foto: cocktail, text: 'Schriftzug Schuppen Cocktailparty' },
@@ -88,7 +94,8 @@ export const veranstaltungen: Veranstaltung[] = [
     ],
     grund: '#d16123',
     info: {
-      absaetze: ['Ein Wochenende, zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.', '2027 feiern wir unser Jubiläum. Ob es trotzdem eine Cocktailparty und eine Dorfhockete gibt, steht noch nicht fest. Sobald wir mehr wissen, erfahrt ihr es hier und auf Instagram.'],
+      absaetze: ['Normalerweise feiern wir am Wochenende um den 1. August gleich zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.'],
+      hinweis: { bis: '2027-08-01', text: '2027 feiern wir unser Jubiläum. Ob es trotzdem eine Cocktailparty und eine Dorfhockete gibt, steht noch nicht fest. Sobald wir mehr wissen, erfahrt ihr es hier und auf Instagram.' },
       programm: [
         { wann: 'Samstag, ab 20 Uhr', was: 'Cocktailparty' },
         { wann: 'Sonntag, ab 10 Uhr', was: 'Dorfhockete mit Frühschoppen, Mittagessen, Kaffee und Kuchen' },
@@ -101,6 +108,7 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'aeffles-fescht',
     termine: ['Äffles-Fescht'],
     ohneTermin: 'Anfang Oktober, Datum folgt',
+    wann: 'Jedes Jahr am zweiten Freitag im Oktober.',
     text: 'DJs, vier Bars und Affen-Tänzer in der Federseehalle. Ab 16.',
     bilder: [{ foto: aeffles, text: 'Poster Äffles-Fescht am 8. Oktober 2027' }],
     grund: '#04140c',
@@ -110,6 +118,7 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'ausbildungsmesse',
     termine: ['Ausbildungsmesse'],
     ohneTermin: 'Anfang November, Datum folgt',
+    wann: 'Jedes Jahr an einem Freitag in der ersten Novemberhälfte.',
     text: 'Seit 2012: „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen.',
     bilder: [{ foto: messe, text: 'Poster Ausbildungsmesse am 12. November 2027' }],
     grund: '#ffffff',
@@ -119,11 +128,12 @@ export const veranstaltungen: Veranstaltung[] = [
     slug: 'irish-party',
     termine: ['Irish Party mit Open Stage'],
     ohneTermin: '26. Dezember',
+    wann: 'Immer am 2. Weihnachtsfeiertag, dem 26. Dezember.',
     text: 'Irish Party im Schuppen mit Open Stage: Zeig dein Talent auf der Bühne!',
     bilder: [{ foto: irish, text: 'Flyer Irish Party im Schuppen am 26. Dezember, 20 Uhr, mit Open Stage' }],
     grund: '#efe6cf',
     info: {
-      absaetze: ['Am 2. Weihnachtsfeiertag wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'],
+      absaetze: ['Immer am 2. Weihnachtsfeiertag, dem 26. Dezember, wird der Schuppen zum Irish Pub, mit Cider, Guinness, Whiskey und vielem mehr.', 'Dazu gibt es eine Open Stage: Zeig dein Talent auf der Bühne!'],
       fotos: {
         titel: 'Zeig dein Talent!',
         bilder: [

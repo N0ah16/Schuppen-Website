@@ -10,12 +10,10 @@ import poster from '../../assets/bilder/aeffles-fescht-2027.jpg';
 import affe from '../../assets/bilder/aeffles-fescht/affe-auf-der-bar.jpg';
 import halle from '../../assets/bilder/aeffles-fescht/halle.jpg';
 import cocktailbar from '../../assets/bilder/aeffles-fescht/cocktailbar.jpg';
-import { terminFuer, formatiere } from '../../data/termine';
-
-const termin = terminFuer('Äffles-Fescht');
+import NaechstesDatum from '../../components/NaechstesDatum.astro';
 
 const fakten = [
-  { label: 'Nächster Termin', wert: [formatiere(termin).langMitTag, termin.uhrzeit].filter(Boolean).join(', ') },
+  { label: 'Nächster Termin' },
   { label: 'Ort', wert: 'Federseehalle Alleshausen', link: { href: 'https://www.google.com/maps/search/?api=1&query=Federseehalle+Alleshausen', label: 'Auf Google Maps öffnen' } },
   { label: 'Musik', wert: 'DJ LOK' },
   { label: 'Bars', wert: 'Weizenstand, Schnaps-Bar, Cocktail-Bar, Kurze-Bar' },
@@ -44,7 +42,7 @@ const ev = veranstaltungen.find((v) => v.slug === 'aeffles-fescht')!;
       {fakten.map((f) => (
         <div class="card flex flex-col gap-1 p-5 md:p-6">
           <dt class="text-xs font-bold tracking-[0.1em] text-muted uppercase">{f.label}</dt>
-          <dd class="text-xl font-bold">{f.wert}</dd>
+          <dd class="text-xl font-bold">{f.wert ?? <NaechstesDatum titel="Äffles-Fescht" mitUhrzeit />}</dd>
           {f.link && <dd><a href={f.link.href} class="link inline-flex items-center gap-1 text-sm"><Icon name="map" size={14} />{f.link.label}</a></dd>}
         </div>
       ))}

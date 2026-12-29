@@ -21,7 +21,8 @@ npm run preview   # gebaute Seite ansehen
 | Was | Datei |
 |---|---|
 | Vereinsdaten, Adresse, Vorstand, Mail, Social Links | `src/data/site.ts` |
-| Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
+| Feste Termine je Jahr (Startseite, Veranstaltungen, Kalenderdateien) | `src/data/termine.ts` |
+| Regeln für die regelmäßigen Feste | `src/data/regeln.ts` |
 | Veranstaltungsübersicht und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
 | Stehtischverleih: Bestand, Preise, Kaution, Mietdauer | `src/data/stehtische.mjs` |
@@ -31,14 +32,17 @@ npm run preview   # gebaute Seite ansehen
 | Fotos und Flyer | `src/assets/bilder/` (siehe `LIESMICH.md` dort) |
 | Fotostrecken der Infoseiten | `info.fotos` in `src/data/veranstaltungen.ts`, Anzeige über `src/components/Galerie.astro` |
 
-Neuen Termin eintragen: in `src/data/termine.ts` beim Jahr eine Zeile ergänzen.
-Der Block „Nächster Termin“, die Reihenfolge der Monate und der Kalender
-aktualisieren sich im Browser von selbst.
+Die regelmäßigen Feste rücken von selbst weiter: Ist ein Fest vorbei, zeigt die
+Website den Termin im nächsten Jahr. Die Regeln dafür stehen in
+`src/data/regeln.ts` und reichen fünf Jahre über das letzte Bauen der Seite
+hinaus. Berechnete Termine, die sich noch ändern können, heißen
+„Voraussichtlich“. Steht ein Termin fest oder weicht er ab: in
+`src/data/termine.ts` beim Jahr eine Zeile ergänzen, sie ersetzt den berechneten.
 
 ## Seiten
 
 Start, Über uns, Veranstaltungen (mit Äffles-Fescht, Maibaumstellen,
-Ausbildungsmesse, Jubiläum 2027, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
+Ausbildungsmesse, Jubiläum 2027, Festwochenende 2022 inkl. Sponsoren), Kalender,
 Stehtischverleih, Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
 
 Alte Wix-Adressen (`/aeffles-fescht`, `/2025`, `/member-area` …) leiten auf
