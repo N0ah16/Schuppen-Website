@@ -9,13 +9,10 @@ import mitglieder from '../assets/bilder/mitglieder.jpg';
 import { verein } from '../data/site';
 ---
 <Layout>
-  <div class="shell-breit pt-6 md:pt-8">
-    <Logo groesse={400} sizes="(min-width: 768px) 400px, min(68vw, 290px)" alt="Vereinslogo: zwei Hände beim Handschlag" loading="eager" fetchpriority="high" class="mx-auto aspect-square h-auto w-[min(68vw,290px)] md:w-[400px]" />
-  </div>
-
   <Jubilaeum2027 start />
 
-  <section class="shell-breit mt-14 md:mt-20">
+  <section class="shell-breit mt-20 md:mt-28">
+    <Logo groesse={400} sizes="(min-width: 768px) 400px, min(68vw, 290px)" alt="Vereinslogo: zwei Hände beim Handschlag" class="mx-auto mb-10 aspect-square h-auto w-[min(68vw,290px)] md:mb-14 md:w-[400px]" />
     <h1 class="text-center leading-[.8] whitespace-nowrap">
       <span class="block text-[calc((100vw-3rem)/5.45)] tracking-[-0.045em] xl:text-[calc((min(100vw,1440px)-5rem)/5.45)]">Amitié-Club</span>
       <span class="sr-only"> Alleshausen</span>

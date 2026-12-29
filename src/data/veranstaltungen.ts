@@ -3,8 +3,8 @@ import type { Foto } from '../components/Galerie.astro';
 import aeffles from '../assets/bilder/aeffles-fescht-2027.jpg';
 import messe from '../assets/bilder/ausbildungsmesse-2027.jpg';
 import maibaum from '../assets/bilder/maibaumstellen.jpg';
-import cocktail from '../assets/bilder/cocktailparty-2027.jpg';
-import dorfhockete from '../assets/bilder/dorfhockete-2027.jpg';
+import cocktail from '../assets/bilder/cocktailparty-ohne-datum.jpg';
+import dorfhockete from '../assets/bilder/dorfhockete-ohne-datum.jpg';
 import irish from '../assets/bilder/irish-party.jpg';
 import irishMusik from '../assets/bilder/irish-party/musik.jpg';
 import irishPublikum from '../assets/bilder/irish-party/publikum.jpg';
@@ -79,15 +79,16 @@ export const veranstaltungen: Veranstaltung[] = [
     titel: 'Cocktailparty & Dorfhockete',
     slug: 'cocktailparty-dorfhockete',
     termine: ['Cocktailparty', 'Dorfhockete'],
-    ohneTermin: 'Sommer, Datum folgt',
+    ohneTermin: '2027 noch ungewiss',
+    ungewiss: true,
     text: 'Zwei Tage hintereinander im Schuppen: samstags Cocktails, sonntags Frühschoppen, Mittagessen, Kaffee und Kuchen.',
     bilder: [
-      { foto: cocktail, text: 'Flyer Schuppen Cocktailparty am 31. Juli 2027, ab 20 Uhr' },
-      { foto: dorfhockete, text: 'Flyer Schuppen Dorfhockete am 1. August 2027, ab 10 Uhr' },
+      { foto: cocktail, text: 'Schriftzug Schuppen Cocktailparty' },
+      { foto: dorfhockete, text: 'Schriftzug Schuppen Dorfhockete' },
     ],
     grund: '#d16123',
     info: {
-      absaetze: ['Ein Wochenende, zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.', 'Der Amitié-Club freut sich auf euer Kommen!'],
+      absaetze: ['Ein Wochenende, zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.', '2027 feiern wir unser Jubiläum. Ob es trotzdem eine Cocktailparty und eine Dorfhockete gibt, steht noch nicht fest. Sobald wir mehr wissen, erfahrt ihr es hier und auf Instagram.'],
       programm: [
         { wann: 'Samstag, ab 20 Uhr', was: 'Cocktailparty' },
         { wann: 'Sonntag, ab 10 Uhr', was: 'Dorfhockete mit Frühschoppen, Mittagessen, Kaffee und Kuchen' },

@@ -7,8 +7,8 @@ export const termine: Record<number, Termin[]> = {
     { datum: '2027-02-14', titel: 'Ringpaschen' },
     { datum: '2027-04-30', titel: 'Maibaumstellen' },
     { datum: '2027-07-02', bis: '2027-07-04', titel: 'Jubiläums-Festwochenende', ort: 'Festplatz' },
-    { datum: '2027-07-31', titel: 'Cocktailparty', uhrzeit: 'ab 20 Uhr', ort: 'Schuppen' },
-    { datum: '2027-08-01', titel: 'Dorfhockete', uhrzeit: 'ab 10 Uhr', ort: 'Schuppen' },
+    // Cocktailparty (31.07., ab 20 Uhr) und Dorfhockete (01.08., ab 10 Uhr) sind wegen des Jubiläums noch ungewiss.
+    // Finden sie statt: hier eintragen und in veranstaltungen.ts wieder die Flyer mit Datum nehmen.
     { datum: '2027-10-08', titel: 'Äffles-Fescht', uhrzeit: 'ab 20 Uhr', ort: 'Federseehalle' },
     { datum: '2027-11-12', titel: 'Ausbildungsmesse', uhrzeit: '8 bis 15 Uhr', ort: 'Campus im Grünen' },
     { datum: '2027-12-26', titel: 'Irish Party mit Open Stage', ort: 'Schuppen' },

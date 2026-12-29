@@ -55,7 +55,7 @@ const TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const WOCHE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 const ARTEN: Record<Art, { name: string; farbe: string }> = {
   v: { name: 'Veranstaltung', farbe: 'bg-accent text-card' },
-  a: { name: 'Auf- und Abbau', farbe: 'bg-ink text-paper' },
+  a: { name: 'Auf- und Abbau', farbe: 'bg-[#6b6b6b] text-white' },
   g: { name: 'Geburtstag', farbe: 'bg-[#2f5fa8] text-white' },
   f: { name: 'Feiertag', farbe: 'bg-[#f4c4b4] text-ink' },
   s: { name: 'Sonstiges', farbe: 'bg-[#dcc48c] text-ink' },

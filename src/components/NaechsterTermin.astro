@@ -12,7 +12,7 @@ const naechster = alle.find((t) => t.ende >= heute);
 <section aria-labelledby="naechster" class="shell-breit mt-14">
   <div class="group relative flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-ink p-7 text-paper md:p-9" data-naechster>
     <div class="flex flex-wrap items-center gap-7">
-      <div class="flex h-[104px] w-[104px] flex-none flex-col items-center justify-center rounded-[20px] bg-accent">
+      <div class="flex h-[104px] w-[104px] flex-none flex-col items-center justify-center rounded-[20px] bg-paper text-ink">
         <span class="font-display text-[44px] leading-none font-extrabold" data-feld="tag">{naechster?.tag ?? '–'}</span>
         <span class="text-sm font-bold tracking-[0.1em]" data-feld="monat">{naechster?.monat ?? ''}</span>
       </div>

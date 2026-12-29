@@ -23,9 +23,9 @@
   --color-muted: #555555;
   --color-line: #dedede;
   --color-line-strong: #949494;
-  --color-accent: #1c6b49;
-  --color-accent-dark: #124a32;
-  --color-accent-light: #95d9b9;
+  --color-accent: #1d1c19;
+  --color-accent-dark: #3a3a3a;
+  --color-accent-light: #c6c6c6;
   --color-night-muted: #c6c6c6;
   --color-night-line: #3a3a3a;
 
@@ -97,12 +97,6 @@
 
   .card {
     @apply rounded-3xl border border-line bg-card;
-  }
-
-  /* Stehtischverleih: Schwarz statt Grün, auch bei Links und Fokusrahmen */
-  .in-schwarz {
-    --color-accent: var(--color-ink);
-    --color-accent-dark: #3a3a3a;
   }
 
   [hidden] { display: none !important; }

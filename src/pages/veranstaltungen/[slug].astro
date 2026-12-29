@@ -20,8 +20,9 @@ const info = ev.info!;
       <h1 class="text-[clamp(28px,9vw,72px)] leading-none md:text-[clamp(32px,4.6vw,68px)]">{ev.titel}</h1>
       {info.absaetze.map((a) => <p class="lead">{a}</p>)}
       <TerminUndKalender ev={ev} />
+      {info.programm && ev.ungewiss && <h2 class="mt-2 text-2xl">So läuft es normalerweise ab</h2>}
       {info.programm && (
-        <dl class="card mt-2 overflow-hidden">
+        <dl class:list={['card overflow-hidden', !ev.ungewiss && 'mt-2']}>
           {info.programm.map((p) => (
             <div class="flex flex-col gap-1 border-b border-hell px-6 py-4 last:border-0">
               <dt class="font-bold text-accent">{p.wann}</dt>
@@ -31,7 +32,7 @@ const info = ev.info!;
         </dl>
       )}
     </div>
-    <div class:list={['grid gap-4', ev.bilder.length > 1 && 'grid-cols-2']}>
+    <div class:list={['grid gap-4', ev.bilder.length > 1 && !ev.ungewiss && 'grid-cols-2']}>
       {ev.bilder.map((b, i) => <Bild label={b.text} src={b.foto} sofort vorrang={i === 0} rund="rounded-2xl" class={b.foto ? 'h-auto w-full' : 'aspect-[5/4] w-full'} />)}
     </div>
   </section>
