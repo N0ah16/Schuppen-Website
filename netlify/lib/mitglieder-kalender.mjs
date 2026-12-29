@@ -2,9 +2,9 @@
 // einen für alles und einen je Kategorie. Google übernimmt keine Farben aus
 // solchen Kalendern, deshalb trägt der Gesamtkalender ein Zeichen vor dem Titel.
 const ARTEN = {
-  veranstaltungen: { art: 'v', name: 'Veranstaltungen', farbe: '#B8410F', css: 'orangered', zeichen: '🟠' },
+  veranstaltungen: { art: 'v', name: 'Veranstaltungen', farbe: '#1C6B49', css: 'seagreen', zeichen: '🟢' },
   aufbau: { art: 'a', name: 'Auf- und Abbau', farbe: '#1D1C19', css: 'black', zeichen: '⚫' },
-  geburtstage: { art: 'g', name: 'Geburtstage', farbe: '#2F7D4F', css: 'seagreen', zeichen: '🎂' },
+  geburtstage: { art: 'g', name: 'Geburtstage', farbe: '#2F5FA8', css: 'steelblue', zeichen: '🎂' },
   feiertage: { art: 'f', name: 'Feiertage', farbe: '#F4C4B4', css: 'lightpink', zeichen: '🔴' },
   sonstiges: { art: 's', name: 'Sonstiges', farbe: '#DCC48C', css: 'khaki', zeichen: '🟡' },
   ferien: { name: 'Schulferien', farbe: '#9A9A9A', css: 'gray' },

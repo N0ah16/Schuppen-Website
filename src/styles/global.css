@@ -23,9 +23,9 @@
   --color-muted: #555555;
   --color-line: #dedede;
   --color-line-strong: #949494;
-  --color-accent: #b8410f;
-  --color-accent-dark: #8a300a;
-  --color-accent-light: #f4a26b;
+  --color-accent: #1c6b49;
+  --color-accent-dark: #124a32;
+  --color-accent-light: #95d9b9;
   --color-night-muted: #c6c6c6;
   --color-night-line: #3a3a3a;
 
@@ -99,7 +99,7 @@
     @apply rounded-3xl border border-line bg-card;
   }
 
-  /* Stehtischverleih: Schwarz statt Orange, auch bei Links und Fokusrahmen */
+  /* Stehtischverleih: Schwarz statt Grün, auch bei Links und Fokusrahmen */
   .in-schwarz {
     --color-accent: var(--color-ink);
     --color-accent-dark: #3a3a3a;

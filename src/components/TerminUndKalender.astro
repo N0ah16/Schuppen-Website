@@ -11,7 +11,7 @@ const { ev, mitInfos = false, banane = false } = Astro.props;
 const liste = ausgaben(ev.termine);
 ---
 {(liste.length ? liste : [undefined]).map((a, i) => (
-  <div class="flex flex-col gap-4" data-ausgabe={a && formatiere(a[a.length - 1]).ende} hidden={i > 0}>
+  <div class="flex flex-col gap-4" data-beginn={a?.[0].datum} data-ausgabe={a && formatiere(a[a.length - 1]).ende} hidden={i > 0}>
     <div class:list={['flex flex-col gap-1 font-bold', banane ? 'text-xl text-[#ffe600] md:text-2xl' : 'text-accent']}>
       {a ? a.map((t) => <span>{a.length > 1 && `${t.titel}: `}{formatiere(t).langMitTag}{t.uhrzeit && `, ${t.uhrzeit.replaceAll(' ', '\u00a0')}`}</span>) : <span>{ev.ohneTermin}</span>}
     </div>

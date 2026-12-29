@@ -18,16 +18,14 @@ export type Veranstaltung = {
   slug: string;
   /** Titel der zugehörigen Einträge in termine.ts. Datum und Kalenderdatei kommen von dort. */
   termine: string[];
-  /** Steht auf der Kachel, solange kein kommender Termin eingetragen ist. */
+  /** Steht in der Übersicht, solange kein kommender Termin eingetragen ist. */
   ohneTermin: string;
   /** Es steht noch nicht fest, ob die Veranstaltung stattfindet. */
   ungewiss?: boolean;
   text: string;
   bilder: { foto?: ImageMetadata; text: string }[];
-  /** Eigener großer Hinweis statt Kachel (Jubiläum) */
+  /** In der Übersicht farbig hervorheben (Jubiläum) */
   hervorgehoben?: boolean;
-  /** Doppelt breite Kachel */
-  breit?: boolean;
   /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
   grund?: string;
   /** Inhalt der einfachen Infoseite. Fehlt er, gibt es eine eigene Seite in src/pages/veranstaltungen/. */
@@ -87,7 +85,6 @@ export const veranstaltungen: Veranstaltung[] = [
       { foto: cocktail, text: 'Flyer Schuppen Cocktailparty am 31. Juli 2027, ab 20 Uhr' },
       { foto: dorfhockete, text: 'Flyer Schuppen Dorfhockete am 1. August 2027, ab 10 Uhr' },
     ],
-    breit: true,
     grund: '#d16123',
     info: {
       absaetze: ['Ein Wochenende, zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.', 'Der Amitié-Club freut sich auf euer Kommen!'],
@@ -114,7 +111,6 @@ export const veranstaltungen: Veranstaltung[] = [
     ohneTermin: 'Anfang November, Datum folgt',
     text: 'Seit 2012: „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen.',
     bilder: [{ foto: messe, text: 'Poster Ausbildungsmesse am 12. November 2027' }],
-    breit: true,
     grund: '#ffffff',
   },
   {

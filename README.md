@@ -22,7 +22,7 @@ npm run preview   # gebaute Seite ansehen
 |---|---|
 | Vereinsdaten, Adresse, Vorstand, Mail, Social Links | `src/data/site.ts` |
 | Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
-| Veranstaltungskacheln und einfache Infoseiten | `src/data/veranstaltungen.ts` |
+| Veranstaltungsübersicht und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
 | Stehtischverleih: Bestand, Preise, Mietdauer | `src/data/stehtische.mjs` |
 | Seiten | `src/pages/` |
@@ -32,7 +32,7 @@ npm run preview   # gebaute Seite ansehen
 | Fotostrecken der Infoseiten | `info.fotos` in `src/data/veranstaltungen.ts`, Anzeige über `src/components/Galerie.astro` |
 
 Neuen Termin eintragen: in `src/data/termine.ts` beim Jahr eine Zeile ergänzen.
-Der Block „Nächster Termin“, die Reihenfolge der Kacheln und der Kalender
+Der Block „Nächster Termin“, die Reihenfolge der Monate und der Kalender
 aktualisieren sich im Browser von selbst.
 
 ## Seiten
