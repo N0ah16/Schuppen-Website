@@ -1,17 +1,22 @@
 ---
 // Eine Zeile der Veranstaltungsübersicht: links der Monat, daneben die Veranstaltung.
 import Bild from './Bild.astro';
+import Lupe from './Lupe.astro';
 import TerminUndKalender from './TerminUndKalender.astro';
 import type { Veranstaltung } from '../data/veranstaltungen';
 interface Props { ev: Veranstaltung; monat: string; jahr: string; /** Erste Veranstaltung in diesem Monat */ neu: boolean }
 const { ev, monat, jahr, neu } = Astro.props;
+const paar = ev.bilder.length > 1;
 ---
 <li class="zeile grid gap-x-8 gap-y-3 lg:grid-cols-[190px_1fr]">
   <h2 data-monat hidden={!neu} class="text-[28px] leading-none lg:pt-5 lg:text-[32px]"><span data-name>{monat}</span> <span data-jahr class="font-sans text-base font-semibold tracking-normal text-muted lg:mt-2 lg:block">{jahr}</span></h2>
   <article class:list={['relative grid grid-cols-[64px_1fr] items-center gap-x-4 gap-y-4 rounded-3xl border p-3.5 min-[380px]:grid-cols-[88px_1fr] md:grid-cols-[150px_1fr] md:gap-x-7 xl:grid-cols-[150px_1fr_300px] md:p-4 lg:col-start-2', ev.hervorgehoben ? 'border-ink border-2 bg-hell' : 'border-line bg-card hover:border-line-strong']}>
-    <div style={ev.grund && `background:${ev.grund}`} class:list={['flex aspect-square items-center justify-center overflow-hidden rounded-2xl md:row-span-2 md:aspect-[4/3] xl:row-span-1', ev.ungewiss && ev.bilder.length > 1 && 'flex-col gap-1 py-1']}>
+    {/* Antippen vergrößert den Flyer. Zwei Flyer stehen als kleine Plakate nebeneinander. */}
+    <div data-galerie style={ev.grund && !paar && `background:${ev.grund}`} class:list={['relative z-1 flex aspect-square items-center justify-center md:row-span-2 md:aspect-[4/3] xl:row-span-1', paar ? 'gap-1 md:gap-1.5' : 'overflow-hidden rounded-2xl']}>
       {ev.bilder.map((b) => (
-        <Bild label={b.text} src={b.foto} rund="rounded-none" sizes="300px" class={ev.grund ? 'h-full min-h-0 min-w-0 flex-1 !bg-transparent' : 'h-full w-full'} ganz={!!ev.grund} />
+        <Lupe label={b.text} src={b.foto} class={paar ? 'min-w-0 flex-1' : 'h-full w-full'}>
+          <Bild label={b.text} src={b.foto} rund={paar ? 'rounded-[4px] md:rounded-md' : 'rounded-none'} sizes={paar ? '100px' : '300px'} class={paar ? 'h-auto w-full' : ev.grund ? 'h-full w-full !bg-transparent' : 'h-full w-full'} ganz={!paar && !!ev.grund} />
+        </Lupe>
       ))}
     </div>
     <div class="flex min-w-0 flex-col gap-1.5">

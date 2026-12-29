@@ -25,13 +25,13 @@ export type Veranstaltung = {
   /** Einleitungssatz: Wann ist das Fest immer? Steht in der Übersicht vor `text`. */
   wann?: string;
   text: string;
-  bilder: { foto?: ImageMetadata; text: string }[];
+  bilder: { foto: ImageMetadata; text: string }[];
   /** In der Übersicht farbig hervorheben (Jubiläum) */
   hervorgehoben?: boolean;
   /** Flyer ganz zeigen, mit dieser Farbe dahinter. Ohne Angabe füllt das Bild die Fläche. */
   grund?: string;
   /** Inhalt der einfachen Infoseite. Fehlt er, gibt es eine eigene Seite in src/pages/veranstaltungen/. */
-  info?: { absaetze: string[]; /** Zusatz, der nach dem Tag `bis` verschwindet */ hinweis?: { bis: string; text: string }; programm?: { wann: string; was: string }[]; fotos?: { titel: string; bilder: Foto[] } };
+  info?: { absaetze: string[]; programm?: { wann: string; was: string }[]; fotos?: { titel: string; bilder: Foto[] } };
 };
 
 export const veranstaltungen: Veranstaltung[] = [
@@ -78,6 +78,7 @@ export const veranstaltungen: Veranstaltung[] = [
     wann: 'Alle fünf Jahre feiern wir groß.',
     text: 'Drei Tage Festzelt mit King Ralf, Seebeben und Hockete auf dem Festplatz Alleshausen.',
     bilder: [{ foto: jubilaeum, text: 'Vorläufiger Flyer zum Festwochenende vom 2. bis 4. Juli 2027' }],
+    grund: '#ffffff',
     hervorgehoben: true,
   },
   {
@@ -86,16 +87,17 @@ export const veranstaltungen: Veranstaltung[] = [
     termine: ['Cocktailparty', 'Dorfhockete'],
     ohneTermin: '2027 noch ungewiss',
     ungewiss: true,
-    wann: 'Normalerweise am Wochenende um den 1. August, in Jubiläumsjahren meist nicht.',
-    text: 'Zwei Tage hintereinander im Schuppen: samstags Cocktails, sonntags Frühschoppen, Mittagessen, Kaffee und Kuchen.',
+    wann: 'Am Wochenende um den 1. August.',
+    text: 'Samstags mixen wir Cocktails im Schuppen, sonntags sitzen wir bei der Dorfhockete zusammen, vom Frühschoppen bis zu Kaffee und Kuchen.',
     bilder: [
-      { foto: cocktail, text: 'Schriftzug Schuppen Cocktailparty' },
-      { foto: dorfhockete, text: 'Schriftzug Schuppen Dorfhockete' },
+      { foto: cocktail, text: 'Flyer Schuppen Cocktailparty: Samstag, ab 20 Uhr' },
+      { foto: dorfhockete, text: 'Flyer Schuppen Dorfhockete: Sonntag, ab 10 Uhr Frühschoppen und Mittagessen, Kaffee und Kuchen, ab 17 Uhr Wurstsalat' },
     ],
-    grund: '#d16123',
     info: {
-      absaetze: ['Normalerweise feiern wir am Wochenende um den 1. August gleich zwei Feste: Am Samstagabend mixen wir Cocktails, am Sonntag geht es im Schuppen mit der Dorfhockete weiter.'],
-      hinweis: { bis: '2027-08-01', text: '2027 feiern wir unser Jubiläum. Ob es trotzdem eine Cocktailparty und eine Dorfhockete gibt, steht noch nicht fest. Sobald wir mehr wissen, erfahrt ihr es hier und auf Instagram.' },
+      absaetze: [
+        'Rund um den 1. August wird der Schuppen ein ganzes Wochenende lang zum Treffpunkt. Los geht es am Samstagabend mit der Cocktailparty: Wir mixen, ihr stoßt an.',
+        'Am Sonntag lassen wir es bei der Dorfhockete gemütlich angehen. Kommt zum Frühschoppen, bleibt zum Mittagessen und gönnt euch danach Kaffee und Kuchen. Ab 17 Uhr gibt es noch Wurstsalat.',
+      ],
       programm: [
         { wann: 'Samstag, ab 20 Uhr', was: 'Cocktailparty' },
         { wann: 'Sonntag, ab 10 Uhr', was: 'Dorfhockete mit Frühschoppen, Mittagessen, Kaffee und Kuchen' },

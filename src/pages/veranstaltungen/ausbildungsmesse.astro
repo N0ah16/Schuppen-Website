@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
+import Lupe from '../../components/Lupe.astro';
 import Zurueck from '../../components/Zurueck.astro';
 import TerminUndKalender from '../../components/TerminUndKalender.astro';
 import { veranstaltungen } from '../../data/veranstaltungen';
@@ -13,6 +14,7 @@ const fakten = [
   { label: 'Ort', wert: 'Campus im Grünen, Im Grund 108, 88422 Alleshausen' },
   { label: 'Schirmherr', wert: 'Thomas Dörflinger, MdL' },
 ];
+const posterText = 'Poster Ausbildungsmesse am 12. November 2027 im Campus im Grünen, Alleshausen, 8 bis 15 Uhr';
 const ev = veranstaltungen.find((v) => v.slug === 'ausbildungsmesse')!;
 ---
 <Layout title="Ausbildungsmesse" description="Ausbildungsmesse „Arbeit ist Zukunft – informiere dich jetzt!“ im Campus im Grünen Alleshausen, seit 2012.">
@@ -38,6 +40,6 @@ const ev = veranstaltungen.find((v) => v.slug === 'ausbildungsmesse')!;
     </dl>
   </section>
   <section class="shell-breit mt-14">
-    <Bild label="Poster Ausbildungsmesse am 12. November 2027 im Campus im Grünen, Alleshausen, 8 bis 15 Uhr" src={poster} sizes="(min-width: 1440px) 1360px, 100vw" rund="rounded-3xl" class="h-auto w-full" />
+    <Lupe src={poster} label={posterText}><Bild label={posterText} src={poster} sizes="(min-width: 1440px) 1360px, 100vw" rund="rounded-3xl" class="h-auto w-full" /></Lupe>
   </section>
 </Layout>

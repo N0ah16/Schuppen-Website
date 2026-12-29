@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
+import Lupe from '../../components/Lupe.astro';
 import Galerie from '../../components/Galerie.astro';
 import Zurueck from '../../components/Zurueck.astro';
 import TerminUndKalender from '../../components/TerminUndKalender.astro';
@@ -28,7 +29,7 @@ const ev = veranstaltungen.find((v) => v.slug === 'maibaumstellen')!;
       <TerminUndKalender ev={ev} />
     </div>
     <figure class="flex w-full min-w-0 flex-col gap-2.5">
-      <Bild label="Einladung zum Maibaumstellen 2026: 30. April, 18 Uhr, Dorfplatz Alleshausen, traditionelle Dennete aus dem Backhaus" src={foto} vorrang rund="rounded-3xl" class="h-auto w-full" />
+      <Lupe src={foto} label={ev.bilder[0].text}><Bild label={ev.bilder[0].text} src={foto} vorrang rund="rounded-3xl" class="h-auto w-full" /></Lupe>
       <figcaption class="text-[15px] text-muted">Einladung von 2026</figcaption>
     </figure>
   </section>
