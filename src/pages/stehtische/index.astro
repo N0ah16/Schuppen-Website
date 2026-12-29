@@ -3,28 +3,69 @@ import Layout from '../../layouts/Layout.astro';
 import Galerie from '../../components/Galerie.astro';
 import Icon from '../../components/Icon.astro';
 import MiniTisch from '../../components/MiniTisch.astro';
+import Umgebungskarte from '../../components/Umgebungskarte.astro';
 import zweiTische from '../../assets/bilder/stehtische/zwei-tische.jpg';
 import tischplatte from '../../assets/bilder/stehtische/tischplatte.jpg';
+import { getImage } from 'astro:assets';
+import { verein } from '../../data/site';
 import { BESTAND, KAUTION, MIETTAGE, PREISE } from '../../data/stehtische.mjs';
 
 const fotos = [
   { foto: zweiTische, label: 'Zwei Stehtische mit weißer Husse in der Halle', ausschnitt: 'object-[50%_45%]', class: 'aspect-[4/5]' },
   { foto: tischplatte, label: 'Stehtisch mit weißer Husse schräg von oben, die Husse sitzt glatt auf der Tischplatte', ausschnitt: 'object-[50%_30%]', class: 'aspect-[4/5]' },
 ];
+// Orte in der Umgebung, alle höchstens rund 13 km Luftlinie entfernt
+const UMGEBUNG = ['Bad Buchau', 'Uttenweiler', 'Dürmentingen', 'Riedlingen', 'Bad Schussenried', 'Biberach'];
+
+// Ortsangaben für Suchmaschinen (schema.org)
+const seite = new URL('/stehtische', Astro.site).href;
+const [plz, ...ort] = verein.ort.split(' ');
+const ortsdaten = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${seite}#verleih`,
+  name: `Stehtischverleih ${verein.name}`,
+  description: `Verleih von ${BESTAND} Stehtischen mit weißer Husse zur Abholung in Alleshausen am Federsee.`,
+  url: seite,
+  image: new URL((await getImage({ src: zweiTische, width: 1200 })).src, Astro.site).href,
+  email: verein.mail.vorstand,
+  priceRange: `${PREISE.tisch} € bis ${PREISE.tisch + PREISE.husse} € pro Tisch`,
+  address: { '@type': 'PostalAddress', streetAddress: verein.strasse, postalCode: plz, addressLocality: ort.join(' '), addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
+  areaServed: ['Alleshausen', ...UMGEBUNG].map((name) => ({ '@type': 'City', name })),
+  parentOrganization: { '@type': 'Organization', name: verein.name, url: new URL('/', Astro.site).href },
+  makesOffer: [['Stehtisch mieten', PREISE.tisch], ['Weiße Husse mieten', PREISE.husse]].map(([name, price]) => ({
+    '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', price, priceCurrency: 'EUR', itemOffered: { '@type': 'Product', name },
+  })),
+};
 const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
 ---
-<Layout title="Stehtischverleih" description={`Stehtische mieten in Alleshausen: ${BESTAND} Stehtische mit weißer Husse zum Abholen, ab ${PREISE.tisch} € pro Tisch. Verfügbarkeit im Kalender ansehen und unverbindlich anfragen.`}>
+<Layout title="Stehtische mieten in Alleshausen am Federsee" description={`${BESTAND} Stehtische mit weißer Husse mieten, ab ${PREISE.tisch} € pro Tisch. Abholung in ${verein.ort} am Federsee, nahe Bad Buchau, Riedlingen, Bad Schussenried und Biberach. Jetzt anfragen!`}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(ortsdaten)} />
   <section class="shell-breit pt-5">
-    <div class="grid items-center gap-x-14 gap-y-8 rounded-[28px] bg-hell p-6 md:rounded-[40px] md:p-10 lg:grid-cols-[1fr_1.1fr] lg:p-14">
-      <div class="flex flex-col items-start gap-6">
-        <h1 class="text-[clamp(38px,5vw,72px)] leading-[1]">{BESTAND} Stehtische für&nbsp;euer Fest</h1>
-        <p class="lead max-w-[560px]">Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Leiht euch unsere Stehtische aus. Abholung in Alleshausen.</p>
+    <div class="grid items-center gap-x-14 gap-y-8 rounded-t-[28px] bg-hell p-6 md:rounded-t-[40px] md:p-10 lg:grid-cols-[1.15fr_1fr] lg:px-14 lg:py-12">
+      <div class="flex min-w-0 flex-col items-start gap-6">
+        <h1 class="text-[clamp(32px,5.2vw,76px)] leading-[.98]">Stehtische mieten in&nbsp;Alleshausen</h1>
+        <p class="lead max-w-[600px]">Für Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Bei uns bekommt ihr bis zu {BESTAND} Stehtische, mit oder ohne weiße Husse. <strong class="text-ink">Abholung in {verein.ort} am Federsee.</strong></p>
         <div class="flex flex-wrap gap-3">
           <a href="#anfrage" class="btn btn-dark">Verfügbarkeit prüfen</a>
           <a href="#preise" class="btn btn-outline">Preise ansehen</a>
         </div>
       </div>
-      <Galerie bilder={fotos.map((f) => ({ ...f, sizes: '(min-width: 1024px) 340px, 45vw' }))} class="grid-cols-2" />
+      <Galerie bilder={fotos.map((f) => ({ ...f, sizes: '(min-width: 1024px) 300px, 45vw' }))} class="grid-cols-2" />
+    </div>
+    <div id="abholort" class="grid items-center gap-x-14 gap-y-6 rounded-b-[28px] bg-ink p-6 text-paper md:rounded-b-[40px] md:p-10 lg:grid-cols-[1.15fr_1fr] lg:px-14 lg:py-10">
+      <div class="flex min-w-0 flex-col items-start gap-5">
+        <div class="flex items-start gap-4 md:gap-5">
+          <span class="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-paper text-ink"><Icon name="map" size={30} /></span>
+          <div class="flex min-w-0 flex-col gap-2">
+            <h2 class="text-[clamp(26px,3.2vw,44px)] leading-[1.05]">Hier holt ihr sie ab</h2>
+            <address class="text-lg leading-snug font-semibold not-italic md:text-xl">{verein.kurz}<br />{verein.strasse}<br />{verein.ort} am Federsee</address>
+          </div>
+        </div>
+        <p class="max-w-[600px] leading-relaxed text-night-muted">Praktisch für alle, die in der Nähe feiern: in {UMGEBUNG.slice(0, -1).join(', ')}, {UMGEBUNG.at(-1)} und rund um den Federsee.</p>
+        <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${verein.strasse}, ${verein.ort}`)}`} class="btn btn-light">Route planen</a>
+      </div>
+      <Umgebungskarte class="mx-auto h-auto w-full max-w-[560px]" />
     </div>
   </section>
 
@@ -118,7 +159,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
             <label class={feld}>Rückgabe<input class="field" type="date" name="rueckgabe" required /></label>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
-            {[{ name: 'tische', text: 'Stehtische', wert: 6, min: 1 }, { name: 'hussen', text: 'davon mit Husse', wert: 6, min: 0 }].map((z) => (
+            {[{ name: 'tische', text: 'Stehtische', wert: 1, min: 1 }, { name: 'hussen', text: 'davon mit Husse', wert: 1, min: 0 }].map((z) => (
               <div class={feld}>
                 <label for={`zahl-${z.name}`}>{z.text}</label>
                 <span class="flex gap-2" data-zaehler>

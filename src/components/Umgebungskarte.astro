@@ -1,0 +1,33 @@
+---
+// Schematische Karte rund um Alleshausen, selbst gezeichnet (kein Kartendienst,
+// daher keine Datenübertragung). Lage aus den Koordinaten: 20 Einheiten = 1 km.
+interface Props { class?: string }
+const { class: klasse = '' } = Astro.props;
+const ORTE = [
+  { name: 'Riedlingen', x: 50, y: 28, seite: 'rechts' },
+  { name: 'Uttenweiler', x: 260, y: 38, seite: 'rechts' },
+  { name: 'Dürmentingen', x: 136, y: 113, seite: 'mitte' },
+  { name: 'Biberach', x: 518, y: 165, seite: 'mitte' },
+  { name: 'Bad Buchau', x: 254, y: 234, seite: 'links' },
+  { name: 'Bad Schussenried', x: 320, y: 362, seite: 'rechts' },
+];
+---
+<svg role="img" aria-label="Karte: Alleshausen liegt am Federsee, zwischen Riedlingen, Biberach und Bad Schussenried, direkt bei Bad Buchau" viewBox="36 -54 540 432" class={klasse} fill="none">
+  {[100, 200].map((r) => (
+    <>
+      <circle cx="260" cy="150" r={r} stroke="#6b6b6b" stroke-width="1.5" stroke-dasharray="3 7" />
+      <text x={260 + r * .72} y={150 + r * .72 + 6} font-size="17" fill="#a8a8a8" stroke="var(--color-ink)" stroke-width="8" paint-order="stroke">{r / 20} km</text>
+    </>
+  ))}
+  <ellipse cx="286" cy="192" rx="13" ry="23" transform="rotate(20 286 192)" fill="#8a8a8a" />
+  <text x="308" y="199" font-size="18" font-style="italic" fill="#c6c6c6">Federsee</text>
+  {ORTE.map((o) => (
+    <>
+      <circle cx={o.x} cy={o.y} r="6" fill="#c6c6c6" />
+      <text x={o.seite === 'rechts' ? o.x + 14 : o.seite === 'links' ? o.x - 14 : o.x} y={o.seite === 'mitte' ? o.y + 30 : o.y + 8} text-anchor={{ rechts: 'start', links: 'end', mitte: 'middle' }[o.seite]} font-size="23" font-weight="500" fill="#fff">{o.name}</text>
+    </>
+  ))}
+  <path d="M260 152c-15-19-25-31-25-45a25 25 0 0 1 50 0c0 14-10 26-25 45z" fill="#fff" />
+  <circle cx="260" cy="107" r="9" fill="var(--color-ink)" />
+  <text x="296" y="116" font-size="30" font-weight="800" fill="#fff" font-family="var(--font-display)" letter-spacing="-.5">Alleshausen</text>
+</svg>
