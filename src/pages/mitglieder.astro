@@ -46,28 +46,46 @@ import Icon from '../components/Icon.astro';
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 
+  const KEINE_VERBINDUNG = 'Keine Verbindung. Bitte prüft euer Internet und versucht es noch einmal.';
+  const NICHT_ERREICHBAR = 'Der Mitgliederbereich ist gerade nicht erreichbar. Bitte versucht es später noch einmal.';
+
+  /** Zeigt die Daten an. Fehler dabei liegen an den Daten oder der Seite, nicht an der Verbindung. */
+  function versucheAnzeige(daten: Parameters<typeof baue>[0]) {
+    try {
+      zeige(daten);
+      return true;
+    } catch (fehler) {
+      console.error('Mitgliederbereich konnte nicht angezeigt werden:', fehler);
+      meldung.textContent = 'Ihr seid angemeldet, aber die Daten konnten nicht angezeigt werden. Bitte sagt der Vorstandschaft Bescheid.';
+      return false;
+    }
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     knopf.disabled = true;
     meldung.textContent = '';
+    let daten;
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passwort: feld.value }) });
       if (r.ok) {
-        zeige(await r.json());
-        form.reset();
-        bereich.querySelector('h1')!.focus();
+        daten = await r.json();
       } else if (r.status === 401) {
         meldung.textContent = 'Das Passwort stimmt nicht. Achtet auf Groß- und Kleinschreibung.';
         feld.select();
       } else if (r.status === 429) {
         meldung.textContent = 'Zu viele Versuche. Bitte wartet eine Minute.';
       } else {
-        meldung.textContent = 'Der Mitgliederbereich ist gerade nicht erreichbar. Bitte versucht es später noch einmal.';
+        meldung.textContent = NICHT_ERREICHBAR;
       }
     } catch {
-      meldung.textContent = 'Keine Verbindung. Bitte prüft euer Internet und versucht es noch einmal.';
+      meldung.textContent = KEINE_VERBINDUNG;
     }
     knopf.disabled = false;
+    if (daten && versucheAnzeige(daten)) {
+      form.reset();
+      bereich.querySelector('h1')!.focus();
+    }
   });
 
   bereich.querySelector('[data-abmelden]')!.addEventListener('click', async () => {
@@ -75,6 +93,17 @@ import Icon from '../components/Icon.astro';
     location.href = '/mitglieder';
   });
 
-  // Wer schon angemeldet ist, sieht den Bereich sofort.
-  fetch(API).then(async (r) => { if (r.ok) zeige(await r.json()); }).catch(() => {});
+  // Wer schon angemeldet ist, sieht den Bereich sofort. 401 heißt nur: noch nicht angemeldet.
+  async function ladeBereich() {
+    let daten;
+    try {
+      const r = await fetch(API);
+      if (r.ok) daten = await r.json();
+      else if (r.status !== 401) meldung.textContent = NICHT_ERREICHBAR;
+    } catch {
+      meldung.textContent = KEINE_VERBINDUNG;
+    }
+    if (daten) versucheAnzeige(daten);
+  }
+  ladeBereich();
 </script>

@@ -117,8 +117,10 @@ function kalender(jahre: Kalenderjahr[], link: string) {
 }
 
 function monatsblaetter(k: Kalenderjahr) {
+  // Ein unbekanntes Kürzel (Tippfehler) zählt als „Sonstiges“, statt die ganze Seite lahmzulegen.
+  const tage = k.tage.map(([t, art, ...rest]): Kalenderjahr['tage'][number] => [t, Object.hasOwn(ARTEN, art) ? art : 's', ...rest]);
   return el('ol', 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4', MONATE.map((name, m) => {
-    const eintraege = k.tage.filter(([t]) => Number(t.slice(0, 2)) === m + 1);
+    const eintraege = tage.filter(([t]) => Number(t.slice(0, 2)) === m + 1);
     const leer = (new Date(k.jahr, m, 1).getDay() + 6) % 7;
     const anzahl = new Date(k.jahr, m + 1, 0).getDate();
     const felder = Array.from({ length: anzahl }, (_, i) => {

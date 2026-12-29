@@ -23,8 +23,8 @@ const regen = [[6, 0, 210], [17, .5, -160], [29, .2, 260], [41, .8, -220], [54, 
 ---
 <div class="buehne relative isolate rounded-[28px] bg-[#04140c] text-paper md:rounded-[40px]">
   <div aria-hidden="true" class="absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
-    <div class="strahler absolute top-[-20%] left-[18%] h-[150%] w-[34%] origin-top bg-[#19b5ff]" />
-    <div class="strahler absolute top-[-20%] right-[16%] h-[150%] w-[34%] origin-top bg-[#ff2f8e] [animation-delay:-4s]" />
+    <div class="strahler absolute top-[-20%] left-[18%] h-[150%] w-[34%] origin-top"><div class="licht h-full bg-[#19b5ff]"></div></div>
+    <div class="strahler absolute top-[-20%] right-[16%] h-[150%] w-[34%] origin-top [animation-delay:-4s]"><div class="licht h-full bg-[#ff2f8e]"></div></div>
     {wedel.map((w, i) => (
       <div class:list={['absolute w-[clamp(210px,36vw,520px)]', w.platz]}>
         <svg viewBox="0 0 420 260" class="wedel block h-auto w-full overflow-visible" style={`--dreh:${w.dreh}deg;--i:${i}`} set:html={palmwedel(w.ton)} />
@@ -80,14 +80,18 @@ const regen = [[6, 0, 210], [17, .5, -160], [29, .2, 260], [41, .8, -220], [54, 
     color: #ffe600;
     text-shadow: .022em .022em 0 #04140c, .034em .034em 0 #04140c, .048em .048em 0 #ffe600;
   }
-  .buehne .strahler {
+  /* Weichzeichner und Maske liegen auf dem ruhenden inneren Element. So wird das
+     Licht nur einmal gezeichnet und danach bloß noch gedreht (sonst ruckelt es am PC). */
+  .buehne .strahler { will-change: transform; }
+  .buehne .licht {
     opacity: .26;
     filter: blur(14px);
     clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
     mask-image: linear-gradient(#000, transparent 92%);
   }
   .buehne .wedel { rotate: var(--dreh); transform-origin: 0 0; }
-  .buehne .schaukelt { transform-origin: 50% 4%; }
+  /* Das Schaukeln übernimmt das Skript unten, damit die Affen der Maus folgen können. */
+  .buehne .schaukelt { transform-origin: 50% 4%; will-change: rotate; }
   .buehne .einmalig { display: none; }
   .buehne .banane { transition: scale .2s; }
   .buehne .banane:hover { scale: 1.05; }
@@ -99,8 +103,6 @@ const regen = [[6, 0, 210], [17, .5, -160], [29, .2, 260], [41, .8, -220], [54, 
     .buehne .buchstabe { animation: buchstabe .85s calc(.15s + var(--i) * 65ms) backwards; }
     .buehne .plakat { animation: plakat 1s cubic-bezier(.3, 1.5, .5, 1) .5s backwards; }
     .buehne .fall { animation: fall .9s cubic-bezier(.3, 1.4, .5, 1) 1.2s backwards; }
-    .buehne .schaukelt { animation: schaukeln var(--dauer, 3.6s) ease-in-out infinite alternate; }
-    .buehne .schaukelt:hover { animation-duration: .7s; }
     .buehne .guckt-kopf { animation: abtauchen 7s ease-in-out 1.6s infinite; }
     .buehne .guckt-haende { animation: loslassen 7s ease-in-out 1.6s infinite; }
     .buehne .affe-augen { animation: blinzeln 4.5s infinite; transform-origin: 0 -6px; }
@@ -120,7 +122,6 @@ const regen = [[6, 0, 210], [17, .5, -160], [29, .2, 260], [41, .8, -220], [54, 
   }
   @keyframes plakat { from { transform: translateY(60px) rotate(9deg) scale(.86); opacity: 0; } }
   @keyframes fall { from { transform: translateY(-130%); opacity: 0; } 30% { opacity: 1; } }
-  @keyframes schaukeln { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
   /* Die Hände lösen sich erst nach oben von der Kante und tauchen dann hinter dem Flyer ab. */
   @keyframes abtauchen { 0%, 70%, 100% { transform: none; } 78%, 90% { transform: translateY(105%); } }
   @keyframes loslassen {
@@ -137,3 +138,80 @@ const regen = [[6, 0, 210], [17, .5, -160], [29, .2, 260], [41, .8, -220], [54, 
   @keyframes liane { from { transform: translateX(-20vw) rotate(88deg); } to { transform: translateX(20vw) rotate(-88deg); visibility: hidden; } }
   @keyframes regen { from { transform: translateY(-110px); } to { transform: translateY(1500px) rotate(var(--d)); visibility: hidden; } }
 </style>
+
+<script>
+  // Die Affen baumeln wie Pendel. Geht man mit der Maus auf einen Affen, schwingt
+  // er ihr ein Stück nach; geht sie weg, pendelt er von selbst aus. Weil Winkel und
+  // Tempo immer weiterlaufen, springt dabei nichts.
+  const buehne = document.querySelector<HTMLElement>('.buehne')!;
+  const affen = [...buehne.querySelectorAll<SVGElement>('.schaukelt')].map((el, i) => ({
+    el,
+    dauer: parseFloat(getComputedStyle(el).getPropertyValue('--dauer')) || 3.6,
+    phase: i * 1.7,
+    winkel: 0,
+    tempo: 0,
+    folgt: false,
+    // Aufhängepunkt und Größe in Seitenkoordinaten
+    x: 0, y: 0, hoehe: 0,
+  }));
+  const ZUG = 16; // je größer, desto schneller schwingen sie zurück
+  const REIBUNG = 2.4;
+  const HOECHSTENS = 32; // Grad
+
+  let maus: { x: number; y: number } | undefined;
+  let gemessen = -Infinity;
+  function miss(jetzt: number) {
+    gemessen = jetzt;
+    for (const a of affen) a.el.style.rotate = '0deg';
+    for (const a of affen) {
+      const r = a.el.getBoundingClientRect();
+      Object.assign(a, { x: r.left + r.width / 2 + scrollX, y: r.top + r.height * .04 + scrollY, hoehe: r.height });
+    }
+  }
+
+  let vorher = 0;
+  let laeuft = 0;
+  function bild(jetzt: number) {
+    laeuft = requestAnimationFrame(bild);
+    const dt = Math.min(.04, (jetzt - vorher) / 1000);
+    vorher = jetzt;
+    if (maus && jetzt - gemessen > 1000) miss(jetzt);
+    for (const a of affen) {
+      let ziel = 9 * Math.sin((jetzt / 1000 / a.dauer) * Math.PI + a.phase);
+      if (!maus) a.folgt = false;
+      if (maus && a.hoehe) {
+        const dx = maus.x + scrollX - a.x;
+        const dy = maus.y + scrollY - a.y;
+        // Erst wenn die Maus auf dem Affen ist, folgt er ihr, und zwar bis sie
+        // eine Affenlänge weit weg ist. Sonst reagiert er gar nicht.
+        const abstand = Math.hypot(dx, dy - a.hoehe * .55) / a.hoehe;
+        a.folgt = abstand < (a.folgt ? 1 : .42);
+        const zurMaus = -Math.atan2(dx, Math.max(dy, a.hoehe * .35)) * (180 / Math.PI);
+        const anteil = a.folgt ? Math.min(1, (1 - abstand) * 2) : 0;
+        ziel += (Math.max(-HOECHSTENS, Math.min(HOECHSTENS, zurMaus)) - ziel) * anteil;
+      }
+      a.tempo += ((ziel - a.winkel) * ZUG - a.tempo * REIBUNG) * dt;
+      a.winkel += a.tempo * dt;
+      a.el.style.rotate = `${a.winkel.toFixed(2)}deg`;
+    }
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const merke = (e: PointerEvent) => { maus = { x: e.clientX, y: e.clientY }; };
+    const vergiss = () => { maus = undefined; };
+    addEventListener('pointermove', merke, { passive: true });
+    addEventListener('pointerdown', merke, { passive: true });
+    // Am Handy zählt nur der Moment der Berührung.
+    addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') vergiss(); });
+    addEventListener('pointercancel', vergiss);
+    document.documentElement.addEventListener('pointerleave', vergiss);
+    addEventListener('resize', () => { gemessen = -Infinity; });
+    // Nur bewegen, solange die Bühne samt der Affen darunter zu sehen ist.
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(laeuft);
+      if (!e.isIntersecting) return;
+      vorher = performance.now();
+      laeuft = requestAnimationFrame(bild);
+    }, { rootMargin: '400px 0px' }).observe(buehne);
+  }
+</script>

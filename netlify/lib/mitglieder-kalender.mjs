@@ -10,6 +10,8 @@ const ARTEN = {
   ferien: { name: 'Schulferien', farbe: '#9A9A9A', css: 'gray' },
 };
 
+const KUERZEL = Object.values(ARTEN).map((a) => a.art).filter(Boolean);
+
 const tag = (jahr, monatTag, plus = 0) => {
   const d = new Date(`${jahr}-${monatTag}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + plus);
@@ -52,7 +54,8 @@ export function mitgliederKalender(jahre, was, einmalig = false) {
     const quelle = schluessel === 'geburtstage' ? [{ jahr: jahre[0].jahr, tage: jahre[jahre.length - 1].tage }] : jahre;
     for (const { jahr, tage } of quelle) {
       for (const [datum, a, name, vorlaeufig] of tage) {
-        if (a !== art.art) continue;
+        // Unbekannte Kürzel zählen wie auf der Seite als „Sonstiges“.
+        if ((KUERZEL.includes(a) ? a : 's') !== art.art) continue;
         const jaehrlich = a === 'g';
         if (einmalig && (vorlaeufig || (!jaehrlich && tag(jahr, datum) < heute))) continue;
         const titel = jaehrlich ? `Geburtstag ${name}` : `${name}${vorlaeufig ? ' (vorläufig)' : ''}`;

@@ -1,11 +1,9 @@
 ---
-// Großer Auftritt fürs Jubiläum 2027. `start`: Bereich auf der Startseite mit
-// Festtagen und Sponsorenhinweis, sonst Kopf der Festseite.
+// Großer Auftritt fürs Jubiläum 2027. `start`: Bereich auf der Startseite,
+// sonst Kopf der Festseite.
 import { getImage } from 'astro:assets';
 import Bild from './Bild.astro';
-import Festkarte from './Festkarte.astro';
 import Icon from './Icon.astro';
-import { fest2027 } from '../data/festwochenenden';
 import { icsPfad } from '../data/kalender';
 import { terminFuer } from '../data/termine';
 import lasershow from '../assets/bilder/jubilaeum/lasershow.jpg';
@@ -39,7 +37,7 @@ const Titel = start ? 'h2' : 'h1';
         <div class="flex flex-wrap gap-3">
           <a href={start ? seite : '#programm'} class="btn bg-[#c2ffe0] text-ink hover:bg-white">{start ? 'Alles zum Jubiläum' : 'Zum Programm'}</a>
           <a href={icsPfad([termin])} download class="btn btn-outline-light"><Icon name="calendar" />In den Kalender</a>
-          {!start && <a href="#sponsor-werden" class="btn btn-outline-light">Sponsor werden</a>}
+          <a href={`${start ? seite : ''}#sponsor-werden`} class="btn btn-outline-light">Sponsor werden</a>
         </div>
       </div>
       <div class="relative mx-auto aspect-[1/1.02] w-full max-w-[560px]">
@@ -48,18 +46,6 @@ const Titel = start ? 'h2' : 'h1';
         <Bild label="Abends vor dem Festzelt unter dem leuchtenden Schild „Amitie-Club Alleshausen“" src={festzelt} sofort={!start} sizes="(min-width: 1024px) 270px, 48vw" rund="rounded-[22px]" class="rahmen absolute bottom-0 left-[14%] aspect-square w-[48%] object-[50%_30%]" />
       </div>
     </div>
-
-    {start && (
-      <div class="flex flex-col gap-4 px-6 pb-6 md:px-10 md:pb-10 lg:px-14 lg:pb-14">
-        <ol class="grid gap-4 md:grid-cols-3">
-          {fest2027.map((t) => <li><Festkarte tag={t} href={`${seite}#${t.id}`} farbe="gruen" /></li>)}
-        </ol>
-        <p class="mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-lg leading-relaxed text-night-muted">
-          <span class="max-w-[720px]"><strong class="text-paper">Ihr möchtet das Jubiläum als Sponsor unterstützen?</strong> Wir freuen uns über jede Hilfe.</span>
-          <a href={`${seite}#sponsor-werden`} class="font-bold text-[#c2ffe0] underline hover:text-white">Sponsor werden</a>
-        </p>
-      </div>
-    )}
   </div>
 </section>
 
