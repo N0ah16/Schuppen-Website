@@ -7,6 +7,16 @@ export const BESTAND = 20;
 /** Mietpreise in Euro je Stück, inklusive Mehrwertsteuer. */
 export const PREISE = { tisch: 8, husse: 6 };
 
+/** Kaution in Euro je nach Anzahl der Tische. Zu zahlen bei der Abholung. */
+export const KAUTION = [
+  { ab: 1, betrag: 20 },
+  { ab: 5, betrag: 50 },
+  { ab: 10, betrag: 100 },
+];
+
+/** Kaution für so viele Tische. */
+export const kautionFuer = (tische) => KAUTION.findLast((k) => tische >= k.ab)?.betrag ?? 0;
+
 /** So viele Kalendertage sind im Preis enthalten (4 = zum Beispiel Freitag bis Montag). */
 export const MIETTAGE = 4;
 

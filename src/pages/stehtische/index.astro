@@ -1,10 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Galerie from '../../components/Galerie.astro';
+import Icon from '../../components/Icon.astro';
 import MiniTisch from '../../components/MiniTisch.astro';
 import zweiTische from '../../assets/bilder/stehtische/zwei-tische.jpg';
 import tischplatte from '../../assets/bilder/stehtische/tischplatte.jpg';
-import { BESTAND, MIETTAGE, PREISE } from '../../data/stehtische.mjs';
+import { BESTAND, KAUTION, MIETTAGE, PREISE } from '../../data/stehtische.mjs';
 
 const fotos = [
   { foto: zweiTische, label: 'Zwei Stehtische mit weißer Husse in der Halle', ausschnitt: 'object-[50%_45%]', class: 'aspect-[4/5]' },
@@ -38,8 +39,8 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
         { name: 'Husse dazu', preis: PREISE.husse, text: 'Weiß und dehnbar. Das Waschen ist schon dabei: Ihr gebt sie einfach gebraucht zurück.', husse: true, plus: true },
         { name: 'Zusammen', preis: PREISE.tisch + PREISE.husse, text: 'Stehtisch mit Husse, fertig fürs Fest.', husse: true, dunkel: true },
       ].map((p) => (
-        <div class:list={['flex flex-col gap-3 rounded-[28px] p-6 md:p-8', p.dunkel ? 'bg-ink text-paper' : 'border border-line bg-card']}>
-          <dt class="flex items-center justify-between gap-4 font-display text-2xl font-extrabold md:text-[28px]">{p.name}
+        <div class:list={['flex flex-col gap-3 rounded-[28px] p-6 lg:p-8', p.dunkel ? 'bg-ink text-paper' : 'border border-line bg-card']}>
+          <dt class="flex items-center justify-between gap-4 font-display text-2xl font-extrabold lg:text-[28px]">{p.name}
             <MiniTisch an husse={p.husse} class="w-12 flex-none" />
           </dt>
           <dd class="font-display text-[72px] leading-none font-extrabold tracking-[-.04em] md:text-[88px]">{p.plus && '+ '}{p.preis} €</dd>
@@ -47,13 +48,36 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
         </div>
       ))}
     </dl>
-    <div class="mt-4 rounded-[28px] bg-hell p-6 md:p-8">
-      <h3 class="text-2xl md:text-[28px]">So könnt ihr bezahlen</h3>
-      <dl class="mt-5 grid gap-x-10 gap-y-5 leading-relaxed md:grid-cols-[1fr_2fr_1.4fr]">
-        <div><dt class="text-lg font-bold">Bar</dt><dd class="text-muted">Ihr zahlt einfach vor Ort in Alleshausen.</dd></div>
-        <div><dt class="text-lg font-bold">Auf Rechnung</dt><dd class="text-muted">Ihr bekommt eine Rechnung mit ausgewiesener Umsatzsteuer nach § 14 UStG. Unternehmen können damit unter den Voraussetzungen des § 15 UStG die Vorsteuer abziehen. Schreibt uns eure Rechnungsadresse am besten gleich in die Nachricht.</dd></div>
-        <div><dt class="text-lg font-bold">Anzahlung</dt><dd class="text-muted">Bei größeren Summen kann eine Anzahlung dazukommen. Das sagen wir euch vorab mit unserer Antwort.</dd></div>
-      </dl>
+    <div class="mt-4 grid gap-4 lg:grid-cols-2">
+      <div class="flex flex-col gap-6 rounded-[28px] border border-line p-6 md:p-8">
+        <h3 class="text-2xl md:text-[28px]">So könnt ihr bezahlen</h3>
+        <dl class="flex flex-1 flex-col justify-center gap-6">
+          {[
+            { icon: 'geld' as const, name: 'Bar', text: 'Ihr zahlt einfach vor Ort in Alleshausen.' },
+            { icon: 'beleg' as const, name: 'Auf Rechnung', text: 'Ihr bekommt eine Rechnung mit ausgewiesener Umsatzsteuer nach § 14 UStG. Schreibt uns eure Rechnungsadresse am besten gleich in die Nachricht.' },
+          ].map((z) => (
+            <div class="grid grid-cols-[56px_1fr] gap-x-4 md:gap-x-5">
+              <dt class="contents"><span class="row-span-2 flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-paper"><Icon name={z.icon} size={28} /></span><span class="font-display text-xl leading-tight font-extrabold">{z.name}</span></dt>
+              <dd class="mt-1 leading-relaxed text-muted">{z.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="flex flex-col gap-6 rounded-[28px] bg-hell p-6 md:p-8">
+        <div class="flex flex-col gap-2">
+          <h3 class="text-2xl md:text-[28px]">Dazu kommt eine Kaution</h3>
+          <p class="leading-relaxed text-muted">Ihr zahlt sie bei der Abholung. Bringt ihr alles vollständig und heil zurück, bekommt ihr sie wieder.</p>
+        </div>
+        {/* Treppe: je mehr Tische, desto höher die Stufe. */}
+        <dl class="mt-auto grid grid-cols-3 items-end gap-2 md:gap-3">
+          {KAUTION.map((k, i) => (
+            <div class="flex flex-col-reverse gap-2.5">
+              <dt class="text-center text-sm font-semibold sm:text-base">{KAUTION[i + 1] ? `${k.ab} bis ${KAUTION[i + 1].ab - 1} Tische` : `ab ${k.ab} Tischen`}</dt>
+              <dd class:list={['flex items-start justify-center rounded-2xl pt-4 font-display text-[clamp(22px,6.6vw,40px)] leading-none font-extrabold tracking-tight', ['h-[72px] bg-paper', 'h-[104px] bg-[#cfcfcf]', 'h-[140px] bg-ink text-paper'][i]]}>{k.betrag} €</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -86,6 +110,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
           <input type="hidden" name="subject" value="Neue Stehtischanfrage über die Website" />
           <input type="hidden" name="nummer" value="" />
           <input type="hidden" name="richtpreis" value="" />
+          <input type="hidden" name="kaution" value="" />
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <h3 class="text-[28px]">Unverbindlich anfragen</h3>
           <div class="grid gap-4 sm:grid-cols-2">
@@ -128,6 +153,10 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
               <span class="font-bold">Gesamtbetrag <span data-mwst class="font-normal text-muted max-sm:block max-sm:text-sm">inkl. MwSt.</span></span>
               <output data-summe class="font-display ml-auto text-[22px] leading-none font-extrabold whitespace-nowrap tabular-nums sm:text-[26px]"></output>
             </p>
+            <div class="mt-4 flex items-baseline justify-between gap-x-4 border-t border-dashed border-line-strong pt-4">
+              <p><span class="font-bold">zzgl. Kaution</span> <span class="block text-sm text-muted">Bei der Abholung zu zahlen, bei der Rückgabe bekommt ihr sie wieder.</span></p>
+              <output data-kaution class="flex-none text-lg font-bold whitespace-nowrap tabular-nums"></output>
+            </div>
             <p data-beleg-hinweis class="mt-3 text-sm text-muted"></p>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">

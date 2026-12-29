@@ -24,7 +24,7 @@ npm run preview   # gebaute Seite ansehen
 | Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
 | Veranstaltungsübersicht und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
-| Stehtischverleih: Bestand, Preise, Mietdauer | `src/data/stehtische.mjs` |
+| Stehtischverleih: Bestand, Preise, Kaution, Mietdauer | `src/data/stehtische.mjs` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |

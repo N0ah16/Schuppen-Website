@@ -1,6 +1,6 @@
 // Kalender und Anfrageformular des Stehtischverleihs. Die beiden Datumsfelder
 // sind die Quelle für den Zeitraum, der Kalender liest und füllt sie nur.
-import { anzahlTage, belegungAm, belegungImZeitraum, BESTAND, istDatum, MIETTAGE, MONATE_VORAUS, plusTage, PREISE } from '../data/stehtische.mjs';
+import { anzahlTage, belegungAm, belegungImZeitraum, BESTAND, istDatum, kautionFuer, MIETTAGE, MONATE_VORAUS, plusTage, PREISE } from '../data/stehtische.mjs';
 
 type Eintrag = { von: string; bis: string; tische: number; vergeben: boolean };
 
@@ -129,6 +129,10 @@ function zeichneAuswahl() {
     ? `Für mehr als ${MIETTAGE} Tage nennen wir euch den Preis mit unserer Antwort.`
     : 'Unverbindliche Übersicht, keine Rechnung.';
   finde('[data-summe]').textContent = laenger ? 'auf Anfrage' : summe;
+  // Die Kaution hängt nur von der Anzahl ab, auch bei längerer Miete.
+  const kaution = euro(kautionFuer(anzahl));
+  finde('[data-kaution]').textContent = kaution;
+  feld('kaution').value = `${kaution}, zu zahlen bei der Abholung`;
   feld('richtpreis').value = laenger ? 'auf Anfrage (längerer Zeitraum)' : `${summe} inkl. MwSt.`;
 
   finde('[data-hinweis]').textContent = !von ? 'Tippt auf den Tag der Abholung.' : !bis ? 'Und wann bringt ihr sie zurück?' : 'Euer Zeitraum ist markiert.';
