@@ -25,7 +25,7 @@ npm run preview   # gebaute Seite ansehen
 | Regeln für die regelmäßigen Feste | `src/data/regeln.ts` |
 | Veranstaltungsübersicht und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
-| Stehtischverleih: Bestand, Preise, Kaution, Mietdauer | `src/data/stehtische.mjs` |
+| Stehtischverleih: Abholort, Bestand, Preise, Kaution, Mietdauer | `src/data/stehtische.mjs` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |
