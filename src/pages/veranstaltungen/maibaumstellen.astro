@@ -18,14 +18,14 @@ const bilder = [
 ];
 const ev = veranstaltungen.find((v) => v.slug === 'maibaumstellen')!;
 ---
-<Layout title="Maibaumstellen" description="Maibaumstellen in Alleshausen am 30. April: Maibaum vor Publikum, Maiwacht am Lagerfeuer und Dennete aus dem Backhaus.">
+<Layout title="Maibaumstellen" description="Maibaumstellen in Alleshausen am 30. April: Speck- und Apfeldennete aus dem Backhaus, Getränke zugunsten des Kindergartens.">
   <Zurueck breit />
   <section class="shell-breit mt-5 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
     <div class="flex min-w-0 flex-col gap-5">
       <span class="eyebrow">Tradition in Alleshausen</span>
       <h1 class="text-[clamp(36px,11vw,88px)] leading-[.95] lg:text-[clamp(56px,6vw,86px)]">Maibaumstellen</h1>
-      <p class="lead">Jedes Jahr am 30. April stellen wir den Maibaum vor Publikum auf. Danach halten wir die Maiwacht mit Lagerfeuer, damit der Baum auch am nächsten Morgen noch steht.</p>
-      <p class="text-[17px] leading-relaxed text-muted">Für das leibliche Wohl sorgen die Backfrauen mit Speck- und Apfeldennete frisch aus dem Steinofen im Backhaus. Dazu gibt es Getränke zugunsten des Kindergartens, so hat die ganze Gemeinde etwas davon. Ein großes Dankeschön an alle Helferinnen und Helfer, die Ringe und Girlanden binden.</p>
+      <p class="lead">Jedes Jahr am 30. April stellen wir den Maibaum auf.</p>
+      <p class="lead">Für das leibliche Wohl sorgen die Backfrauen mit Speck- und Apfeldennete frisch aus dem Steinofen im Backhaus. Dazu gibt es Getränke zugunsten des Kindergartens, so hat die ganze Gemeinde etwas davon. Ein großes Dankeschön an alle Helferinnen und Helfer, die Ringe und Girlanden binden.</p>
       <TerminUndKalender ev={ev} />
     </div>
     <figure class="flex w-full min-w-0 flex-col gap-2.5">
