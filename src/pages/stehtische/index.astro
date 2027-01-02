@@ -29,14 +29,14 @@ const ortsdaten = {
   image: new URL((await getImage({ src: zweiTische, width: 1200 })).src, Astro.site).href,
   email: verein.mail.vorstand,
   priceRange: `${PREISE.tisch} € bis ${PREISE.tisch + PREISE.husse} € pro Tisch`,
-  address: { '@type': 'PostalAddress', streetAddress: ABHOLORT.strasse, postalCode: ABHOLORT.plz, addressLocality: ABHOLORT.ort, addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
+  address: { '@type': 'PostalAddress', postalCode: ABHOLORT.plz, addressLocality: ABHOLORT.ort, addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
   areaServed: ['Alleshausen', ...UMGEBUNG].map((name) => ({ '@type': 'City', name })),
   parentOrganization: { '@type': 'Organization', name: verein.name, url: new URL('/', Astro.site).href },
   makesOffer: [['Stehtisch mieten', PREISE.tisch], ['Weiße Husse mieten', PREISE.husse]].map(([name, price]) => ({
     '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', price, priceCurrency: 'EUR', itemOffered: { '@type': 'Product', name },
   })),
 };
-const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${ABHOLORT.strasse}, ${ABHOLORT.plz} ${ABHOLORT.ort}`)}`;
+const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${ABHOLORT.plz} ${ABHOLORT.ort}`)}`;
 const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
 ---
 <Layout title="Stehtische mieten in Alleshausen am Federsee" description={`${BESTAND} Stehtische mit weißer Husse mieten, ab ${PREISE.tisch} € pro Tisch. Abholung in ${ABHOLORT.plz} ${ABHOLORT.ort} am Federsee, nahe Bad Buchau, Riedlingen, Bad Schussenried und Biberach. Jetzt anfragen!`}>
@@ -45,7 +45,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
     <div class="grid items-center gap-x-14 gap-y-8 rounded-t-[28px] bg-hell p-6 md:rounded-t-[40px] md:p-10 lg:grid-cols-[1.15fr_1fr] lg:px-14 lg:py-12">
       <div class="flex min-w-0 flex-col items-start gap-6">
         <h1 class="text-[clamp(32px,5.2vw,76px)] leading-[.98]">Stehtische mieten in&nbsp;Alleshausen</h1>
-        <p class="lead max-w-[600px]">Für Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Bei uns bekommt ihr bis zu {BESTAND} Stehtische, mit oder ohne weiße Husse. <strong class="text-ink">Abholung in {ABHOLORT.plz} {ABHOLORT.ort} am Federsee.</strong></p>
+        <p class="lead max-w-[600px]">Für Geburtstag, Hochzeit, Sektempfang oder Vereinsfest: Bei uns bekommt ihr bis zu {BESTAND} Stehtische, mit oder ohne weiße Husse.</p>
         <div class="flex flex-wrap gap-3">
           <a href="#anfrage" class="btn btn-dark">Verfügbarkeit prüfen</a>
           <a href="#preise" class="btn btn-outline">Preise ansehen</a>
@@ -58,11 +58,11 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
         {/* Handy: Schrift links am Rand, Symbol rechts neben der Adresse. Ab md: Symbol links neben beidem. */}
         <div class="grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 md:w-auto md:grid-cols-[auto_1fr] md:gap-x-6 md:gap-y-2">
           <h2 class="col-span-2 text-[clamp(22px,7vw,28px)] leading-[1.05] md:col-span-1 md:text-[clamp(28px,3.2vw,44px)] md:col-start-2">Zur Abholung bereit</h2>
-          <address class="text-xl leading-snug font-semibold not-italic md:col-start-2 md:text-2xl">{ABHOLORT.strasse}<br />{ABHOLORT.plz} {ABHOLORT.ort}</address>
+          <address class="text-xl leading-snug font-semibold not-italic md:col-start-2 md:text-2xl">{ABHOLORT.plz} {ABHOLORT.ort}</address>
           <a href={route} aria-hidden="true" tabindex="-1" class="flex h-16 w-16 items-center justify-center rounded-2xl bg-paper text-ink md:col-start-1 md:row-span-2 md:row-start-1 md:h-24 md:w-24 md:rounded-3xl"><Icon name="map" class="h-9 w-9 md:h-13 md:w-13" /></a>
         </div>
         <p class="max-w-[600px] leading-relaxed text-night-muted">Praktisch für alle, die in der Nähe feiern: in {UMGEBUNG.slice(0, -1).join(', ')}, {UMGEBUNG.at(-1)} und rund um den Federsee.</p>
-        <a href={route} class="btn btn-light w-full sm:w-auto">Route planen</a>
+        <a href={route} class="btn btn-light w-full sm:w-auto">Route nach {ABHOLORT.ort}</a>
       </div>
       <Umgebungskarte class="mx-auto h-auto w-full max-w-[560px]" />
     </div>
@@ -94,7 +94,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
         <dl class="flex flex-1 flex-col justify-center gap-6">
           {[
             { icon: 'geld' as const, name: 'Bar', text: 'Ihr zahlt einfach vor Ort in Alleshausen.' },
-            { icon: 'beleg' as const, name: 'Auf Rechnung', text: 'Ihr bekommt eine Rechnung mit ausgewiesener Umsatzsteuer nach § 14 UStG. Schreibt uns eure Rechnungsadresse am besten gleich in die Nachricht.' },
+            { icon: 'beleg' as const, name: 'Auf Rechnung', text: 'Ihr bekommt eine Rechnung mit ausgewiesener Umsatzsteuer nach § 14 UStG, zahlbar innerhalb von 14 Tagen. Schreibt uns eure Rechnungsadresse am besten gleich in die Nachricht.' },
           ].map((z) => (
             <div class="grid grid-cols-[56px_1fr] gap-x-4 md:gap-x-5">
               <dt class="contents"><span class="row-span-2 flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-paper"><Icon name={z.icon} size={28} /></span><span class="font-display text-xl leading-tight font-extrabold">{z.name}</span></dt>
@@ -123,7 +123,8 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
 
   <section id="anfrage" aria-labelledby="anfrage-titel" class="shell-breit mt-20 md:mt-28" data-verleih>
     <h2 id="anfrage-titel" class="text-[clamp(38px,6vw,76px)] leading-[.98]">Wann feiert ihr?</h2>
-    <p class="lead mt-5 max-w-[820px]"><strong class="text-ink">„Angefragt“ heißt nicht „weg“.</strong> Der Kalender zeigt eingegangene Anfragen, noch keine festen Buchungen. Fragt also gern trotzdem an: Oft reichen die Tische für alle, oder jemand springt wieder ab. Sicher sind eure Tische erst mit unserer Zusage.</p>
+    <p class="lead mt-5 max-w-[820px]"><strong class="text-ink">„Angefragt“ heißt nicht „weg“.</strong> Der Kalender zeigt eingegangene Anfragen, noch keine festen Buchungen. Fragt also gern trotzdem an: Oft reichen die Tische für alle, oder jemand springt wieder ab.</p>
+    <p class="lead mt-4 max-w-[820px]">Sind die Tische frei, schicken wir euch ein Angebot. <strong class="text-ink">Fest gebucht sind sie, sobald ihr es bestätigt.</strong> Bis 7 Tage vor der Abholung könnt ihr kostenlos stornieren.</p>
 
     <div class="mt-9 grid items-start gap-5 xl:grid-cols-[1.15fr_1fr]">
       <div class="card min-w-0 p-4 sm:p-6 md:p-8 xl:sticky xl:top-24">
@@ -212,7 +213,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
         <div data-danke hidden class="flex flex-col items-start gap-4">
           <h3 tabindex="-1" class="text-[clamp(32px,4vw,48px)] leading-none outline-none">Danke, eure Anfrage ist da!</h3>
           <p data-danke-text class="lead"></p>
-          <p class="text-muted">Das ist noch keine Zusage. Wir melden uns per E-Mail, sobald wir geprüft haben, ob die Tische frei sind.</p>
+          <p class="text-muted">Wir prüfen, ob die Tische frei sind, und schicken euch dann per E-Mail ein Angebot. Fest gebucht sind sie, sobald ihr es bestätigt.</p>
           <button type="button" data-nochmal class="btn btn-outline cursor-pointer">Weitere Anfrage stellen</button>
         </div>
       </div>

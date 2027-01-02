@@ -79,8 +79,8 @@ Die Seite `/stehtische` besteht aus zwei getrennten Teilen:
   Netlify Blobs nur Zeitraum, Anzahl und Anfragenummer, keine Namen. Vorschauen
   haben einen eigenen Speicher, Tests landen also nicht im echten Kalender.
 
-Unter `/stehtische/verwaltung` werden Anfragen zugesagt, gelöscht oder selbst
-eingetragen. Das Passwort leitet sich aus `MITGLIEDER_SCHLUESSEL` ab und lässt
+Unter `/stehtische/verwaltung` werden Anfragen fest gebucht, gelöscht oder selbst
+eingetragen. Fest gebucht wird erst, wenn der Kunde das Angebot bestätigt hat. Das Passwort leitet sich aus `MITGLIEDER_SCHLUESSEL` ab und lässt
 sich mit `npm run stehtische-passwort -- <schluessel.txt>` anzeigen.
 
 ## Logo und Bilder

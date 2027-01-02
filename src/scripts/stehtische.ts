@@ -158,7 +158,7 @@ function zeichneAuswahl() {
     text = `In diesem Zeitraum können wir höchstens noch ${stueck(frei)} anbieten, die übrigen sind fest vergeben.`;
     tische.setCustomValidity(`Höchstens noch ${stueck(frei)} möglich.`);
   } else if (angefragt > 0) {
-    text = `${vergeben ? `${stueck(vergeben)} fest vergeben, ` : ''}${stueck(angefragt)} von ${BESTAND} angefragt, aber noch nicht zugesagt. Fragt gern trotzdem an!`;
+    text = `${vergeben ? `${stueck(vergeben)} fest vergeben, ` : ''}${stueck(angefragt)} von ${BESTAND} angefragt, aber noch nicht fest gebucht. Fragt gern trotzdem an!`;
   } else if (vergeben > 0) {
     text = `${stueck(vergeben)} fest vergeben, ${frei} noch frei. Das reicht für euch.`;
   }

@@ -7,8 +7,8 @@ export const BESTAND = 20;
 /** Mietpreise in Euro je Stück, inklusive Mehrwertsteuer. */
 export const PREISE = { tisch: 8, husse: 6 };
 
-/** Hier werden die Tische abgeholt (nicht die Vereinsadresse, die steht in site.ts). */
-export const ABHOLORT = { strasse: 'Mayerfeld 16', plz: '88422', ort: 'Alleshausen' };
+/** Hier werden die Tische abgeholt. Bewusst ohne Straße, die genaue Adresse steht im Angebot. */
+export const ABHOLORT = { plz: '88422', ort: 'Alleshausen' };
 
 /** Kaution in Euro je nach Anzahl der Tische. Zu zahlen bei der Abholung. */
 export const KAUTION = [

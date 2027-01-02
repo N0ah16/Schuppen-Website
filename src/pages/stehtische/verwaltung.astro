@@ -16,7 +16,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
     <p data-meldung role="alert" class="mt-4 font-semibold text-accent empty:hidden"></p>
 
     <div data-bereich hidden>
-      <p class="lead mt-5 max-w-[720px]">Mit „Zusagen“ werden die Tische im Kalender fest vergeben. Nach einer Absage löscht ihr den Eintrag. Name und E-Mail-Adresse findet ihr über die Anfragenummer in der E-Mail. Vergangene Einträge verschwinden von selbst.</p>
+      <p class="lead mt-5 max-w-[720px]">Sind die Tische frei, schickt ihr zuerst ein Angebot per E-Mail. Erst wenn es bestätigt ist, tippt ihr auf „Fest buchen“: Dann sind die Tische im Kalender vergeben. Wird nichts daraus oder wird storniert, löscht ihr den Eintrag. Name und E-Mail-Adresse findet ihr über die Anfragenummer in der E-Mail. Vergangene Einträge verschwinden von selbst.</p>
       <ul data-liste class="mt-8 flex flex-col gap-3"></ul>
       <form data-eintragen class="card mt-10 flex flex-col gap-5 p-6 md:p-8">
         <div>
@@ -77,7 +77,7 @@ const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
         if (loeschen.dataset.sicher) sende({ aktion: 'loeschen', nummer: e.nummer });
         else { loeschen.dataset.sicher = 'ja'; loeschen.textContent = 'Wirklich löschen?'; }
       });
-      knoepfe.append(e.vergeben ? knopf('Zusage zurücknehmen', 'btn-outline', () => sende({ aktion: 'zuruecknehmen', nummer: e.nummer })) : knopf('Zusagen', 'btn-dark', () => sende({ aktion: 'zusagen', nummer: e.nummer })), loeschen);
+      knoepfe.append(e.vergeben ? knopf('Buchung zurücknehmen', 'btn-outline', () => sende({ aktion: 'zuruecknehmen', nummer: e.nummer })) : knopf('Fest buchen', 'btn-dark', () => sende({ aktion: 'zusagen', nummer: e.nummer })), loeschen);
       li.append(text, knoepfe);
       return li;
     }));
