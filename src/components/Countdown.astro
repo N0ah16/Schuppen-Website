@@ -1,0 +1,97 @@
+---
+// Große Uhr bis zum Festbeginn, vor einem echten Foto aus dem Festzelt.
+// Während des Fests steht dort `jetzt`, danach verschwindet der Block.
+import Bild from './Bild.astro';
+import foto from '../assets/bilder/jubilaeum/party.jpg';
+interface Props { /** Beginn und Ende mit Zeitzone, z. B. 2027-07-02T18:30:00+02:00 */ beginn: string; ende: string; vor: string; nach: string; jetzt: string }
+const { beginn, ende, vor, nach, jetzt } = Astro.props;
+const teile = [
+  { name: 'tage', einheit: 'Tage', stellen: 3 },
+  { name: 'stunden', einheit: 'Stunden', stellen: 2 },
+  { name: 'minuten', einheit: 'Minuten', stellen: 2 },
+  { name: 'sekunden', einheit: 'Sekunden', stellen: 2 },
+];
+---
+<div data-uhr data-beginn={beginn} data-ende={ende} class="relative isolate overflow-hidden px-6 py-9 md:px-10 md:py-12 lg:px-14">
+  <Bild label="" src={foto} vorrang sizes="(min-width: 1440px) 1360px, 100vw" rund="" class="absolute inset-0 -z-20 h-full w-full object-[50%_62%]" />
+  <div class="schleier absolute inset-0 -z-10"></div>
+  <div data-laeuft>
+    <p data-vor class="font-display text-[clamp(24px,3.2vw,44px)] leading-tight font-extrabold text-balance">{vor}</p>
+    <p data-gesprochen class="sr-only"></p>
+    <div data-ziffern aria-hidden="true" class="invisible mt-5 grid grid-cols-3 items-end gap-x-3 gap-y-6 md:mt-7 lg:flex lg:justify-between lg:gap-x-6">
+      {teile.map((t, i) => (
+        <div class:list={['flex flex-col', i === 0 && 'col-span-3']}>
+          <span data-teil={t.name} class:list={['ziffern font-display font-extrabold', i === 0 ? 'text-[min(43vw,300px)] lg:text-[min(20vw,300px)]' : 'text-[min(17.5vw,150px)] lg:text-[min(10vw,150px)]']}>
+            {Array.from({ length: t.stellen }, () => <span class="stelle"><span>0</span></span>)}
+          </span>
+          <span data-einheit class:list={['font-bold', i === 0 ? 'mt-3 text-xl md:text-2xl' : 'mt-2 text-[15px] md:text-xl']}>{t.einheit}</span>
+        </div>
+      ))}
+    </div>
+    <p class="mt-7 text-lg font-semibold text-balance md:mt-9 md:text-[22px]">{nach}</p>
+  </div>
+  <p data-jetzt hidden class="font-display text-[clamp(44px,8vw,120px)] leading-[.95] font-extrabold">{jetzt}</p>
+</div>
+<noscript><style is:inline>[data-vor], [data-ziffern] { display: none !important; }</style></noscript>
+
+<style>
+  .schleier { background: linear-gradient(rgb(18 14 40 / .5), rgb(18 14 40 / .3) 45%, rgb(18 14 40 / .62)); }
+  .ziffern { display: flex; line-height: .74; margin-left: -.03em; }
+  /* Oben und unten abschneiden, damit neue Ziffern wie bei einem Zählwerk einrollen */
+  .stelle { overflow-x: visible; overflow-y: clip; padding-block: .04em; }
+  /* Feste Breite je Ziffer, damit beim Zählen nichts springt. Die Tage wechseln nur einmal am Tag. */
+  .ziffern:not([data-teil='tage']) .stelle { width: .63em; text-align: center; }
+  .stelle > span { display: block; }
+</style>
+
+<script>
+  const uhr = document.querySelector<HTMLElement>('[data-uhr]')!;
+  const finde = (name: string) => uhr.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const beginn = Date.parse(uhr.dataset.beginn!);
+  const ende = Date.parse(uhr.dataset.ende!);
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+  const EINZAHL: Record<string, string> = { tage: 'Tag', stunden: 'Stunde', minuten: 'Minute', sekunden: 'Sekunde' };
+  const teile = [...uhr.querySelectorAll<HTMLElement>('[data-teil]')].map((el) => {
+    const einheit = el.parentElement!.querySelector<HTMLElement>('[data-einheit]')!;
+    return { el, name: el.dataset.teil!, einheit, mehrzahl: einheit.textContent!, stellen: [...el.querySelectorAll<HTMLElement>('.stelle')] };
+  });
+  let erste = true;
+
+  function setze(teil: (typeof teile)[number], wert: number) {
+    // Bei den Tagen fallen führende Nullen weg, die Uhrzeit bleibt zweistellig.
+    const text = teil.name === 'tage' ? String(wert).padStart(3, ' ') : String(wert).padStart(2, '0');
+    teil.stellen.forEach((stelle, i) => {
+      const ziffer = stelle.firstElementChild!;
+      stelle.hidden = text[i] === ' ';
+      if (ziffer.textContent === text[i]) return;
+      ziffer.textContent = text[i];
+      if (!erste && !ruhig.matches) ziffer.animate([{ transform: 'translateY(-70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    });
+    // Am letzten Tag zählen nur noch Stunden, Minuten und Sekunden.
+    if (teil.name === 'tage') teil.el.parentElement!.hidden = wert === 0;
+    const einheit = wert === 1 ? EINZAHL[teil.name] : teil.mehrzahl;
+    if (teil.einheit.textContent !== einheit) teil.einheit.textContent = einheit;
+  }
+
+  function zeige() {
+    const jetzt = Date.now();
+    if (jetzt >= ende) { uhr.hidden = true; return; }
+    if (jetzt >= beginn) {
+      finde('laeuft').hidden = true;
+      finde('jetzt').hidden = false;
+      setTimeout(zeige, Math.min(ende - jetzt, 3600000));
+      return;
+    }
+    const rest = Math.ceil((beginn - jetzt) / 1000);
+    const werte = [Math.floor(rest / 86400), Math.floor(rest / 3600) % 24, Math.floor(rest / 60) % 60, rest % 60];
+    teile.forEach((t, i) => setze(t, werte[i]));
+    if (erste) {
+      const worte = teile.slice(0, 3).map((t, i) => `${werte[i]} ${t.einheit.textContent}`);
+      finde('gesprochen').textContent = `${worte[0]}, ${worte[1]} und ${worte[2]}`;
+      finde('ziffern').classList.remove('invisible');
+      erste = false;
+    }
+    setTimeout(zeige, 1000 - (Date.now() % 1000));
+  }
+  zeige();
+</script>

@@ -1,15 +1,12 @@
-// Reihenfolge und Breite der Veranstaltungskacheln. Wird beim Bauen und noch
-// einmal im Browser benutzt, damit die nächste Veranstaltung immer vorne steht.
+// Ordnet die Veranstaltungen nach Monaten. Wird beim Bauen und noch einmal im
+// Browser benutzt, damit die nächste Veranstaltung immer oben steht.
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
-/** Datum der nächsten Ausgabe; ohne kommenden Termin ganz ans Ende. */
-export const naechstesDatum = (enden: string[], heute: string) => enden.filter((e) => e >= heute).sort()[0] ?? '9999';
+export type Zeitraum = { beginn: string; ende: string; ungewiss?: boolean };
 
-/** Für jede Kachel: Darf sie zwei Spalten einnehmen, ohne eine Lücke in der Reihe zu lassen? */
-export function doppeltBreit(wuensche: boolean[], spalten: number) {
-  let belegt = 0;
-  return wuensche.map((breit) => {
-    const doppelt = breit && spalten - belegt >= 2;
-    belegt = (belegt + (doppelt ? 2 : 1)) % spalten;
-    return doppelt;
-  });
+/** Monat und Sortierwert der nächsten Ausgabe. Ohne kommenden Termin ganz unten. */
+export function einordnen(ausgaben: Zeitraum[], heute: string) {
+  const naechste = ausgaben.filter((a) => a.ende >= heute).sort((a, b) => a.beginn.localeCompare(b.beginn))[0];
+  if (naechste && !naechste.ungewiss) return { wert: naechste.beginn, monat: MONATE[Number(naechste.beginn.slice(5, 7)) - 1], jahr: naechste.beginn.slice(0, 4) };
+  return ausgaben.length && !naechste ? { wert: '9999', monat: 'Schon vorbei', jahr: '' } : { wert: '9998', monat: 'Noch offen', jahr: '' };
 }

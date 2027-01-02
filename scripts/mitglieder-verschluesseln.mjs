@@ -15,6 +15,14 @@ const schluessel = Buffer.from(readFileSync(join(ordner, 'schluessel.txt'), 'utf
 if (schluessel.length !== 32) throw new Error('schluessel.txt muss 32 Byte als Hex enthalten.');
 
 const { passwort, inhalt } = await import(pathToFileURL(resolve(ordner, 'inhalt.mjs')).href);
+// Tippfehler im Jahreskalender schon hier melden.
+for (const { jahr, tage } of inhalt.kalender) {
+  for (const [datum, art, titel] of tage) {
+    const echt = new Date(`${jahr}-${datum}T12:00:00Z`);
+    if (!'vagfs'.includes(art) || art.length !== 1 || Number.isNaN(echt.getTime()) || echt.toISOString().slice(5, 10) !== datum) throw new Error(`Jahreskalender ${jahr}: Bitte Datum und Kürzel prüfen bei „${datum} ${art} ${titel}“.`);
+  }
+}
+
 const dateien = {};
 for (const { dateien: liste } of inhalt.dokumente) {
   for (const d of liste) dateien[d.id] = { name: d.datei, base64: readFileSync(join(ordner, 'dokumente', d.datei)).toString('base64') };

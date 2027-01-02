@@ -1,14 +1,26 @@
-// Terminlisten je Jahr. Neues Jahr: einfach einen Eintrag ergänzen.
+// Feste Termine je Jahr. Die regelmäßigen Feste kommen für die nächsten Jahre
+// von selbst dazu (regeln.ts). Hier nur eintragen, was feststeht oder von der
+// Regel abweicht; der Eintrag ersetzt dann den berechneten Termin.
 // datum im Format JJJJ-MM-TT, bis = optionales Enddatum bei mehrtägigen Terminen.
-export type Termin = { datum: string; bis?: string; titel: string; uhrzeit?: string; ort?: string };
+import { nachRegeln } from './regeln';
 
-export const termine: Record<number, Termin[]> = {
+export type Termin = {
+  datum: string;
+  bis?: string;
+  titel: string;
+  uhrzeit?: string;
+  ort?: string;
+  /** Nach der Regel berechnet, kann sich noch ändern: „Voraussichtlich“ */
+  vorlaeufig?: boolean;
+  /** Ob das Fest in diesem Jahr stattfindet, ist offen. Das Datum dient nur dazu, danach weiterzurücken. */
+  ungewiss?: boolean;
+};
+
+const termine: Record<number, Termin[]> = {
   2027: [
-    { datum: '2027-02-28', titel: 'Ringpaschen' },
+    { datum: '2027-02-14', titel: 'Ringpaschen' },
     { datum: '2027-04-30', titel: 'Maibaumstellen' },
     { datum: '2027-07-02', bis: '2027-07-04', titel: 'Jubiläums-Festwochenende', ort: 'Festplatz' },
-    { datum: '2027-07-31', titel: 'Cocktailparty', uhrzeit: 'ab 20 Uhr', ort: 'Schuppen' },
-    { datum: '2027-08-01', titel: 'Dorfhockete', uhrzeit: 'ab 10 Uhr', ort: 'Schuppen' },
     { datum: '2027-10-08', titel: 'Äffles-Fescht', uhrzeit: 'ab 20 Uhr', ort: 'Federseehalle' },
     { datum: '2027-11-12', titel: 'Ausbildungsmesse', uhrzeit: '8 bis 15 Uhr', ort: 'Campus im Grünen' },
     { datum: '2027-12-26', titel: 'Irish Party mit Open Stage', ort: 'Schuppen' },
@@ -39,12 +51,14 @@ export const termine: Record<number, Termin[]> = {
   ],
 };
 
-const jahre = Object.keys(termine)
-  .map(Number)
-  .sort((a, b) => b - a);
+// Regelmäßige Feste ab 2027 bis fünf Jahre nach dem letzten Bauen der Seite.
+for (let jahr = 2027; jahr <= new Date().getFullYear() + 5; jahr++) {
+  const fest = termine[jahr] ?? [];
+  termine[jahr] = [...fest, ...nachRegeln(jahr, fest.map((t) => t.titel))];
+}
 
-/** Jahre, die der Kalender unter „Veranstaltungen“ zeigt. */
-export const kalenderJahre = [2026, 2027];
+/** Alle Termine aufsteigend, auch die ungewissen. */
+export const alleTermine = Object.values(termine).flat().sort((a, b) => a.datum.localeCompare(b.datum));
 
 /** Nächster eingetragener Termin mit diesem Titel (oder der letzte, wenn keiner mehr kommt). */
 export function terminFuer(titel: string) {
@@ -79,7 +93,7 @@ export function formatiere(t: Termin) {
       : t.datum.slice(0, 4) === t.bis?.slice(0, 4)
         ? d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })
         : lang;
-  const langMitTag = langBis ? `${WOCHENTAGE[d.getDay()]}, ${anfang} bis ${langBis}` : `${WOCHENTAGE[d.getDay()]}, ${lang}`;
+  const langMitTag = `${t.vorlaeufig ? 'Voraussichtlich ' : ''}${WOCHENTAGE[d.getDay()]}, ${langBis ? `${anfang} bis ${langBis}` : lang}`;
   return {
     tag: String(d.getDate()).padStart(2, '0'),
     monat: MONATE[d.getMonth()],
@@ -91,9 +105,5 @@ export function formatiere(t: Termin) {
   };
 }
 
-/** Alle Termine aufsteigend sortiert; der „Nächster Termin“-Block sucht daraus den nächsten. */
-export function kommendeKandidaten() {
-  return jahre
-    .flatMap((j) => termine[j])
-    .sort((a, b) => a.datum.localeCompare(b.datum));
-}
+/** Alle Termine, die stattfinden; der „Nächster Termin“-Block sucht daraus den nächsten. */
+export const kommendeKandidaten = () => alleTermine.filter((t) => !t.ungewiss);

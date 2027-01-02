@@ -3,7 +3,7 @@
 Neue Website für www.amitie-club.de, gebaut mit [Astro](https://astro.build) und
 [Tailwind CSS](https://tailwindcss.com). Die Seite ist komplett statisch:
 keine Datenbank, Schriften liegen im Repository. Ausnahme ist der
-Mitgliederbereich (siehe unten).
+Mitgliederbereich und der Kalender des Stehtischverleihs (siehe unten).
 
 ## Lokal starten
 
@@ -21,24 +21,29 @@ npm run preview   # gebaute Seite ansehen
 | Was | Datei |
 |---|---|
 | Vereinsdaten, Adresse, Vorstand, Mail, Social Links | `src/data/site.ts` |
-| Termine je Jahr (Startseite, Kalender unter Veranstaltungen, Kalenderdatei) | `src/data/termine.ts` |
-| Veranstaltungskacheln und einfache Infoseiten | `src/data/veranstaltungen.ts` |
+| Feste Termine je Jahr (Startseite, Veranstaltungen, Kalenderdateien) | `src/data/termine.ts` |
+| Regeln für die regelmäßigen Feste | `src/data/regeln.ts` |
+| Veranstaltungsübersicht und einfache Infoseiten | `src/data/veranstaltungen.ts` |
 | Programm der Festwochenenden 2022 und 2027 | `src/data/festwochenenden.ts` |
+| Stehtischverleih: Abholort, Bestand, Preise, Kaution, Mietdauer | `src/data/stehtische.mjs` |
 | Seiten | `src/pages/` |
 | Kopf- und Fußzeile | `src/layouts/Layout.astro` |
 | Farben und Schriften | `src/styles/global.css` |
 | Fotos und Flyer | `src/assets/bilder/` (siehe `LIESMICH.md` dort) |
 | Fotostrecken der Infoseiten | `info.fotos` in `src/data/veranstaltungen.ts`, Anzeige über `src/components/Galerie.astro` |
 
-Neuen Termin eintragen: in `src/data/termine.ts` beim Jahr eine Zeile ergänzen.
-Der Block „Nächster Termin“, die Reihenfolge der Kacheln und der Kalender
-aktualisieren sich im Browser von selbst.
+Die regelmäßigen Feste rücken von selbst weiter: Ist ein Fest vorbei, zeigt die
+Website den Termin im nächsten Jahr. Die Regeln dafür stehen in
+`src/data/regeln.ts` und reichen fünf Jahre über das letzte Bauen der Seite
+hinaus. Berechnete Termine, die sich noch ändern können, heißen
+„Voraussichtlich“. Steht ein Termin fest oder weicht er ab: in
+`src/data/termine.ts` beim Jahr eine Zeile ergänzen, sie ersetzt den berechneten.
 
 ## Seiten
 
 Start, Über uns, Veranstaltungen (mit Äffles-Fescht, Maibaumstellen,
-Ausbildungsmesse, Jubiläum 2027, Festwochenende 2022 inkl. Sponsoren), Kalender 2026/2027,
-Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
+Ausbildungsmesse, Jubiläum 2027, Festwochenende 2022 inkl. Sponsoren), Kalender,
+Stehtischverleih, Kontakt, Mitglieder (mit Passwort), Impressum, Datenschutz, 404.
 
 Alte Wix-Adressen (`/aeffles-fescht`, `/2025`, `/member-area` …) leiten auf
 die neuen Seiten weiter, siehe `redirects` in `astro.config.mjs`.
@@ -59,7 +64,24 @@ liefert die Inhalte erst danach aus. Aufgebaut werden sie in
   `npm run mitglieder -- <Ordner>` ausführen und `intern/mitglieder.mjs`
   committen. Auch das Passwort steht in `inhalt.mjs`; wird es geändert, müssen
   sich alle neu anmelden.
+- **Kalender zum Abonnieren:** `netlify/lib/mitglieder-kalender.mjs` baut sie aus
+  dem Jahreskalender. Die Links enthalten eine geheime Kennung, die sich mit dem
+  Passwort ändert; danach müssen alle ihre Kalender neu abonnieren.
 - **Nie** Klartext, Passwort oder Schlüssel committen.
+
+## Stehtischverleih
+
+Die Seite `/stehtische` besteht aus zwei getrennten Teilen:
+
+- **Formular** `stehtische` über Netlify Forms. Die Empfängeradresse wird nur in
+  Netlify eingestellt (Forms → Form notifications), nicht im Code.
+- **Kalender** über `netlify/functions/stehtische.mjs`. Gespeichert werden in
+  Netlify Blobs nur Zeitraum, Anzahl und Anfragenummer, keine Namen. Vorschauen
+  haben einen eigenen Speicher, Tests landen also nicht im echten Kalender.
+
+Unter `/stehtische/verwaltung` werden Anfragen fest gebucht, gelöscht oder selbst
+eingetragen. Fest gebucht wird erst, wenn der Kunde das Angebot bestätigt hat. Das Passwort leitet sich aus `MITGLIEDER_SCHLUESSEL` ab und lässt
+sich mit `npm run stehtische-passwort -- <schluessel.txt>` anzeigen.
 
 ## Logo und Bilder
 

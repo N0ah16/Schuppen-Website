@@ -2,6 +2,7 @@
 // Einfache Infoseite für alle Veranstaltungen mit `info` in veranstaltungen.ts.
 import Layout from '../../layouts/Layout.astro';
 import Bild from '../../components/Bild.astro';
+import Lupe from '../../components/Lupe.astro';
 import Galerie from '../../components/Galerie.astro';
 import Zurueck from '../../components/Zurueck.astro';
 import TerminUndKalender from '../../components/TerminUndKalender.astro';
@@ -15,15 +16,16 @@ const info = ev.info!;
 ---
 <Layout title={ev.titel} description={ev.text}>
   <Zurueck breit />
-  <section class="shell-breit mt-5 grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+  <section class:list={['shell-breit mt-5 grid items-center gap-10 lg:gap-16', ev.bilder.length > 1 ? 'lg:grid-cols-[1fr_1.35fr]' : 'md:grid-cols-2']}>
     <div class="flex min-w-0 flex-col gap-5">
       <h1 class="text-[clamp(28px,9vw,72px)] leading-none md:text-[clamp(32px,4.6vw,68px)]">{ev.titel}</h1>
       {info.absaetze.map((a) => <p class="lead">{a}</p>)}
       <TerminUndKalender ev={ev} />
+      {info.programm && <h2 class="mt-2 text-2xl">Programm</h2>}
       {info.programm && (
-        <dl class="card mt-2 overflow-hidden">
+        <dl class="card overflow-hidden">
           {info.programm.map((p) => (
-            <div class="flex flex-col gap-1 border-b border-cream px-6 py-4 last:border-0">
+            <div class="flex flex-col gap-1 border-b border-hell px-6 py-4 last:border-0">
               <dt class="font-bold text-accent">{p.wann}</dt>
               <dd class="text-[17px]">{p.was}</dd>
             </div>
@@ -31,8 +33,8 @@ const info = ev.info!;
         </dl>
       )}
     </div>
-    <div class:list={['grid gap-4', ev.bilder.length > 1 && 'grid-cols-2']}>
-      {ev.bilder.map((b, i) => <Bild label={b.text} src={b.foto} sofort vorrang={i === 0} rund="rounded-2xl" class={b.foto ? 'h-auto w-full' : 'aspect-[5/4] w-full'} />)}
+    <div data-galerie class:list={['grid gap-4', ev.bilder.length > 1 && 'sm:grid-cols-2']}>
+      {ev.bilder.map((b, i) => <Lupe src={b.foto} label={b.text}><Bild label={b.text} src={b.foto} sofort vorrang={i === 0} rund="rounded-2xl" class="h-auto w-full" /></Lupe>)}
     </div>
   </section>
   {info.fotos && (

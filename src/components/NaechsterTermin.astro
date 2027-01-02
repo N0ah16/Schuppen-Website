@@ -5,14 +5,14 @@ import { seiteFuer } from '../data/veranstaltungen';
 
 // Beim Bauen den nächsten Termin bestimmen; im Browser wird das per Skript
 // noch einmal geprüft, damit die Anzeige auch Wochen nach dem Build stimmt.
-const alle = kommendeKandidaten().map((t) => ({ ...t, ...formatiere(t), ics: icsPfad([t]), href: seiteFuer(t.titel) ?? '/veranstaltungen#termine' }));
 const heute = new Date().toISOString().slice(0, 10);
-const naechster = alle.find((t) => t.ende >= heute);
+const alle = kommendeKandidaten().filter((t) => (t.bis ?? t.datum) >= heute).map((t) => ({ ...t, ...formatiere(t), ics: icsPfad([t]), href: seiteFuer(t.titel) ?? '/veranstaltungen#termine' }));
+const naechster = alle[0];
 ---
 <section aria-labelledby="naechster" class="shell-breit mt-14">
   <div class="group relative flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-ink p-7 text-paper md:p-9" data-naechster>
     <div class="flex flex-wrap items-center gap-7">
-      <div class="flex h-[104px] w-[104px] flex-none flex-col items-center justify-center rounded-[20px] bg-accent">
+      <div class="flex h-[104px] w-[104px] flex-none flex-col items-center justify-center rounded-[20px] bg-paper text-ink">
         <span class="font-display text-[44px] leading-none font-extrabold" data-feld="tag">{naechster?.tag ?? '–'}</span>
         <span class="text-sm font-bold tracking-[0.1em]" data-feld="monat">{naechster?.monat ?? ''}</span>
       </div>

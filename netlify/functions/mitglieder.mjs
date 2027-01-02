@@ -4,6 +4,7 @@
 import { createDecipheriv, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import paket from '../../intern/mitglieder.mjs';
+import { mitgliederKalender } from '../lib/mitglieder-kalender.mjs';
 
 const COOKIE = 'mitglied';
 const GUELTIG = 30 * 24 * 60 * 60; // Sekunden
@@ -30,6 +31,11 @@ const gleich = (a, b) => timingSafeEqual(hash(a), hash(b));
 // Das Passwort steckt mit in der Signatur: Wird es geändert, müssen sich alle neu anmelden.
 const signatur = (bis, { schluessel, passwort }) => createHmac('sha256', schluessel).update(`${bis}|${passwort}`).digest('hex');
 
+// Kalender-Apps können sich nicht anmelden. Der Link enthält deshalb eine geheime
+// Kennung, die mit dem Passwort wechselt.
+const kalenderKennung = ({ schluessel, passwort }) => createHmac('sha256', schluessel).update(`kalender|${passwort}`).digest('hex').slice(0, 40);
+const fuerMitglieder = (bereich) => ({ ...bereich.inhalt, kalenderLink: `/api/mitglieder/kalender/${kalenderKennung(bereich)}` });
+
 function angemeldet(req, bereich) {
   const wert = (req.headers.get('cookie') ?? '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
   const [bis = '', sig = ''] = (wert ?? '').split('.');
@@ -54,15 +60,22 @@ export default async (req) => {
       return antwort(401, { fehler: 'passwort' });
     }
     const bis = String(Math.floor(Date.now() / 1000) + GUELTIG);
-    return antwort(200, bereich.inhalt, cookie(`${bis}.${signatur(bis, bereich)}`, GUELTIG));
+    return antwort(200, fuerMitglieder(bereich), cookie(`${bis}.${signatur(bis, bereich)}`, GUELTIG));
   }
 
   if (req.method !== 'GET') return antwort(405, { fehler: 'methode' });
+  if (teile[2] === 'kalender') {
+    const was = (teile[4] ?? '').replace(/\.ics$/, '');
+    const einmalig = new URL(req.url).searchParams.has('datei');
+    const text = gleich(teile[3] ?? '', kalenderKennung(bereich)) ? mitgliederKalender(bereich.inhalt.kalender, was, einmalig) : undefined;
+    if (!text) return new Response('Diesen Kalender gibt es nicht.', { status: 404, headers: kopf });
+    return new Response(text, { headers: { ...kopf, 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': `${einmalig ? 'attachment' : 'inline'}; filename="amitie-club-${was}.ics"` } });
+  }
   const istDatei = teile[2] === 'datei';
   if (!angemeldet(req, bereich)) {
     return istDatei ? new Response(null, { status: 302, headers: { ...kopf, Location: '/mitglieder' } }) : antwort(401, { fehler: 'anmelden' });
   }
-  if (!istDatei) return antwort(200, bereich.inhalt);
+  if (!istDatei) return antwort(200, fuerMitglieder(bereich));
 
   const id = teile[3] ?? '';
   if (!Object.hasOwn(bereich.dateien, id)) return antwort(404, { fehler: 'datei' });
@@ -73,6 +86,6 @@ export default async (req) => {
 };
 
 export const config = {
-  path: ['/api/mitglieder', '/api/mitglieder/datei/:id'],
+  path: ['/api/mitglieder', '/api/mitglieder/datei/:id', '/api/mitglieder/kalender/:kennung/:name'],
   rateLimit: { windowLimit: 40, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };

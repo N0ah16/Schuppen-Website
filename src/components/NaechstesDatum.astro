@@ -1,0 +1,9 @@
+---
+// Datum der nächsten Ausgabe als Text. Rückt wie TerminUndKalender (dessen
+// Skript auch hier wirkt) im Browser weiter, sobald eine Ausgabe vorbei ist.
+import { ausgaben } from '../data/kalender';
+import { formatiere } from '../data/termine';
+interface Props { titel: string; mitUhrzeit?: boolean }
+const { titel, mitUhrzeit = false } = Astro.props;
+---
+{ausgaben([titel]).map((a, i) => <span data-ausgabe={a.ende} hidden={i > 0}>{a.ungewiss ? 'Noch ungewiss' : [formatiere(a.liste[0]).langMitTag, mitUhrzeit && a.liste[0].uhrzeit].filter(Boolean).join(', ')}</span>)}

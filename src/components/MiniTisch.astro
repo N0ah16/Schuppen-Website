@@ -1,0 +1,21 @@
+---
+// Gezeichneter Stehtisch in der Schriftfarbe. `data-an` und `data-husse` steuern
+// per CSS, ob er ausgewählt ist und ob ihn eine Husse (gestrichelt) umgibt.
+interface Props { an?: boolean; husse?: boolean; class?: string }
+const { an = false, husse = false, class: klasse = '' } = Astro.props;
+---
+<span data-tisch data-an={an || undefined} data-husse={husse || undefined} class:list={['mini', klasse]}>
+  <svg aria-hidden="true" viewBox="0 0 40 52" class="h-auto w-full">
+    <path d="M20 10v32M12 45l8-5 8 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="husse" d="M2.5 11C9 23 9 36 3.5 50q16.5-3 33 0C31 36 31 23 37.5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.6" />
+    <ellipse cx="20" cy="8" rx="18" ry="5.5" fill="currentColor" />
+  </svg>
+</span>
+
+<style is:global>
+  .mini { color: var(--color-line-strong); transition: color .2s ease, translate .2s ease; }
+  .mini .husse { opacity: 0; transition: opacity .2s ease; }
+  .mini[data-an] { color: inherit; }
+  .mini[data-husse] .husse { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { [data-tische] .mini[data-an] { translate: 0 -3px; } }
+</style>

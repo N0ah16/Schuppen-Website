@@ -1,78 +1,75 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
-import JubilaeumBanner from '../../components/JubilaeumBanner.astro';
 import Jahreskalender from '../../components/Jahreskalender.astro';
 import Bild from '../../components/Bild.astro';
 import Icon from '../../components/Icon.astro';
 import kingRalf from '../../assets/bilder/jubilaeum/king-ralf.jpg';
 import lasershow from '../../assets/bilder/jubilaeum/lasershow.jpg';
-import { ausgaben } from '../../data/kalender';
-import { formatiere } from '../../data/termine';
-import { doppeltBreit, naechstesDatum } from '../../data/reihenfolge';
+import { ausgaben, wechseltage } from '../../data/kalender';
+import { einordnen } from '../../data/reihenfolge';
 import { veranstaltungen } from '../../data/veranstaltungen';
 
 const heute = new Date().toISOString().slice(0, 10);
-const datum = (titel: string[]) => naechstesDatum(ausgaben(titel).map((a) => formatiere(a[a.length - 1]).ende), heute);
-const sortiert = veranstaltungen.filter((ev) => !ev.hervorgehoben).sort((a, b) => datum(a.termine).localeCompare(datum(b.termine)));
-const breit = sortiert.map((ev) => !!ev.breit);
-const md = doppeltBreit(breit, 2);
-const lg = doppeltBreit(breit, 3);
+const zeilen = veranstaltungen
+  .map((ev) => ({ ev, ...einordnen(ausgaben(ev.termine), heute) }))
+  .sort((a, b) => a.wert.localeCompare(b.wert));
 ---
 <Layout title="Veranstaltungen" description="Alle Feste des Amitié-Clubs Alleshausen: Ringpaschen, Maibaumstellen, Feierabendhockete, Cocktailparty, Dorfhockete, Äffles-Fescht, Ausbildungsmesse und Irish Party.">
-  <section class="shell-breit flex flex-wrap items-end justify-between gap-6 pt-14">
-    <div class="flex flex-col gap-4">
-      <h1 class="text-[clamp(32px,10vw,76px)] leading-none">Veranstaltungen</h1>
-      <p class="lead max-w-[640px]">Vom Ringpaschen im Februar bis zur Irish Party an Weihnachten: Hier findet ihr alles, was wir übers Jahr organisieren. 2027 kommt noch etwas Besonderes dazu.</p>
+  <section class="shell-breit flex flex-wrap items-end justify-between gap-6 pt-10 md:pt-12">
+    <div class="flex flex-col gap-3">
+      <h1 class="text-[clamp(32px,10vw,60px)] leading-none">Veranstaltungen</h1>
+      <p class="lead max-w-[640px]">Unser Jahr auf einen Blick, Monat für Monat.</p>
     </div>
-    <a href="/termine.ics" download class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
+    <a href="/termine.ics" download data-alle={wechseltage().join(' ')} class="btn btn-accent"><Icon name="calendar" />Alle Termine in den Kalender</a>
   </section>
 
-  <div class="shell-breit mt-10"><JubilaeumBanner /></div>
-
-  <section aria-label="Veranstaltungen" data-kacheln class="shell-breit mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-    {sortiert.map((ev, i) => <EventCard ev={ev} doppeltMd={md[i]} doppeltLg={lg[i]} />)}
-  </section>
+  <ol aria-label="Veranstaltungen nach Monaten" data-zeilen class="uebersicht shell-breit mt-8 md:mt-10">
+    {zeilen.map(({ ev, monat, jahr }, i) => <EventCard ev={ev} monat={monat} jahr={jahr} neu={i === 0 || zeilen[i - 1].monat + zeilen[i - 1].jahr !== monat + jahr} />)}
+  </ol>
 
   <Jahreskalender />
 
   <section aria-labelledby="archiv" class="shell-breit mt-24">
-    <div class="flex flex-wrap items-center gap-10 rounded-[28px] bg-ink p-6 text-paper md:p-10">
-      <div class="flex flex-[1_1_360px] flex-col gap-3.5">
+    <div class="flex flex-wrap items-center gap-x-10 gap-y-6 rounded-[28px] bg-ink p-6 text-paper md:p-8">
+      <div class="flex flex-[1_1_360px] flex-col gap-3">
         <span class="text-[13px] font-bold tracking-[0.14em] text-accent-light uppercase">Archiv</span>
-        <h2 id="archiv" class="text-[clamp(26px,8vw,36px)] leading-[1.05] md:text-[40px]">Jubiläums-Festwochenende<br />1.–3. Juli 2022</h2>
-        <p class="leading-relaxed text-night-muted">50 Jahre Amitié-Club: King Ralf auf der Ladefläche, Luke Miller mit Lasershow und zum Abschluss die Hockete für Jung und Alt. Schaut euch an, wie wir gefeiert haben, denn vom 2. bis 4. Juli 2027 geht es wieder rund.</p>
-        <div class="mt-1.5 flex flex-wrap gap-3">
-          <a href="/veranstaltungen/festwochenende-2022" class="btn btn-light">Bilder &amp; Programm</a>
-          <a href="/veranstaltungen/festwochenende-2027" class="btn btn-outline-light">Zum Jubiläum 2027</a>
-        </div>
+        <h2 id="archiv" class="text-[clamp(24px,7vw,32px)] leading-[1.05]">Jubiläums-Festwochenende 2022</h2>
+        <p class="leading-relaxed text-night-muted">50 Jahre Amitié-Club: Schaut euch an, wie wir vom 1. bis 3. Juli 2022 mit King Ralf, Luke Miller und der Hockete gefeiert haben.</p>
+        <a href="/veranstaltungen/festwochenende-2022" class="btn btn-light mt-1.5 self-start">Bilder &amp; Programm</a>
       </div>
-      <div class="grid flex-[1_1_420px] grid-cols-2 gap-3 md:gap-4">
-        <Bild label="King Ralf auf der Ladefläche eines alten Pick-ups im Festzelt" src={kingRalf} sizes="(min-width: 1024px) 330px, 50vw" rund="rounded-[20px]" class="aspect-[4/5] w-full" />
-        <Bild label="Lasershow über der Bühne im vollen Festzelt" src={lasershow} sizes="(min-width: 1024px) 330px, 50vw" rund="rounded-[20px]" class="aspect-[4/5] w-full" />
+      <div class="grid flex-[1_1_360px] grid-cols-2 gap-3 md:gap-4">
+        <Bild label="King Ralf auf der Ladefläche eines alten Pick-ups im Festzelt" src={kingRalf} sizes="(min-width: 1024px) 330px, 50vw" rund="rounded-[20px]" class="aspect-[4/3] w-full" />
+        <Bild label="Lasershow über der Bühne im vollen Festzelt" src={lasershow} sizes="(min-width: 1024px) 330px, 50vw" rund="rounded-[20px]" class="aspect-[4/3] w-full" />
       </div>
     </div>
   </section>
 </Layout>
 
-<script>
-  import { doppeltBreit, naechstesDatum } from '../../data/reihenfolge';
+<style>
+  /* Abstand zwischen zwei Monaten größer als innerhalb eines Monats, mit feiner Linie */
+  .uebersicht > :global(.zeile + .zeile) { margin-top: 12px; }
+  .uebersicht > :global(.zeile + .zeile:has(> h2:not([hidden]))) { margin-top: 20px; border-top: 1px solid var(--color-line); padding-top: 20px; }
+</style>
 
-  // Ist seit dem letzten Bauen der Seite ein Termin vorbei, rücken die Kacheln nach.
+<script>
+  import { einordnen } from '../../data/reihenfolge';
+
+  // Ist seit dem letzten Bauen der Seite ein Termin vorbei, rücken die Zeilen nach.
   const j = new Date();
   const heute = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
-  const datum = (k: HTMLElement) => naechstesDatum([...k.querySelectorAll<HTMLElement>('[data-ausgabe]')].map((a) => a.dataset.ausgabe!), heute);
-  document.querySelectorAll<HTMLElement>('[data-kacheln]').forEach((box) => {
-    const vorher = [...box.querySelectorAll<HTMLElement>('.kachel')];
-    const kacheln = [...vorher].sort((a, b) => datum(a).localeCompare(datum(b)));
-    if (kacheln.every((k, i) => k === vorher[i])) return;
-    const breit = kacheln.map((k) => 'breit' in k.dataset);
-    const md = doppeltBreit(breit, 2);
-    const lg = doppeltBreit(breit, 3);
-    kacheln.forEach((k, i) => {
-      k.classList.toggle('doppelt-md', md[i]);
-      k.classList.toggle('doppelt-lg', lg[i]);
-      box.append(k);
-    });
+  const alle = document.querySelector<HTMLElement>('[data-alle]')!;
+  const stand = alle.dataset.alle!.split(' ').find((tag) => tag >= heute);
+  if (stand) alle.setAttribute('href', `/kalender/alle-${stand}.ics`);
+
+  const liste = document.querySelector<HTMLElement>('[data-zeilen]')!;
+  const zeilen = [...liste.querySelectorAll<HTMLElement>('.zeile')]
+    .map((el) => ({ el, ...einordnen([...el.querySelectorAll<HTMLElement>('[data-ausgabe]')].map((a) => ({ beginn: a.dataset.beginn!, ende: a.dataset.ausgabe!, ungewiss: 'ungewiss' in a.dataset })), heute) }))
+    .sort((a, b) => a.wert.localeCompare(b.wert));
+  zeilen.forEach(({ el, monat, jahr }, i) => {
+    el.querySelector('[data-name]')!.textContent = monat;
+    el.querySelector('[data-jahr]')!.textContent = jahr;
+    el.querySelector<HTMLElement>('[data-monat]')!.hidden = i > 0 && zeilen[i - 1].monat + zeilen[i - 1].jahr === monat + jahr;
+    if (liste.children[i] !== el) liste.insertBefore(el, liste.children[i]);
   });
 </script>

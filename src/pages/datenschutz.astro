@@ -4,12 +4,13 @@ import { verein } from '../data/site';
 
 // Bei neuen Diensten (Karten, Videos, Statistik, Ticketverkauf …) muss diese
 // Erklärung vor der Veröffentlichung ergänzt werden.
-const stand = '22. Dezember 2026';
+const stand = '28. Dezember 2026';
 const inhalt = [
   ['verantwortlich', 'Wer verantwortlich ist'],
   ['hosting', 'Aufruf der Website und Hosting'],
   ['cookies', 'Cookies, Schriften und Statistik'],
   ['kontakt', 'Kontaktformular und E-Mail'],
+  ['stehtische', 'Stehtischverleih'],
   ['mitglieder', 'Mitgliederbereich'],
   ['fotos', 'Fotos, Namen und Sponsoren'],
   ['instagram', 'Unser Auftritt bei Instagram'],
@@ -23,6 +24,7 @@ const titel = (id: string) => {
   const i = inhalt.findIndex(([k]) => k === id);
   return `${i + 1}. ${inhalt[i][1]}`;
 };
+const abschnitt = (id: string) => `Abschnitt ${inhalt.findIndex(([k]) => k === id) + 1}`;
 ---
 <Layout title="Datenschutz" description="Datenschutzerklärung des Amitié-Club Alleshausen e.V.">
   <section class="shell flex flex-wrap items-start gap-12 pt-14">
@@ -67,7 +69,7 @@ const titel = (id: string) => {
       </ul>
       <p>Diese Daten werden vorübergehend in Protokollen (Server-Logfiles) gespeichert. Wir brauchen sie, um die Website auszuliefern, Fehler zu finden und Angriffe abzuwehren. Wir führen sie nicht mit anderen Daten zusammen und erstellen daraus keine Nutzungsprofile.</p>
       <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist eine sichere und funktionierende Website.</p>
-      <p><strong>Hosting-Anbieter</strong> ist die Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. Netlify verarbeitet die Daten in unserem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28 DSGVO) und liefert die Website über ein weltweites Servernetz aus. Dabei können Daten in die USA gelangen, siehe <a class="link" href="#empfaenger">Abschnitt 9</a>. Mehr dazu steht in der <a class="link" href="https://www.netlify.com/privacy/">Datenschutzerklärung von Netlify</a> (Englisch).</p>
+      <p><strong>Hosting-Anbieter</strong> ist die Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. Netlify verarbeitet die Daten in unserem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28 DSGVO) und liefert die Website über ein weltweites Servernetz aus. Dabei können Daten in die USA gelangen, siehe <a class="link" href="#empfaenger">{abschnitt('empfaenger')}</a>. Mehr dazu steht in der <a class="link" href="https://www.netlify.com/privacy/">Datenschutzerklärung von Netlify</a> (Englisch).</p>
 
       <h2 id="cookies">{titel('cookies')}</h2>
       <p>Beim normalen Besuch unserer Website setzen wir keine Cookies und speichern auch sonst nichts auf eurem Gerät, das euch wiedererkennt. Statistik-, Werbe- oder Tracking-Dienste verwenden wir nicht. Deshalb gibt es auch kein Cookie-Banner.</p>
@@ -89,15 +91,21 @@ const titel = (id: string) => {
       <p>Schreibt ihr uns eine E-Mail, verarbeiten wir eure E-Mail-Adresse, den Inhalt und die Anhänge sowie die üblichen technischen Angaben der Nachricht. Unser E-Mail-Anbieter speichert die Nachrichten in unserem Auftrag. Bitte schickt uns keine besonders vertraulichen Angaben, zum Beispiel zu eurer Gesundheit, über das Formular oder per unverschlüsselter E-Mail.</p>
       <h3>Rechtsgrundlagen</h3>
       <ul>
-        <li>Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder dessen Vorbereitung geht, zum Beispiel um Sponsoring, einen Stand auf der Ausbildungsmesse oder eine Mitgliedschaft.</li>
+        <li>Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder dessen Vorbereitung geht, zum Beispiel um Sponsoring, einen Stand auf der Ausbildungsmesse, den Verleih von Stehtischen oder eine Mitgliedschaft.</li>
         <li>Art. 6 Abs. 1 lit. f DSGVO bei allen anderen Anfragen und beim Spamschutz. Unser berechtigtes Interesse ist, eure Nachrichten zu beantworten und das Formular vor Missbrauch zu schützen.</li>
       </ul>
-      <p>Wir löschen eure Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzliche Pflicht zur Aufbewahrung besteht, siehe <a class="link" href="#speicherdauer">Abschnitt 10</a>.</p>
+      <p>Wir löschen eure Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzliche Pflicht zur Aufbewahrung besteht, siehe <a class="link" href="#speicherdauer">{abschnitt('speicherdauer')}</a>.</p>
+
+      <h2 id="stehtische">{titel('stehtische')}</h2>
+      <p>Wenn ihr Stehtische anfragt, verarbeiten wir euren Namen, eure E-Mail-Adresse, den gewünschten Zeitraum, die Anzahl der Tische und Hussen sowie, falls ihr sie angebt, eure Telefonnummer, Nachricht und Rechnungsadresse. Wir brauchen die Angaben, um eure Anfrage zu prüfen, zu beantworten und den Verleih abzuwickeln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag und dessen Vorbereitung). Das Formular läuft technisch genauso wie das <a class="link" href="#kontakt">Kontaktformular</a>, auch beim Spamschutz. Die Anfrage geht per E-Mail an die Person, die im Verein für den Verleih zuständig ist.</p>
+      <p><strong>Öffentlicher Kalender:</strong> Damit andere sehen, wann Tische angefragt oder vergeben sind, zeigen wir Zeitraum und Anzahl der Tische auf der Website. Euer Name und eure Kontaktdaten erscheinen dort nicht. Im Kalenderspeicher liegen nur Zeitraum, Anzahl, Anfragenummer, Status und Eingangszeit. Er wird von Netlify in einem Rechenzentrum in Frankfurt am Main betrieben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist, die Verfügbarkeit übersichtlich zu zeigen.</p>
+      <p>Einträge im Kalender werden nach einer Absage gelöscht. Vergangene Zeiträume zeigt der Kalender nicht mehr an, sie werden spätestens bei der nächsten Anfrage gelöscht. Um Missbrauch zu verhindern, begrenzen wir kurzzeitig die Zahl der Zugriffe je IP-Adresse.</p>
 
       <h2 id="mitglieder">{titel('mitglieder')}</h2>
       <p>Der Mitgliederbereich ist nur für Vereinsmitglieder bestimmt und durch ein gemeinsames Passwort geschützt. Es gibt keine persönlichen Benutzerkonten. Wir protokollieren nicht, welches Mitglied sich wann anmeldet.</p>
       <p>Bei der Anmeldung verarbeiten wir das eingegebene Passwort, das beschriebene Cookie und eure IP-Adresse. Mit der IP-Adresse begrenzen wir kurzzeitig die Zahl der Zugriffe, damit niemand das Passwort durch Ausprobieren herausfinden kann. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der Schutz der internen Inhalte.</p>
       <p>Im geschützten Bereich stehen Informationen, die Mitglieder für das Vereinsleben brauchen. Dazu gehören Namen, Aufgaben und Einteilungen, Kontaktdaten und Geburtstage von Mitgliedern sowie Vereinsdokumente. Diese Daten liegen verschlüsselt bei unserem Hosting-Anbieter und werden erst nach der Anmeldung angezeigt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Angaben für die Mitgliedschaft und die Aufgaben im Verein nötig sind. Alles darüber hinaus, zum Beispiel Geburtstage, stellen wir nur mit Einwilligung des Mitglieds bereit (Art. 6 Abs. 1 lit. a DSGVO).</p>
+      <p>Mitglieder können den Jahreskalender mit Terminen und Geburtstagen in ihren eigenen Kalender übernehmen. Dafür gibt es Links mit einer geheimen Kennung, die nur im geschützten Bereich stehen. Wer sie abonniert, lässt den Kalender regelmäßig von seinem Kalenderanbieter abrufen, zum Beispiel Google oder Apple. Dieser erhält dabei die Termine sowie die Namen und Geburtstage ohne Geburtsjahr und verarbeitet sie nach seinen eigenen Datenschutzbestimmungen.</p>
       <p>Mitglieder dürfen diese Daten nur für Vereinszwecke nutzen und nicht weitergeben. Verlässt jemand den Verein oder widerruft die Einwilligung, entfernen wir die betreffenden Angaben.</p>
 
       <h2 id="fotos">{titel('fotos')}</h2>
@@ -136,7 +144,7 @@ const titel = (id: string) => {
       <ul>
         <li><strong>Server-Logfiles:</strong> Netlify löscht sie, wenn sie für Betrieb und Sicherheit nicht mehr gebraucht werden. Wir selbst legen keine Kopien an.</li>
         <li><strong>Anfragen:</strong> bis sie abschließend bearbeitet sind und keine Rückfragen mehr zu erwarten sind.</li>
-        <li><strong>Geschäftliche Unterlagen,</strong> zum Beispiel zu Sponsoring, Messeständen oder Rechnungen: nach § 147 Abgabenordnung je nach Art der Unterlage sechs, acht oder zehn Jahre (Art. 6 Abs. 1 lit. c DSGVO).</li>
+        <li><strong>Geschäftliche Unterlagen,</strong> zum Beispiel zu Sponsoring, Messeständen, Stehtischverleih oder Rechnungen: nach § 147 Abgabenordnung je nach Art der Unterlage sechs, acht oder zehn Jahre (Art. 6 Abs. 1 lit. c DSGVO).</li>
         <li><strong>Anmeldung im Mitgliederbereich:</strong> höchstens 30 Tage.</li>
         <li><strong>Angaben im Mitgliederbereich:</strong> solange sie für das Vereinsleben gebraucht werden, längstens bis zum Ende der Mitgliedschaft oder bis zum Widerruf der Einwilligung.</li>
         <li><strong>Fotos:</strong> solange wir über die Veranstaltung oder das Vereinsleben berichten, oder bis zu einem berechtigten Widerspruch oder Widerruf.</li>

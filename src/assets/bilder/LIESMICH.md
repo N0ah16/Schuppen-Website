@@ -11,4 +11,4 @@ import foto from '../assets/bilder/dateiname.jpg';
 Ohne `src` zeigt `<Bild>` einen Platzhalter.
 
 Mehrere Fotos mit Vergrößerung zeigt `<Galerie>` (Beispiel: `src/pages/ueber-uns.astro`).
-Vor dem Ablegen die Metadaten entfernen, Handyfotos enthalten oft den Aufnahmeort.
+Ein einzelnes Bild oder einen Flyer macht `<Lupe>` antippbar. Vor dem Ablegen die Metadaten entfernen, Handyfotos enthalten oft den Aufnahmeort.

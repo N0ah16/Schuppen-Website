@@ -1,0 +1,104 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { BESTAND } from '../../data/stehtische.mjs';
+const feld = 'flex min-w-0 flex-col gap-1.5 text-[15px] font-semibold';
+---
+<Layout title="Stehtische verwalten" description="Verwaltung des Stehtischverleihs." noindex>
+  <section class="shell pt-14" data-verwaltung>
+    <h1 class="text-[clamp(38px,8vw,72px)] leading-none">Stehtische verwalten</h1>
+
+    <form data-anmeldung class="card mt-9 flex max-w-[480px] flex-col gap-4 rounded-[28px] p-6 md:p-8">
+      <span class="flex h-12 w-12 items-center justify-center rounded-full bg-hell text-ink"><Icon name="lock" size={22} /></span>
+      <label class="flex flex-col gap-2 font-semibold">Passwort<input class="field" type="password" name="passwort" required autocomplete="current-password" autocapitalize="none" /></label>
+      <button type="submit" class="btn btn-dark cursor-pointer self-start disabled:opacity-60">Anmelden</button>
+    </form>
+    <p data-meldung role="alert" class="mt-4 font-semibold text-accent empty:hidden"></p>
+
+    <div data-bereich hidden>
+      <p class="lead mt-5 max-w-[720px]">Sind die Tische frei, schickt ihr zuerst ein Angebot per E-Mail. Erst wenn es bestätigt ist, tippt ihr auf „Fest buchen“: Dann sind die Tische im Kalender vergeben. Wird nichts daraus oder wird storniert, löscht ihr den Eintrag. Name und E-Mail-Adresse findet ihr über die Anfragenummer in der E-Mail. Vergangene Einträge verschwinden von selbst.</p>
+      <ul data-liste class="mt-8 flex flex-col gap-3"></ul>
+      <form data-eintragen class="card mt-10 flex flex-col gap-5 p-6 md:p-8">
+        <div>
+          <h2 class="text-[28px]">Selbst eintragen</h2>
+          <p class="mt-1 text-muted">Zum Beispiel für eigene Feste oder Anfragen am Telefon. Der Eintrag gilt sofort als vergeben.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <label class={feld}>Von<input class="field" type="date" name="von" required /></label>
+          <label class={feld}>Bis<input class="field" type="date" name="bis" required /></label>
+          <label class={feld}>Anzahl Tische<input class="field" type="number" name="tische" min="1" max={BESTAND} value={BESTAND} required /></label>
+        </div>
+        <button type="submit" class="btn btn-dark cursor-pointer self-start">Eintragen</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { belegungImZeitraum, BESTAND } from '../../data/stehtische.mjs';
+
+  type Eintrag = { nummer: string; von: string; bis: string; tische: number; hussen: number; vergeben: boolean; eingang: string };
+
+  const box = document.querySelector<HTMLElement>('[data-verwaltung]')!;
+  const anmeldung = box.querySelector<HTMLFormElement>('[data-anmeldung]')!;
+  const bereich = box.querySelector<HTMLElement>('[data-bereich]')!;
+  const liste = box.querySelector<HTMLElement>('[data-liste]')!;
+  const eintragen = box.querySelector<HTMLFormElement>('[data-eintragen]')!;
+  const meldung = box.querySelector<HTMLElement>('[data-meldung]')!;
+  const passwort = anmeldung.elements.namedItem('passwort') as HTMLInputElement;
+
+  const tag = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+  const element = (art: string, klasse: string, text = '') => Object.assign(document.createElement(art), { className: klasse, textContent: text });
+
+  function knopf(text: string, klasse: string, aktion: () => void) {
+    const b = element('button', `btn ${klasse} cursor-pointer px-5`, text) as HTMLButtonElement;
+    b.type = 'button';
+    b.addEventListener('click', aktion);
+    return b;
+  }
+
+  function zeige(eintraege: Eintrag[]) {
+    anmeldung.hidden = true;
+    bereich.hidden = false;
+    if (!eintraege.length) return liste.replaceChildren(element('li', 'text-lg text-muted', 'Gerade gibt es keine Anfragen.'));
+    liste.replaceChildren(...eintraege.map((e) => {
+      const li = element('li', 'card flex flex-wrap items-center justify-between gap-x-8 gap-y-4 p-5 md:px-7');
+      const text = element('div', 'flex min-w-0 flex-col gap-0.5');
+      text.append(
+        element('span', `text-sm font-bold ${e.vergeben ? 'text-ink' : 'text-accent'}`, e.vergeben ? 'Fest vergeben' : 'Angefragt'),
+        element('span', 'text-lg font-bold', e.von === e.bis ? tag(e.von) : `${tag(e.von)} bis ${tag(e.bis)}`),
+        element('span', 'text-muted', `${e.tische} Tische, ${e.hussen} Hussen · ${e.nummer.startsWith('V') && e.nummer.length > 6 ? 'selbst eingetragen' : `Nummer ${e.nummer}`} · eingegangen ${new Date(e.eingang).toLocaleDateString('de-DE')}`),
+      );
+      const andere = belegungImZeitraum(e.von, e.bis, eintraege.filter((a) => a !== e)).vergeben;
+      if (!e.vergeben && andere + e.tische > BESTAND) text.append(element('span', 'font-semibold text-accent', `Achtung: Es sind nur noch ${BESTAND - andere} Tische frei.`));
+      const knoepfe = element('div', 'flex flex-wrap gap-2');
+      const loeschen = knopf('Löschen', 'btn-outline', () => {
+        // Zweiter Klick bestätigt, damit nichts aus Versehen verschwindet.
+        if (loeschen.dataset.sicher) sende({ aktion: 'loeschen', nummer: e.nummer });
+        else { loeschen.dataset.sicher = 'ja'; loeschen.textContent = 'Wirklich löschen?'; }
+      });
+      knoepfe.append(e.vergeben ? knopf('Buchung zurücknehmen', 'btn-outline', () => sende({ aktion: 'zuruecknehmen', nummer: e.nummer })) : knopf('Fest buchen', 'btn-dark', () => sende({ aktion: 'zusagen', nummer: e.nummer })), loeschen);
+      li.append(text, knoepfe);
+      return li;
+    }));
+  }
+
+  async function sende(daten: Record<string, unknown>) {
+    meldung.textContent = '';
+    try {
+      const r = await fetch('/api/stehtische/verwaltung', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passwort: passwort.value, ...daten }) });
+      if (r.ok) { zeige((await r.json()).eintraege); return true; }
+      meldung.textContent = { 400: 'Bitte prüft Zeitraum und Anzahl.', 401: 'Das Passwort stimmt nicht.', 429: 'Zu viele Versuche. Bitte wartet eine Minute.' }[r.status] ?? 'Die Verwaltung ist gerade nicht erreichbar.';
+    } catch {
+      meldung.textContent = 'Keine Verbindung. Bitte prüft euer Internet und versucht es noch einmal.';
+    }
+    return false;
+  }
+
+  anmeldung.addEventListener('submit', (e) => { e.preventDefault(); sende({ aktion: 'liste' }); });
+  eintragen.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(eintragen);
+    if (await sende({ aktion: 'eintragen', von: d.get('von'), bis: d.get('bis'), tische: Number(d.get('tische')), hussen: 0 })) eintragen.reset();
+  });
+</script>

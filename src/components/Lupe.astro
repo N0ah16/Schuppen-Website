@@ -1,0 +1,12 @@
+---
+// Macht ein Bild antippbar: Es öffnet sich groß über der Seite. Mehrere Bilder
+// zum Durchblättern in ein Element mit `data-galerie` setzen.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; label: string; class?: string; style?: string }
+const { src, label, class: klasse, style } = Astro.props;
+const gross = await getImage({ src, width: Math.min(2000, src.width), quality: 88 });
+---
+<a href={gross.src} data-gross data-label={label} aria-label={`Vergrößern: ${label}`} class:list={['cursor-zoom-in', klasse]} style={style}><slot /></a>
+
+<script>import '../scripts/grossansicht';</script>

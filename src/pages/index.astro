@@ -9,22 +9,16 @@ import mitglieder from '../assets/bilder/mitglieder.jpg';
 import { verein } from '../data/site';
 ---
 <Layout>
-  <a href="/veranstaltungen/festwochenende-2027" class="group block bg-[#c2ffe0] text-ink no-underline hover:bg-[#95d9b9]">
-    <span class="shell-breit flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 py-3.5 text-center">
-      <span class="font-display text-lg font-extrabold md:text-xl">Wir werden 55!</span>
-      <span class="font-semibold text-balance md:text-lg">Jubiläums-Festwochenende, <span class="whitespace-nowrap">2. bis 4. Juli 2027</span></span>
-      <span class="hidden font-bold underline md:inline">Mehr erfahren</span>
-    </span>
-  </a>
+  <Jubilaeum2027 start />
 
-  <section class="shell-breit pt-6 md:pt-8">
+  <section class="shell-breit mt-20 md:mt-28">
+    <Logo groesse={400} sizes="(min-width: 768px) 400px, min(68vw, 290px)" alt="Vereinslogo: zwei Hände beim Handschlag" class="mx-auto mb-10 aspect-square h-auto w-[min(68vw,290px)] md:mb-14 md:w-[400px]" />
     <h1 class="text-center leading-[.8] whitespace-nowrap">
       <span class="block text-[calc((100vw-3rem)/5.45)] tracking-[-0.045em] xl:text-[calc((min(100vw,1440px)-5rem)/5.45)]">Amitié-Club</span>
       <span class="sr-only"> Alleshausen</span>
     </h1>
-    <Logo groesse={480} sizes="(min-width: 768px) 480px, min(78vw, 340px)" alt="Vereinslogo: zwei Hände beim Handschlag" loading="eager" fetchpriority="high" class="mx-auto mt-8 aspect-square h-auto w-[min(78vw,340px)] md:mt-12 md:w-[480px]" />
     <div class="mt-8 md:mt-12">
-      <Bild label="Die Mitglieder des Amitié-Clubs Alleshausen vor einer alten Scheune" src={mitglieder} sofort sizes="100vw" class="aspect-[20/13] w-full object-[50%_85%] md:aspect-[2/1]" />
+      <Bild label="Die Mitglieder des Amitié-Clubs Alleshausen vor einer alten Scheune" src={mitglieder} sizes="100vw" class="aspect-[20/13] w-full object-[50%_85%] md:aspect-[2/1]" />
     </div>
   </section>
 
@@ -49,8 +43,6 @@ import { verein } from '../data/site';
   </section>
 
   <NaechsterTermin />
-
-  <Jubilaeum2027 start />
 
   <Instagram />
 </Layout>

@@ -10,23 +10,26 @@ interface Props { ev: Veranstaltung; mitInfos?: boolean; /** Äffles-Fescht: hel
 const { ev, mitInfos = false, banane = false } = Astro.props;
 const liste = ausgaben(ev.termine);
 ---
-{(liste.length ? liste : [undefined]).map((a, i) => (
-  <div class="flex flex-col gap-4" data-ausgabe={a && formatiere(a[a.length - 1]).ende} hidden={i > 0}>
+{(liste.length ? liste : [undefined]).map((a, i) => {
+  const feste = a && !a.ungewiss ? a.liste : undefined;
+  return (
+  <div class="flex flex-col gap-4" data-beginn={a?.beginn} data-ausgabe={a?.ende} data-ungewiss={a?.ungewiss || undefined} hidden={i > 0}>
     <div class:list={['flex flex-col gap-1 font-bold', banane ? 'text-xl text-[#ffe600] md:text-2xl' : 'text-accent']}>
-      {a ? a.map((t) => <span>{a.length > 1 && `${t.titel}: `}{formatiere(t).langMitTag}{t.uhrzeit && `, ${t.uhrzeit.replaceAll(' ', '\u00a0')}`}</span>) : <span>{ev.ohneTermin}</span>}
+      {feste ? feste.map((t) => <span>{feste.length > 1 && `${t.titel}: `}{formatiere(t).langMitTag.replace(/^V/, feste.length > 1 ? 'v' : 'V')}{t.uhrzeit && `, ${t.uhrzeit.replaceAll(' ', '\u00a0')}`}</span>) : <span>{a ? `${a.beginn.slice(0, 4)} noch ungewiss` : ev.ohneTermin}</span>}
     </div>
     <div class="flex flex-wrap gap-2">
       {mitInfos && <a href={`/veranstaltungen/${ev.slug}`} aria-label={`Alle Infos zu ${ev.titel}`} class="btn btn-dark px-5 py-2.5 text-[15px]">Alle Infos</a>}
-      {a && banane ? (
-        <BananenButton href={icsPfad(a)} label={`${ev.titel} in den Kalender eintragen`} />
-      ) : a ? (
-        <a href={icsPfad(a)} download aria-label={`${ev.titel} in den Kalender eintragen`} class="btn btn-outline px-5 py-2.5 text-[15px]"><Icon name="calendar" size={16} />In den Kalender</a>
+      {feste && banane ? (
+        <BananenButton href={icsPfad(feste)} label={`${ev.titel} in den Kalender eintragen`} />
+      ) : feste ? (
+        <a href={icsPfad(feste)} download aria-label={`${ev.titel} in den Kalender eintragen`} class="btn btn-outline px-5 py-2.5 text-[15px]"><Icon name="calendar" size={16} />In den Kalender</a>
       ) : (
-        <button type="button" disabled class="btn border-[1.5px] border-line-strong px-5 py-2.5 text-[15px] text-muted"><Icon name="calendar" size={16} />{ev.ungewiss ? 'Termin offen' : 'Datum folgt'}</button>
+        <button type="button" disabled class="btn border-[1.5px] border-line-strong px-5 py-2.5 text-[15px] text-muted"><Icon name="calendar" size={16} />{a || ev.ungewiss ? 'Termin offen' : 'Datum folgt'}</button>
       )}
     </div>
   </div>
-))}
+  );
+})}
 
 <script>
   const j = new Date();

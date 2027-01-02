@@ -1,6 +1,7 @@
 ---
 // Hinweis auf das Jubiläum 2027 für die Veranstaltungsseite und den Rückblick 2022.
 import Bild from './Bild.astro';
+import Lupe from './Lupe.astro';
 import Icon from './Icon.astro';
 import { icsPfad } from '../data/kalender';
 import { terminFuer } from '../data/termine';
@@ -18,7 +19,7 @@ const seite = '/veranstaltungen/festwochenende-2027';
         <span class="mt-2 block text-[clamp(24px,3.2vw,44px)]">Jubiläums-<wbr />Festwochenende</span>
       </a>
     </h2>
-    <p class="font-display text-[clamp(20px,2.2vw,30px)] leading-tight font-extrabold text-[#1c6b49]">2. bis 4. Juli 2027</p>
+    <p class="font-display text-[clamp(20px,2.2vw,30px)] leading-tight font-extrabold">2. bis 4. Juli 2027</p>
     <p class="max-w-[600px] text-lg leading-relaxed">{text}</p>
     <div class="flex flex-wrap gap-3">
       <a href={seite} class="btn btn-dark">Alles zum Jubiläum</a>
@@ -27,18 +28,18 @@ const seite = '/veranstaltungen/festwochenende-2027';
         : <a href={icsPfad([terminFuer('Jubiläums-Festwochenende')])} download class="btn btn-outline hover:bg-white/50"><Icon name="calendar" />In den Kalender</a>}
     </div>
   </div>
-  <div class="mx-auto grid w-full max-w-[460px] grid-cols-2 items-center gap-3 md:gap-4">
-    <Bild label="Vorläufiger Flyer zum Festwochenende vom 2. bis 4. Juli 2027" src={flyer} sizes="(min-width: 768px) 230px, 45vw" rund="rounded-xl" class="h-auto w-full -rotate-3 shadow-[0_14px_34px_rgb(18_36_28/.28)]" />
-    <Bild label="Lasershow über der Bühne im vollen Festzelt 2022" src={lasershow} sizes="(min-width: 768px) 230px, 45vw" rund="rounded-xl" class="aspect-[1/1.414] w-full translate-y-4 rotate-3 shadow-[0_14px_34px_rgb(18_36_28/.28)]" />
+  <div data-galerie class="mx-auto grid w-full max-w-[460px] grid-cols-2 items-center gap-3 md:gap-4">
+    <Lupe src={flyer} label="Vorläufiger Flyer zum Festwochenende vom 2. bis 4. Juli 2027"><Bild label="Vorläufiger Flyer zum Festwochenende vom 2. bis 4. Juli 2027" src={flyer} sizes="(min-width: 768px) 230px, 45vw" rund="rounded-xl" class="h-auto w-full -rotate-3 shadow-[0_14px_34px_rgb(18_36_28/.28)]" /></Lupe>
+    <Lupe src={lasershow} label="Lasershow über der Bühne im vollen Festzelt 2022"><Bild label="Lasershow über der Bühne im vollen Festzelt 2022" src={lasershow} sizes="(min-width: 768px) 230px, 45vw" rund="rounded-xl" class="aspect-[1/1.414] w-full translate-y-4 rotate-3 shadow-[0_14px_34px_rgb(18_36_28/.28)]" /></Lupe>
   </div>
 </article>
 
 <style>
   .banner {
     background:
-      linear-gradient(166deg, #95d9b9 0 13%, transparent 13.1%),
-      linear-gradient(196deg, #a9ecc9 0 22%, transparent 22.1%),
-      linear-gradient(14deg, #95d9b9 0 9%, transparent 9.1%),
-      #c2ffe0;
+      linear-gradient(166deg, #d8d8d8 0 13%, transparent 13.1%),
+      linear-gradient(196deg, #e4e4e4 0 22%, transparent 22.1%),
+      linear-gradient(14deg, #d8d8d8 0 9%, transparent 9.1%),
+      var(--color-hell);
   }
 </style>
